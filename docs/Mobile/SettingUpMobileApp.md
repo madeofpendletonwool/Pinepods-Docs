@@ -14,6 +14,10 @@ The Pinepods apps for Android and iOS connect to your own Pinepods server. Your 
 
 If your server has [OIDC/SSO](../tutorial-extras/OIDC-setup.md) set up, its buttons appear under **Or continue with**.
 
+### Plain http addresses
+
+The app plays and downloads `http://` episode and artwork addresses as `https://`, except on your own network: your Pinepods server, `localhost`, single-word names like `nas`, names ending in `.local`, `.lan`, `.home.arpa`, `.internal` or `.ts.net`, and addresses in 127.x, 10.x, 172.16–31.x, 192.168.x, 169.254.x, Tailscale's 100.64–127.x and private IPv6. Those stay on http, so a server on your LAN or tailnet that only speaks http works.
+
 ### Private certificates
 
 If your server uses a self-signed or private certificate, or requires client certificates (mTLS), open **Advanced: Certificates** on the sign-in screen before connecting:

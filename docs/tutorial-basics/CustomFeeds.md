@@ -8,6 +8,8 @@ When a podcast isn't in the search indexes (a premium or private feed, a small i
 
 The podcast then works like any other: it refreshes on its own schedule (see [Feed updates](../Features/feed-updates.md)) and shows up in your Podcasts list.
 
+Feeds served from your own network (a LAN server, Tailscale, the Pinepods host itself) are refused until an admin trusts that network or host name. See [Trusted Networks](../tutorial-extras/TrustedNetworks.md).
+
 Feeds that carry their credentials in the URL itself (`https://example.com/feed?token=…`) don't need the username and password fields; paste the whole URL.
 
 ## YouTube channels

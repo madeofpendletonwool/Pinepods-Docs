@@ -63,7 +63,8 @@ When a feed keeps failing, you see it instead of the podcast quietly going stale
   - the host refuses access;
   - the address doesn't return a podcast feed;
   - the host can't be reached, or keeps answering with an error;
-  - the host asked Pinepods to slow down (it's then left alone for as long as it asks).
+  - the host asked Pinepods to slow down (it's then left alone for as long as it asks);
+  - the feed is on a private network this server doesn't trust (an admin can allow it under [Trusted Networks](../tutorial-extras/TrustedNetworks.md)).
 
   **Refresh now** tries straight away. **Stop refreshing** keeps the podcast and its episodes but turns off its [automatic refresh](#turning-automatic-refresh-off), which takes it off this list. **Unsubscribe** removes the podcast.
 - **Podcasts from sync apps that couldn't be added.** A podcast an app subscribed to through the [PinePods gpodder server](../tutorial-extras/gpodder-sync.md) (or that came from your external sync server) is retried after an hour, six hours, and then daily for about a week. **Try again** starts it now, **Unsubscribe** removes it from your sync apps too, **Dismiss** only hides it here.

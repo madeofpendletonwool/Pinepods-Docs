@@ -4,6 +4,7 @@ Thanks for considering contributing to Pinepods! This page covers how the code i
 
 - [The code](#the-code)
 - [Setting up the dev environment](#setting-up-the-dev-environment)
+- [Native desktop app (preview)](#native-desktop-app-preview)
 - [Tests and checks](#tests-and-checks)
 - [Git strategy](#git-strategy)
 - [Resources for beginners](#resources-for-beginners)
@@ -18,6 +19,7 @@ Everything is in the [PinePods repository](https://github.com/madeofpendletonwoo
 | `rust-api/` | The server: a Rust ([Axum](https://docs.rs/axum)) API. It includes the gpodder sync server, feed refreshes and the background scheduler. Routes are in `src/lib.rs`, handlers in `src/handlers/`, background services in `src/services/`. |
 | `database_functions/`, `startup/` | Database migrations (Python, compiled into the image as `pinepods-db-setup`) and the container's startup scripts, nginx config and Horust services. |
 | `mobile/` | The Android and iOS apps, in Flutter. User-visible strings live in `mobile/lib/l10n/app_en.arb`. |
+| `desktop/` | The native desktop app (preview): Rust on [GPUI](https://gpui.rs) through [gpui-kit](https://gpui-kit.com). `desktop/core` is the shared engine (API client, sign-in, audio, media keys, now-playing socket); `desktop/app` is the UI. Strings live in `desktop/app/translations/`. See [Native desktop app](#native-desktop-app-preview). |
 | `pinepods-ai/` | The optional AI container for transcripts and ad detection. See [AI Setup](../AI/Setup.md). |
 | `deployment/` | Docker Compose files and the Helm chart. |
 
@@ -65,6 +67,25 @@ flutter run
 ```
 
 Sign in to your development server from the app, using your computer's LAN address rather than `localhost`.
+
+## Native desktop app (preview)
+
+`desktop/` holds a native desktop client written in Rust with GPUI, the GPU-rendered UI framework behind the Zed editor. Like GPUI, it's pre-1.0, and it will take over from the Tauri app once it covers what that app does.
+
+```sh
+cd desktop
+cargo run -p pinepods-desktop
+```
+
+The first build compiles GPUI and takes several minutes. On Linux, install the packages GPUI needs (Vulkan, Wayland or X11, xkbcommon, fontconfig) and ALSA for audio.
+
+To skip the login screen while you work, give it a server and an API key. Nothing is saved:
+
+```sh
+PINEPODS_SERVER=http://localhost:8040 PINEPODS_API_KEY=your-key cargo run -p pinepods-desktop
+```
+
+It uses the same themes as the web app and saves theme changes to your account. It follows the system language unless you pick one in Settings. To add a string, put it in `desktop/app/translations/en.json`, then run `python3 desktop/scripts/seed_translations.py` to reuse any matching web translations.
 
 ## Tests and checks
 

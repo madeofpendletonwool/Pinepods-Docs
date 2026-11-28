@@ -87,6 +87,9 @@ PINEPODS_SERVER=http://localhost:8040 PINEPODS_API_KEY=your-key cargo run -p pin
 
 ### What it does
 
+- **Signing in**: with a username and password, a code from your authenticator app if your account has two-factor sign-in, or any OIDC provider your server offers. OIDC sign-ins finish in your browser, which then hands the app back a `pinepods://auth/callback` link. The sign-in screen says why a sign-in failed: wrong password, a server it can't reach, an address that isn't a Pinepods server, or a server older than 0.9.0. The key it gets is kept in the system keychain.
+- **Account** (Settings): change your full name, username and email, change your password, turn two-factor sign-in on (scan the QR code, then confirm a code) or off, list, make and delete API keys (the key the app is using can't be deleted), sign out, or switch to another server.
+- **Links**: `pinepods://podcast/<id>` and `pinepods://episode/<id>` open a podcast or episode in your library. A link given to a second copy of the app is passed to the one already running.
 - **Listening**: Home, Feed, Search (your library, or Podcast Index, iTunes and YouTube to subscribe), podcast and episode pages, Playlists, Collections, Queue (drag to reorder), Saved, History and Downloads. A full Now Playing view slides up from the player bar (⌘⇧P) with chapters, show notes and the transcript; the current transcript line follows playback and clicking a line jumps there.
 - **Episode lists**: on a podcast's page you can search its episodes, show only unplayed or in-progress ones, sort by date or length, and mark them all played. The Feed has the same filter, and History shows when you played each episode.
 - **Collections** group episodes your own way: use Add to collection… from an episode's ⋯ menu or page. Your saved episodes are the built-in Saved collection.
@@ -102,6 +105,9 @@ Some variables help when checking a screen, such as for a screenshot (`desktop/R
 | `PINEPODS_PAGE` | Opens on a page instead of Home: `search`, `feed`, `podcasts`, `playlists`, `queue`, `saved`, `history`, `downloads` or `settings`. `episode`, `podcast` and `playlist` open the first one there is. `now-playing` starts your first unfinished episode muted, pauses it and opens Now Playing. |
 | `PINEPODS_THEME`, `PINEPODS_WINDOW` | Hold the app in a built-in theme (`PINEPODS_THEME=Nordic`) or open the window at a size (`PINEPODS_WINDOW=900x600`). |
 | `PINEPODS_SEARCH` | Searches on opening the Search page, as `scope:words`. Scopes: `library`, `podcastindex`, `itunes`, `youtube`. |
+| `PINEPODS_DEV_LOGIN` | Opens the sign-in screen for a server (`PINEPODS_DEV_LOGIN=http://localhost:8040`), whatever is saved. Add `PINEPODS_DEV_LOGIN_AS=user:password` to sign in straight away. |
+
+Links only reach a packaged macOS app, whose `Info.plist` declares the `pinepods` scheme (`desktop/app/packaging/macos/Info.plist`). While developing, pass the link on the command line instead: `cargo run -p pinepods-desktop -- pinepods://podcast/3`.
 
 Icons are [Phosphor](https://phosphoricons.com), bundled as SVG files. To add one, list it in `desktop/app/src/icons.rs` and run `desktop/scripts/fetch_icons.sh`, which downloads the regular and filled versions. The script also fetches the icons the web app offers for playlists.
 

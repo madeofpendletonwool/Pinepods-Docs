@@ -85,6 +85,15 @@ To skip the login screen while you work, give it a server and an API key. Nothin
 PINEPODS_SERVER=http://localhost:8040 PINEPODS_API_KEY=your-key cargo run -p pinepods-desktop
 ```
 
+Two more variables help when checking a screen, such as for a screenshot:
+
+| Variable | What it does |
+| --- | --- |
+| `PINEPODS_PAGE` | Opens on a page instead of Home: `search`, `feed`, `podcasts`, `playlists`, `queue`, `saved`, `history`, `downloads` or `settings`. `episode`, `podcast` and `playlist` open the first one there is. `now-playing` starts your first unfinished episode muted, pauses it and opens Now Playing. |
+| `PINEPODS_SEARCH` | Searches on opening the Search page, as `scope:words`. Scopes: `library`, `podcastindex`, `itunes`, `youtube`. |
+
+Icons are [Phosphor](https://phosphoricons.com), bundled as SVG files. To add one, list it in `desktop/app/src/icons.rs` and run `desktop/scripts/fetch_icons.sh`, which downloads the regular and filled versions. The script also fetches the icons the web app offers for playlists.
+
 It uses the same themes as the web app and saves theme changes to your account. It follows the system language unless you pick one in Settings. To add a string, put it in `desktop/app/translations/en.json`, then run `python3 desktop/scripts/seed_translations.py` to reuse any matching web translations.
 
 ## Tests and checks

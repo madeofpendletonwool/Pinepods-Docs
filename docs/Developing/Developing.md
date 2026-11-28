@@ -85,11 +85,22 @@ To skip the login screen while you work, give it a server and an API key. Nothin
 PINEPODS_SERVER=http://localhost:8040 PINEPODS_API_KEY=your-key cargo run -p pinepods-desktop
 ```
 
-Two more variables help when checking a screen, such as for a screenshot:
+### What it does
+
+- **Listening**: Home, Feed, Search (your library, or Podcast Index, iTunes and YouTube to subscribe), podcast and episode pages, Playlists, Collections, Queue (drag to reorder), Saved, History and Downloads. A full Now Playing view slides up from the player bar (⌘⇧P) with chapters, show notes and the transcript; the current transcript line follows playback and clicking a line jumps there.
+- **Episode lists**: on a podcast's page you can search its episodes, show only unplayed or in-progress ones, sort by date or length, and mark them all played. The Feed has the same filter, and History shows when you played each episode.
+- **Collections** group episodes your own way: use Add to collection… from an episode's ⋯ menu or page. Your saved episodes are the built-in Saved collection.
+- **Podcast settings** (Settings on a podcast's page) set its own speed, intro and outro skips, silence trimming, server auto-download and notifications. Changes apply the next time an episode starts.
+- **Downloads to this computer**: choose Download to this computer from an episode's ⋯ menu or page. Downloaded episodes play from the file and still save your progress when the server is reachable. If the server can't be reached at startup, the app opens on your downloads.
+- **Desktop integration**: a full menu bar with shortcuts (⌘P play/pause, ⌘←/⌘→ skip, ⇧⌘. and ⇧⌘, speed, ⌘↑/⌘↓ volume, ⌘1–⌘9 pages; Ctrl on Linux and Windows), a tray icon with playback controls, and playback that continues when the window is closed (Settings → Playback). Only one copy runs at a time, and the window reopens where you left it. Media keys work through Now Playing on macOS, MPRIS on Linux and the system media controls on Windows. On Linux the tray needs StatusNotifier support (on GNOME, the AppIndicator extension).
+- **Look**: cover art tints the Now Playing view and page headers, pages show placeholders while loading, and Settings → Theme has a Reduce motion switch. In narrow windows the sidebar folds to icons and Now Playing stacks.
+
+Some variables help when checking a screen, such as for a screenshot (`desktop/README.md` lists the rest):
 
 | Variable | What it does |
 | --- | --- |
 | `PINEPODS_PAGE` | Opens on a page instead of Home: `search`, `feed`, `podcasts`, `playlists`, `queue`, `saved`, `history`, `downloads` or `settings`. `episode`, `podcast` and `playlist` open the first one there is. `now-playing` starts your first unfinished episode muted, pauses it and opens Now Playing. |
+| `PINEPODS_THEME`, `PINEPODS_WINDOW` | Hold the app in a built-in theme (`PINEPODS_THEME=Nordic`) or open the window at a size (`PINEPODS_WINDOW=900x600`). |
 | `PINEPODS_SEARCH` | Searches on opening the Search page, as `scope:words`. Scopes: `library`, `podcastindex`, `itunes`, `youtube`. |
 
 Icons are [Phosphor](https://phosphoricons.com), bundled as SVG files. To add one, list it in `desktop/app/src/icons.rs` and run `desktop/scripts/fetch_icons.sh`, which downloads the regular and filled versions. The script also fetches the icons the web app offers for playlists.

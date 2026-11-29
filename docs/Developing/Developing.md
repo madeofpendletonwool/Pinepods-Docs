@@ -107,6 +107,44 @@ Icons are [Phosphor](https://phosphoricons.com), bundled as SVG files. To add on
 
 It uses the same themes as the web app and saves theme changes to your account. It follows the system language unless you pick one in Settings. To add a string, put it in `desktop/app/translations/en.json`, then run `python3 desktop/scripts/seed_translations.py` to reuse any matching web translations.
 
+### Installers and updates
+
+To build installers for the platform you're on:
+
+```sh
+cargo install cargo-packager --locked
+cd desktop
+scripts/package.sh                 # add --version 0.9.3 to stamp a version
+```
+
+The packages land in `desktop/target/dist`:
+
+| Platform | Packages |
+| --- | --- |
+| macOS | `PinePods-Desktop_<version>_<arch>.dmg`, plus `.app.tar.gz` for the updater. The app itself is in `desktop/target/packages`. |
+| Windows | `PinePods-Desktop_<version>_x64-setup.exe` (NSIS) and `_x64_en-US.msi` |
+| Linux | `PinePods-Desktop_<version>_amd64.deb` (package name `pinepods-desktop`, so it installs beside the Tauri app's `pinepods`) and `_x86_64.AppImage` |
+
+Without signing keys the macOS app is signed ad hoc, so it runs on the Mac that built it but Gatekeeper blocks it on other Macs. The header of `scripts/package.sh` lists the variables for Developer ID signing, notarization, Windows signing and updater signatures.
+
+The app checks for updates when it starts, every 12 hours while it runs, and when you choose **Check for Updates…** from the app menu. A new version shows as a strip above the page with **Install and restart** and **Later**. The download is checked against the updater's public key before anything runs (the same key the Tauri app uses). Then:
+
+- **macOS**: the new app replaces the old one and PinePods starts again.
+- **Windows**: PinePods quits and the installer runs.
+- **AppImage**: the file replaces itself and PinePods starts again.
+- **.deb**: the package opens in your system's software installer.
+
+Turn the automatic check off under **Settings → About → Check for updates**. Development builds don't check. To try an update before publishing it, point `PINEPODS_UPDATE_MANIFEST` at a manifest; `PINEPODS_DEV_UPDATE_INSTALL=1` installs it without a click.
+
+In CI, `.github/workflows/desktop-ci.yml` runs `cargo fmt --check`, clippy with warnings as errors and the tests on Linux, macOS and Windows for changes under `desktop/`. `.github/workflows/desktop-release.yml` builds the packages for macOS (Apple silicon and Intel), Windows x64 and Linux x86_64 and arm64. You can start it by hand with a version, and optionally a release tag to upload to. Published releases only trigger it once the repository variable `DESKTOP_RELEASES` is `true`. When it uploads to a release it also writes `pinepods-desktop.json`, the manifest the updater reads from the latest release. Each signing step runs only when its secrets exist:
+
+| Secrets | Used for |
+| --- | --- |
+| `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Update signatures (`.sig` files and the manifest) |
+| `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY` | Developer ID signing of the app and `.dmg` |
+| `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID` | Notarization |
+| `WINDOWS_CERTIFICATE`, `WINDOWS_CERTIFICATE_PASSWORD` | Authenticode signing of the app, setup and `.msi` |
+
 ## Tests and checks
 
 These run in CI on every pull request:

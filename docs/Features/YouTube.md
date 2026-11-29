@@ -5,7 +5,7 @@ You can subscribe to YouTube channels and listen to them like podcasts. Pinepods
 ## Subscribing
 
 - **Search:** pick **YouTube** as the search source, search for a channel, and open it. Click **Subscribe** on the channel page. The mobile apps' search has the same YouTube option.
-- **By URL:** paste the channel into any custom feed box: **Settings → Add Custom Feed**, the **Custom Feed** form on the **Podcasts** page. Channel links (`https://www.youtube.com/@channelname`, `/channel/UC…`, `/c/…`, `/user/…`), a bare `@channelname`, or the `UC…` channel ID all work, and links copied from the YouTube app or with `?si=` on the end are fine. A link to a single video isn't a channel and won't add.
+- **By URL:** paste the channel into any custom feed box: **Settings → Add Custom Feed** or the **Custom Feed** form on the **Podcasts** page. Channel links (`https://www.youtube.com/@channelname`, `/channel/UC…`, `/c/…`, `/user/…`), a bare `@channelname`, or the `UC…` channel ID all work, and links copied from the YouTube app or with `?si=` on the end are fine. A link to a single video isn't a channel and won't add.
 
 The channel's videos from the last 30 days are added in the background, so they take a moment to appear. After that, new videos are picked up as the channel refreshes; see [Feed updates](./feed-updates.md#youtube-channels) for how often and how.
 

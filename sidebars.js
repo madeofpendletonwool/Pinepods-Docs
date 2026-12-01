@@ -91,6 +91,7 @@ module.exports = {
         'Mobile/SettingUpMobileApp',
         'Mobile/CarPlay',
         'Mobile/AndroidAuto',
+        'Mobile/SleepTimer',
         'Mobile/OfflineQueue',
       ],
     },

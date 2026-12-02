@@ -52,7 +52,7 @@ How it works depends on where you listen:
 
 ## Editing a podcast's details
 
-**Edit Podcast Info** changes the **Podcast Name**, **Description**, **Author**, **Artwork URL**, **Website URL** and **Podcast Index ID**, and the **Feed URL** with its **Username** and **Password** for protected feeds. Your edits stay when the feed refreshes.
+**Edit Podcast Info**, at the bottom of **Podcast Options**, changes the **Podcast Name**, **Description**, **Author**, **Artwork URL**, **Website URL** and **Podcast Index ID**, and the **Feed URL** with its **Username** and **Password** for protected feeds. Your edits stay when the feed refreshes.
 
-- **Refresh from Feed** reads the whole feed now, even if it looks unchanged, updating the details you haven't edited and picking up new episodes. To only check for new episodes, use the refresh button on the page.
+- **Refresh from Feed**, beside it, reads the whole feed now, even if it looks unchanged, updating the details you haven't edited and picking up new episodes. To only check for new episodes, use the refresh button on the page.
 - **Reset to Feed Details** throws away your edits to the name, artwork, author, description and website and uses what the feed has now.

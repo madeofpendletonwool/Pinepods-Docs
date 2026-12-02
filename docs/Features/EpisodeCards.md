@@ -37,4 +37,6 @@ Home, Feed and Podcasts show what you saw last time as soon as you open them, th
 
 The saved copy stays in your browser and belongs to your account on that server. Signing out deletes it.
 
-Artwork in lists and grids loads as small thumbnails that your Pinepods server makes from the original and keeps for a day, instead of the full-size image. Pages full of podcast covers, like **Podcasts** and **Home**, download a fraction of what they used to. If the server can't fetch an image (some covers hosted on a local network, for example), the app loads the original directly. The mobile app does the same once you're signed in to a server.
+Artwork in lists and grids loads as small thumbnails that your Pinepods server makes from the original and keeps for a week, instead of the full-size image. Pages full of podcast covers, like **Podcasts** and **Home**, download a fraction of what they used to. If the server can't fetch an image (some covers hosted on a local network, for example), the app loads the original directly. The mobile app does the same once you're signed in to a server.
+
+The server resizes only a couple of images at a time, so a page with lots of covers it hasn't seen before can take a moment to fill in the first time. Images over 20 MB aren't fetched by the server, so the app loads them straight from their source, and images too big to resize in 64 MB of memory are sent at full size.

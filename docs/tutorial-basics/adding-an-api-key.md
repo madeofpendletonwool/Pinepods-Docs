@@ -6,7 +6,7 @@ Manage them under **Settings → Account & security → API Keys**.
 
 ## Creating a key
 
-Click **Request API Key**. The new key is shown once, in **New Api Key Created**. Copy it somewhere safe; you can't view it again. If you lose it, create a new one and delete the old.
+Click **Request API Key**. The new key is shown once, in **New Api Key Created**. Click the copy button beside it and keep it somewhere safe; you can't view it again. If you lose it, create a new one and delete the old.
 
 ## The key list
 
@@ -16,7 +16,7 @@ Signing in to the web, desktop or mobile app uses one of your existing keys, or 
 
 ## Deleting a key
 
-Click a key, then **Delete**. Anything using it stops working at once. This can't be undone.
+Click a key, then **Delete** in the confirmation dialog. Anything using it stops working at once. This can't be undone.
 
 :::tip
 Apps that sync through the [PinePods gpodder server](../tutorial-extras/gpodder-sync.md) (AntennaPod, Kasts and others) use app passwords, not API keys.

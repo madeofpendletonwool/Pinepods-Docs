@@ -11,7 +11,15 @@ Pinepods has two kinds of downloads:
 
 Download an episode with **Download Episode** in its menu. To download a whole podcast, use the download-all button on the podcast's page. To download every new episode as it arrives, see [Auto-Download](./AutoDownload.md).
 
-**Downloads** in the sidebar lists your server downloads, grouped by podcast, with search, **Completed** and **In Progress** filters, and **Select** for deleting several at once. Progress of running downloads shows in the [Activity panel](../tutorial-extras/SettingUpNotifications.md#the-activity-panel).
+**Downloads** in the sidebar lists your server downloads. The top line shows how many episodes and podcasts you have downloaded and how much space they take.
+
+- **Episodes** lists every download in one list, newest first. Sort it by release date, **Recently downloaded**, length or title.
+- **Podcasts** shows one tile per podcast with its episode count and size. Click a tile to list only that podcast's episodes, or pick the podcast from the **All podcasts** menu. **All podcasts** goes back to everything.
+- The search box matches episode titles and podcast names. Every word you type has to match, in any order, so `kerr law` finds *We now have Kerr's Law*.
+- **Unplayed**, **In Progress** and **Completed** narrow the list. The counts and sizes follow the search and filter.
+- **Select** turns on checkboxes. **Select all** selects every download that matches the current search, filter and podcast, then **Delete** removes them, for example every completed download at once.
+
+Progress of running downloads shows in the [Activity panel](../tutorial-extras/SettingUpNotifications.md#the-activity-panel).
 
 Files are written to `/opt/pinepods/downloads` inside the container. Mount it to wherever they should live on the host, and set `PUID`/`PGID` to your host user so the files are readable there:
 

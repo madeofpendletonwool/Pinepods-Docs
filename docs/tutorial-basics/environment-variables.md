@@ -1,6 +1,6 @@
 ---
 sidebar_label: Environment Variables
-keywords: [environment variables, env, docker compose, configuration, PINEPODS_SYNC_CRON, PINEPODS_PUBLIC_URL, PINEPODS_REFRESH_MAX_INTERVAL, DB_WAIT_TIMEOUT]
+keywords: [environment variables, env, docker compose, configuration, PINEPODS_SYNC_CRON, PINEPODS_PUBLIC_URL, PINEPODS_REFRESH_MAX_INTERVAL, DB_WAIT_TIMEOUT, SEARCH_ENABLED, PEOPLE_ENABLED, privacy]
 ---
 
 # PinePods Environment Variables Guide
@@ -15,6 +15,8 @@ Below are all the environment variables supported by PinePods. These should be c
 |----------|---------------|----------|-------------|
 | `SEARCH_API_URL` | `https://search.pinepods.online/api/search` | No | URL of the search API. Change it only if you run your own search service |
 | `PEOPLE_API_URL` | `https://people.pinepods.online` | No | URL of the people/person lookup API |
+| `SEARCH_ENABLED` | `true` | No | Set to `false` and Pinepods never contacts the search service: no podcast search, no Discover, and no Podping unless `PINEPODS_PODPING_URL` is set. You add podcasts by their feed URL. See [Running without outside services](#running-without-outside-services) |
+| `PEOPLE_ENABLED` | `true` | No | Set to `false` and Pinepods never contacts [PodPeopleDB](../tutorial-extras/podpeopledb.md). Hosts and guests from the feeds still show, and people you add stay on your server |
 | `HOSTNAME` | - | No | The URL where you will access the app (e.g., `https://pods.example.com`), used in RSS feed links. Without it, links use the address each request came in on; set it behind a reverse proxy that doesn't pass `X-Forwarded-Host` |
 | `SERVER_URL` | (falls back to `HOSTNAME`) | No | Explicit public URL for building absolute RSS feed links. Checked before `HOSTNAME`; set it if your container platform overrides `HOSTNAME` (see note below) |
 | `DEFAULT_LANGUAGE` | `en` | No | Language the web app uses until a user picks their own. A language code such as `en`, `de`, `fr`, `pt-BR` or `zh-Hans` |
@@ -122,6 +124,15 @@ These are only used the first time PinePods sets up a new database, and only whe
 | `FULLNAME` | - | No | Initial admin full name |
 | `EMAIL` | - | No | Initial admin email address |
 
+## Running without outside services
+
+By default Pinepods uses two services the project hosts: the search service (`SEARCH_API_URL`) for finding podcasts, Discover and Podping, and [PodPeopleDB](../tutorial-extras/podpeopledb.md) (`PEOPLE_API_URL`) for community host and guest credits. Pinepods works without either:
+
+- `SEARCH_ENABLED=false`: the search box and **Discover** are hidden. Add podcasts with **Custom Feed** on the Podcasts page (or OPML import). Matching podcasts to the Podcast Index under **Settings** works only by entering an id.
+- `PEOPLE_ENABLED=false`: hosts and guests from the feeds themselves still show, and people you add with **Add people** are kept on your server instead of being shared.
+
+Either way, Pinepods never sends the address of a private feed anywhere. A feed counts as private when it has a username and password, or its address carries something that looks like a key (a query string such as `?auth=…`, a long token in the path, or a paid-feed host such as Patreon or Supercast). Those podcasts are looked up in PodPeopleDB only by their Podcast Index id or `podcast:guid`, if they have one.
+
 ## Feed Refreshing, Podping and Podcast People
 
 How these work is explained in [Feed updates, feed problems and Podping](../Features/feed-updates.md).
@@ -132,7 +143,7 @@ How these work is explained in [Feed updates, feed problems and Podping](../Feat
 | `PINEPODS_REFRESH_CRON` | - | No | Deprecated. Only read when `PINEPODS_REFRESH_MAX_INTERVAL` isn't set; the gap between its runs becomes the maximum interval |
 | `PINEPODS_PODPING_URL` | the search service (`SEARCH_API_URL` without `/api/search`) | No | Where Podping announcements are read from. See [Podping](../Features/feed-updates.md#podping) |
 | `PINEPODS_PODPING_INTERVAL` | `60` | No | Seconds between Podping reads |
-| `PEOPLE_SYNC_ENABLED` | `true` | No | Set to `false` to stop the background sync of host and guest credits from [PodPeopleDB](../tutorial-extras/podpeopledb.md). Credits from the feeds themselves still work |
+| `PEOPLE_SYNC_ENABLED` | `true` | No | Set to `false` to stop only the background sync of host and guest credits from [PodPeopleDB](../tutorial-extras/podpeopledb.md). Credits from the feeds themselves still work. `PEOPLE_ENABLED=false` turns off every PodPeopleDB call |
 
 ## Podcast Sync (gpodder)
 

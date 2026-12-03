@@ -22,6 +22,8 @@ If a podcast isn't in any directory, add it by its feed URL: see [Adding a Feed 
 
 ![Seach Button](/img/search.png)
 
+If the admin has turned the search service off (`SEARCH_ENABLED=false`), the search box isn't shown. Add podcasts by their feed URL with **Custom Feed** on the Podcasts page.
+
 ## Searching your library
 
 **Search** in the sidebar searches what you already have: episode titles, show notes and descriptions across everything you subscribe to, plus episodes of other podcasts you've played, saved, queued or downloaded. Links and web addresses in show notes aren't searched. To search one podcast's episodes, use the search box on its page (see [The episode list](./PodcastOptions.md#the-episode-list)).

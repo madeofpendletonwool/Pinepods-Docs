@@ -79,6 +79,8 @@ SEARCH_API_URL: 'https://your-domain.com/api/search'
 
 Pinepods also reads [Podping](../Features/feed-updates.md#podping) announcements from the same service (`SEARCH_API_URL` without `/api/search`), unless `PINEPODS_PODPING_URL` points elsewhere.
 
+To run Pinepods without any search service, set `SEARCH_ENABLED=false`. See [Running without outside services](../tutorial-basics/environment-variables.md#running-without-outside-services).
+
 ---
 
 ## 📚 API Reference

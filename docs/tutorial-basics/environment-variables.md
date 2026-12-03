@@ -116,7 +116,7 @@ OIDC is turned on when `OIDC_PROVIDER_NAME`, `OIDC_CLIENT_ID` and `OIDC_CLIENT_S
 
 ## Initial Admin Account Setup
 
-These are only used the first time PinePods sets up a new database, and only when all four are set. Otherwise the web app asks you to create the first admin account when you first open it.
+These are only used the first time PinePods sets up a new database, and only when all four are set. Otherwise the web app asks you to create the first admin account when you first open it. If only some are set, the server logs a warning naming the missing ones and creates no admin.
 
 | Variable | Default Value | Required | Description |
 |----------|---------------|----------|-------------|

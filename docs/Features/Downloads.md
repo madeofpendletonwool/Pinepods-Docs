@@ -48,6 +48,8 @@ The value in Settings is your default; a podcast's own setting overrides it, and
 | **Save episode cover art sidecar** | Saves each episode's artwork as an image file next to the audio. |
 | **Save episode metadata sidecar** | Saves episode details next to the audio, in the **Metadata sidecar format** you pick: **JSON**, **XML (RSS item)**, **FFMETADATA (ffmpeg)** or **Both JSON + XML**. **Write sidecars into a metadata/ subfolder** puts them in a subfolder instead. |
 
+MP3 downloads always get ID3 tags: the episode title, the podcast as album and its author as artist, release date, description, feed URL and cover art, with the genre set to Podcast. Other formats, such as M4A, Ogg, FLAC and WebM, are saved exactly as the podcast publishes them, since an ID3 tag in front of them stops some players from opening the file.
+
 ## Device downloads (mobile)
 
 Download an episode from its menu or the download button on its card. The **Downloads** screen lists what's on the device, and download activity shows progress while files come in.

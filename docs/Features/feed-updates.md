@@ -49,6 +49,7 @@ YouTube channels follow the same schedule, worked out from their videos.
 - **Video filters** (the channel's settings, under the download limit): add only videos of at least or at most a number of minutes, or only videos whose title contains some text (any case). For example, a channel's 45-minute-plus podcast episodes without its short clips, nothing over 2 hours to leave out streams, or only titles with "The Standup". Videos a filter turns down aren't added or downloaded. Filters apply to new videos; videos already added stay. Each subscriber has their own filters.
 - **If the RSS feed fails**, Pinepods lists the channel's 15 newest videos with yt-dlp instead. If that fails too, the channel shows up under [Feed problems](#feed-problems) like any other feed.
 - Videos that yt-dlp can't read (members-only, private, upcoming premieres) are skipped without counting as a failure.
+- **If YouTube blocks the server** (yt-dlp is asked to sign in to prove it isn't a bot, or is rate limited) and no new video can be read, the refresh counts as failed. The channel's new videos are tried again on its next refresh instead of being passed over.
 - **Old videos past your cutoff are removed**, except ones you've played, saved, queued, downloaded, or added to a playlist or collection.
 - New videos show up in **Refresh** in the app as they arrive, the same way new podcast episodes do.
 

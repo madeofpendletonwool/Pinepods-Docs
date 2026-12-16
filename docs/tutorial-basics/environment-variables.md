@@ -17,7 +17,7 @@ Below are all the environment variables supported by PinePods. These should be c
 | `PEOPLE_API_URL` | `https://people.pinepods.online` | No | URL of the people/person lookup API |
 | `SEARCH_ENABLED` | `true` | No | Set to `false` and Pinepods never contacts the search service: no podcast search, no Discover, and no Podping unless `PINEPODS_PODPING_URL` is set. You add podcasts by their feed URL. See [Running without outside services](#running-without-outside-services) |
 | `PEOPLE_ENABLED` | `true` | No | Set to `false` and Pinepods never contacts [PodPeopleDB](../tutorial-extras/podpeopledb.md). Hosts and guests from the feeds still show, and people you add stay on your server |
-| `HOSTNAME` | - | No | The URL where you will access the app (e.g., `https://pods.example.com`), used in RSS feed links. Without it, links use the address each request came in on; set it behind a reverse proxy that doesn't pass `X-Forwarded-Host` |
+| `HOSTNAME` | - | No | The URL where you will access the app (e.g., `https://pods.example.com`), used in RSS feed links and to [share local, private and YouTube podcasts with gpodder apps](../tutorial-extras/gpodder-sync.md#local-private-and-youtube-podcasts). Without it, links use the address each request came in on; set it behind a reverse proxy that doesn't pass `X-Forwarded-Host` |
 | `SERVER_URL` | (falls back to `HOSTNAME`) | No | Explicit public URL for building absolute RSS feed links. Checked before `HOSTNAME`; set it if your container platform overrides `HOSTNAME` (see note below) |
 | `DEFAULT_LANGUAGE` | `en` | No | Language the web app uses until a user picks their own. A language code such as `en`, `de`, `fr`, `pt-BR` or `zh-Hans` |
 

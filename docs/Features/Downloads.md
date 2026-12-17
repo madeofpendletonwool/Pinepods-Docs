@@ -48,6 +48,8 @@ The value in Settings is your default; a podcast's own setting overrides it, and
 | **Save episode cover art sidecar** | Saves each episode's artwork as an image file next to the audio. |
 | **Save episode metadata sidecar** | Saves episode details next to the audio, in the **Metadata sidecar format** you pick: **JSON**, **XML (RSS item)**, **FFMETADATA (ffmpeg)** or **Both JSON + XML**. **Write sidecars into a metadata/ subfolder** puts them in a subfolder instead. |
 
+MP3 downloads always get ID3 tags: the episode title, the podcast as album and its author as artist, release date, description, feed URL and cover art, with the genre set to Podcast. Other formats, such as M4A, Ogg, FLAC and WebM, are saved exactly as the podcast publishes them, since an ID3 tag in front of them stops some players from opening the file.
+
 ## Device downloads (mobile)
 
 Download an episode from its menu or the download button on its card. The **Downloads** screen lists what's on the device, and download activity shows progress while files come in.
@@ -80,6 +82,12 @@ Episodes on your computer play from the file wherever you start them, without st
 - If the server can't be reached when the app starts, it opens **Local Downloads** instead of the sign-in page. **Sign in to your server** goes back once it's reachable again.
 - The sign-in page has **Listen offline** whenever there are downloads on the computer.
 - Listening progress made offline is kept and sent to the server when you're back online.
+
+#### Automatic downloads
+
+To keep a podcast's newest episodes on your computer, open the podcast, then its options (the gear button), and set **Download to this computer automatically** to how many to keep. The app downloads that many of the podcast's newest unplayed episodes, and once you've played one it removes it and downloads the next. Episodes you downloaded yourself are never removed this way. The check runs shortly after the app starts and every 15 minutes while it's running.
+
+**Delete played downloads** under **Settings → Desktop app → Downloads on this computer** also removes episodes you downloaded yourself once they're marked as played.
 
 Episodes are downloaded through your server when it has a copy (YouTube videos, [local media](./LocalPodcasts.md) and server downloads), otherwise from the podcast's feed. Up to two download at once; the rest wait their turn.
 

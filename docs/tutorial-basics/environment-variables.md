@@ -1,6 +1,6 @@
 ---
 sidebar_label: Environment Variables
-keywords: [environment variables, env, docker compose, configuration, PINEPODS_SYNC_CRON, PINEPODS_PUBLIC_URL, PINEPODS_REFRESH_MAX_INTERVAL, DB_WAIT_TIMEOUT, SEARCH_ENABLED, PEOPLE_ENABLED, privacy]
+keywords: [environment variables, env, docker compose, configuration, DEMO_MODE, PINEPODS_SYNC_CRON, PINEPODS_PUBLIC_URL, PINEPODS_REFRESH_MAX_INTERVAL, DB_WAIT_TIMEOUT, SEARCH_ENABLED, PEOPLE_ENABLED, privacy]
 ---
 
 # PinePods Environment Variables Guide
@@ -17,7 +17,7 @@ Below are all the environment variables supported by PinePods. These should be c
 | `PEOPLE_API_URL` | `https://people.pinepods.online` | No | URL of the people/person lookup API |
 | `SEARCH_ENABLED` | `true` | No | Set to `false` and Pinepods never contacts the search service: no podcast search, no Discover, and no Podping unless `PINEPODS_PODPING_URL` is set. You add podcasts by their feed URL. See [Running without outside services](#running-without-outside-services) |
 | `PEOPLE_ENABLED` | `true` | No | Set to `false` and Pinepods never contacts [PodPeopleDB](../tutorial-extras/podpeopledb.md). Hosts and guests from the feeds still show, and people you add stay on your server |
-| `HOSTNAME` | - | No | The URL where you will access the app (e.g., `https://pods.example.com`), used in RSS feed links. Without it, links use the address each request came in on; set it behind a reverse proxy that doesn't pass `X-Forwarded-Host` |
+| `HOSTNAME` | - | No | The URL where you will access the app (e.g., `https://pods.example.com`), used in RSS feed links and to [share local, private and YouTube podcasts with gpodder apps](../tutorial-extras/gpodder-sync.md#local-private-and-youtube-podcasts). Without it, links use the address each request came in on; set it behind a reverse proxy that doesn't pass `X-Forwarded-Host` |
 | `SERVER_URL` | (falls back to `HOSTNAME`) | No | Explicit public URL for building absolute RSS feed links. Checked before `HOSTNAME`; set it if your container platform overrides `HOSTNAME` (see note below) |
 | `DEFAULT_LANGUAGE` | `en` | No | Language the web app uses until a user picks their own. A language code such as `en`, `de`, `fr`, `pt-BR` or `zh-Hans` |
 
@@ -160,12 +160,28 @@ How these work is explained in the [Podcast Sync Guide](../tutorial-extras/gpodd
 
 ## AI Features
 
-Transcripts and ad detection run in the optional `pinepods-ai` container. See [Setting Up the AI Container](../AI/Setup.md), which also lists the AI container's own variables.
+Transcripts and ad detection run in the optional `pinepods-ai` container or on external services. See [Setting Up the AI Container](../AI/Setup.md), which also lists the AI container's own variables.
 
 | Variable | Default Value | Required | Description |
 |----------|---------------|----------|-------------|
-| `PINEPODS_AI_URL` | - | No | Address of the AI container, e.g. `http://pinepods-ai:8100`. AI features stay off while it's unset |
+| `PINEPODS_AI_URL` | - | No | Address of the AI container, e.g. `http://pinepods-ai:8100`. Unset, only external services set up in **Settings → AI** can be used. See [Without the AI container](../AI/Setup.md#without-the-ai-container) |
 | `PINEPODS_AI_TOKEN` | - | No | Shared secret sent to the AI container. Must match the AI container's `PINEPODS_AI_TOKEN` if you set one there |
+
+## Public demo mode
+
+For running a public demo server, like try.pinepods.online. Leave these unset on a normal install.
+
+With `DEMO_MODE` on, the login page gets a **Try the demo** button that creates a throwaway account and signs the visitor in. A banner shows how long the demo has left, and the account and everything in it are deleted when time runs out. Anything that would write files on the server, send mail, reach servers the visitor names, or change the server is turned off: server downloads, uploads, OPML import, backups, email, single sign-on, sync and the gpodder server, YouTube, AI, and every admin setting.
+
+| Variable | Default Value | Required | Description |
+|----------|---------------|----------|-------------|
+| `DEMO_MODE` | `false` | No | `true` makes the server a public demo |
+| `DEMO_SESSION_MINUTES` | `120` | No | How long a demo account lives |
+| `DEMO_MAX_SESSIONS` | `50` | No | How many demo accounts may exist at once. Past it, new visitors are asked to try again later |
+| `DEMO_SESSIONS_PER_IP_HOUR` | `6` | No | New demo accounts per visitor address per hour |
+| `DEMO_SEED_FEEDS` | - | No | Feeds each new demo account starts subscribed to, comma separated. Feeds with a few hundred episodes load in a second or two |
+
+A ready-made compose file is in the repository at `deployment/docker/compose-files/docker-compose-demo/docker-compose.yml`. It uses SQLite and keeps the downloads and backups folders in memory. To start over from nothing, for example nightly from cron, run `docker compose down -v && docker compose up -d`.
 
 ## Logging & Debugging
 

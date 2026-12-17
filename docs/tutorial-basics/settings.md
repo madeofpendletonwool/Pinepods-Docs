@@ -36,6 +36,7 @@ While any podcasts are unlinked, the web app leaves a notice in the Activity cen
 | **Users & sign-in** | **User Management**: create, edit and delete users. [User Management](./user-management.md) · **User Self Service Settings**: let people create their own accounts. [User Self Service](./UserSelfService.md) · **OIDC/SSO Settings**: single sign-on providers. [OIDC Setup](../tutorial-extras/OIDC-setup.md) |
 | **Downloads** | **Download Settings**: turn server downloads on or off, cover and metadata sidecar files. [Downloads](../Features/Downloads.md#server-download-settings-admins) · **YouTube (yt-dlp)**: yt-dlp version and updates. [YouTube Channels](../Features/YouTube.md#keeping-yt-dlp-working-admins) |
 | **Podcast update services** | Podping and the search service status. [Podping](../Features/feed-updates.md#podping) |
+| **Trusted networks** | Private networks and host names Pinepods may fetch feeds, episodes and artwork from, and a checker for any feed URL. [Trusted Networks](../tutorial-extras/TrustedNetworks.md) |
 | **Email Settings** | The mail server for password resets. [Email and Password Resets](../tutorial-extras/PasswordResets.md) |
 | **AI** | For admins, AI sits here: the **AI features** switch, models and the job queue. [AI Setup](../AI/Setup.md) |
 | **Backup & restore** | **Backup Server** and **Restore Server**: database backups, scheduled and manual, and restores. [Server Backup and Restore](./Backup-Restore.md) |

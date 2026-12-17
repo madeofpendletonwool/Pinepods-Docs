@@ -1,11 +1,13 @@
 # AI Transcription
 
-With the [AI container](./Setup.md) running, Pinepods can generate a **timecoded transcript**
-for any episode using Whisper speech-to-text. This is separate from **built-in** transcripts
-that some podcasts publish in their feed — both show up in the same place.
+Pinepods can generate a **timecoded transcript** for any episode with Whisper
+speech-to-text, run in the [AI container](./Setup.md) or on an external transcription
+server. This is separate from **built-in** transcripts that some podcasts publish in their
+feed — both show up in the same place.
 
-:::note Requires the AI container
-Transcription needs `pinepods-ai` running and `PINEPODS_AI_URL` set. Without it, the
+:::note Requires the AI container or a transcription server
+Transcription needs either `pinepods-ai` running with `PINEPODS_AI_URL` set, or an
+[external transcription server](#using-an-external-transcription-server). Without one, the
 transcription controls are hidden. See [Setup](./Setup.md).
 :::
 
@@ -23,22 +25,22 @@ it's done, the transcript appears in the tab.
 
 ### Several episodes at once
 
-On a podcast's page, use **Select**, tick the episodes and click **Transcribe**. They're transcribed one at a time, and each waits in the [Activity panel](../tutorial-extras/SettingUpNotifications.md#the-activity-panel) as **Queued**. Click a queued episode's **×** to cancel it before it starts.
-
-### Several episodes at once
-
-On a podcast's page, click **Select**, tick the episodes, and click **Transcribe**. Each one
-shows up as a queued job, and they run one at a time so the AI container isn't overloaded.
-Episodes that already have an AI transcript are skipped. The selection stays, so you can add
-the same episodes to a [collection](../Features/Collections.md) afterwards. The mobile app has
-the same **Transcribe** action in a podcast's select mode.
+On a podcast's page, click **Select**, tick the episodes, and click **Transcribe**. They're
+transcribed one at a time, and each waits in the
+[Activity panel](../tutorial-extras/SettingUpNotifications.md#the-activity-panel) as **Queued**;
+click a queued episode's **×** to cancel it before it starts. Episodes that already have an AI
+transcript are skipped. The selection stays, so you can add the same episodes to a
+[collection](../Features/Collections.md) afterwards. The mobile app has the same **Transcribe**
+action in a podcast's select mode.
 
 ### Automatically, per podcast
 
 In a podcast's settings, turn on **Auto-transcribe new episodes**. From then on, new
 episodes for that podcast are transcribed automatically as they arrive.
 
-- This is **opt-in per podcast** — there is no "transcribe everything" switch.
+- It's **opt-in per podcast**, unless an admin turns on **Auto-transcribe every podcast**
+  (see [Automatic for every podcast](./Setup.md#automatic-for-every-podcast)). Then every
+  podcast's option shows as on and locked.
 - It only affects **new** episodes going forward, not your back catalog.
 
 ## Reading the transcript
@@ -81,9 +83,27 @@ API key in the `Api-Key` header.
   view — and what [ad detection](./AdDetection.md) uses to map detected ads back to precise
   time ranges.
 
+## Using an external transcription server
+
+Instead of the AI container, Pinepods can send audio to any server with an OpenAI-style
+`/audio/transcriptions` endpoint: [Speaches](https://speaches.ai/), faster-whisper-server,
+whisper.cpp's server, OpenAI, Groq and others. In **Settings → AI**, set
+**Transcription backend** to **OpenAI-compatible server** and fill in:
+
+| Field | What to enter |
+| --- | --- |
+| **Server URL** | The base URL including the API version, e.g. `http://whisper:8000/v1` or `https://api.openai.com/v1`. Pinepods posts to `<URL>/audio/transcriptions`. |
+| **API key** | Optional. Sent as a bearer token; stored encrypted and never shown back. |
+| **Model** | The server's model name, e.g. `whisper-1` for OpenAI or `Systran/faster-whisper-small` for Speaches. |
+| **Language** | Optional ISO-639-1 code such as `en` or `de`. Blank lets the server detect it. |
+| **Chunk length** | Seconds of audio per request, 10–780 (default 600). Pinepods cuts the audio at a pause near each chunk end. Every allowed length fits OpenAI's 25 MB upload limit; lower it if another server rejects large uploads. |
+
+Pinepods decodes the audio itself and sends it in chunks, so episodes of any length work.
+With a cloud service, the episode's audio is sent to that service.
+
 ## Choosing a model
 
-The Whisper model is set in **Settings → AI → Models**. Trade-offs:
+With the AI container, the Whisper model is set in **Settings → AI → Models**. Trade-offs:
 
 | Model | Speed | Accuracy | Notes |
 | --- | --- | --- | --- |
@@ -98,10 +118,12 @@ volume.
 
 - **It's slow.** That's expected on CPU. A one-hour episode can take many minutes. Use a
   smaller model, or a GPU-enabled setup, if speed matters.
-- **The button is missing.** The AI container isn't connected — check `PINEPODS_AI_URL` and
-  that the sidecar is healthy (Settings → AI shows the connection status).
+- **The button is missing.** No transcription backend is ready. With the AI container,
+  check `PINEPODS_AI_URL` and that the sidecar is healthy (Settings → AI shows the
+  connection status). With an external server, check that its URL and model are saved in
+  Settings → AI.
 - **Nothing transcribes automatically.** Auto-transcribe is off by default; enable it per
-  podcast.
+  podcast, or for every podcast in Settings → AI.
 - **Several episodes at once.** Transcriptions run one at a time; the rest wait their turn
   (`PINEPODS_AI_MAX_TRANSCRIBE_JOBS` raises the limit). A job cut off by a restart is marked
   failed and can be started again; automatic jobs retry once on their own.

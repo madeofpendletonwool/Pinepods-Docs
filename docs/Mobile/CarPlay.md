@@ -7,7 +7,7 @@ The CarPlay screen has these tabs:
 | Tab | |
 |---|---|
 | **Home** | **Up Next** across the top: artwork for the next episodes in your queue. Tap one to play it, or tap **Up Next** for the whole queue. Below it, the episode playing now, episodes you're in the middle of and recent episodes. |
-| **Now Playing** | The current episode. |
+| **Now Playing** | The current episode. The speed button steps through playback speeds; the new speed applies on the phone too, and changing it while paused stays paused. |
 | **Saved** | Your saved episodes. |
 | **More** | **Queue**, **Downloads**, **History**, **Podcasts** and **Playlists**. |
 

@@ -37,6 +37,8 @@ YouTube changes often break yt-dlp until a new yt-dlp comes out, so the copy ins
 
 If YouTube videos stop downloading, try **Update now** first.
 
+YouTube also makes yt-dlp run a JavaScript challenge before it hands out a video's audio; without one, downloads fail with `HTTP Error 403: Forbidden`. The Pinepods image includes QuickJS for this and turns it on in `/etc/yt-dlp.conf`, so there's nothing to install.
+
 ## When subscribing fails
 
 If a channel can't be read, the error says why, using yt-dlp's own message. A message saying **YouTube is blocking requests from this server's IP address** means YouTube asked yt-dlp to sign in or prove it isn't a bot. That's YouTube refusing the server's connection, which is common behind a VPN or on a datacenter or VPS connection, even when yt-dlp works on another computer on a different route. Pinepods can't get around it. Try sending the server's traffic out a different way, for example by leaving it off the VPN.

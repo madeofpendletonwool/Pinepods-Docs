@@ -19,6 +19,12 @@ The desktop apps for Linux, Windows and macOS are on the [releases page](https:/
 | **Windows** | `Pinepods_<version>_x64-setup.exe` or `Pinepods_<version>_x64_en-US.msi`; both install the app, use whichever your system prefers |
 | **macOS** | `Pinepods_<version>_aarch64.dmg`, for Apple Silicon Macs. Open it and drag Pinepods to Applications |
 
+The macOS app isn't notarized by Apple yet. The first time you open it, macOS says it can't verify Pinepods: click **Done**, then go to **System Settings → Privacy & Security** and click **Open Anyway**. If macOS instead says Pinepods "is damaged and can't be opened" (the first 0.9.3 download did this), run this in Terminal and open it again:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Pinepods.app
+```
+
 Linux also has:
 
 - **Flatpak** ([Flathub](https://flathub.org/apps/com.gooseberrydevelopment.pinepods)): `flatpak install flathub com.gooseberrydevelopment.pinepods`

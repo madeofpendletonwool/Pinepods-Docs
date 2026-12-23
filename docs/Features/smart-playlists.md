@@ -43,7 +43,7 @@ The totals respect **Max Episodes**, so a playlist capped at 20 counts only thos
 ### Filter by Podcasts (Optional)
 - **Purpose**: Limit episodes to specific podcasts in your collection
 - **Options**:
-  - None selected = Include episodes from ALL podcasts
+  - None selected = Include episodes from ALL podcasts, except those with [**Show in Feed**](./HidingEpisodes.md#leave-a-podcast-out-of-the-feed) turned off
   - Select specific podcasts = Only include episodes from those podcasts
 - **Effect**: Acts as a primary filter - only episodes from selected podcasts will be considered for other criteria
 
@@ -133,6 +133,8 @@ Determines the order episodes appear in your playlist:
 - **Important**: This is applied AFTER sorting, so you get the "best" X episodes according to your sort criteria
 
 ## How Filtering Works (Order of Operations)
+
+[Hidden episodes](./HidingEpisodes.md#hide-an-episode) are never in a smart playlist.
 
 1. **Podcast Filter**: Start with episodes from selected podcasts (or all if none selected)
 2. **Time Filter**: Remove episodes outside the time window (if specified)

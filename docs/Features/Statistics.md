@@ -43,11 +43,11 @@ The same data is available from `GET /api/data/rewind?user_id=…&period=YYYY` o
 | Item | What it is |
 |---|---|
 | **Listened in (year)** | Listening time this calendar year. |
-| **Episodes Finished** | Episodes you listened to at least 90% of, with that as a share of every episode you started (the completion rate). |
+| **Episodes Finished** | Episodes you listened to at least 90% of, with that as a share of every episode you started (the completion rate). Episodes you [marked as completed in bulk](./HidingEpisodes.md#mark-episodes-as-completed) don't count. |
 | **Day Streak** | How many days in a row you've listened, up to today (or yesterday if you haven't listened yet today), with your best run underneath. |
 | **Days Listened** | How many different days you've listened on. |
 | **Episodes Played** | How many different episodes you've started. |
-| **Left to Hear** | Episodes in your subscriptions you haven't started, and how long they'd take to hear. |
+| **Left to Hear** | Episodes in your subscriptions you haven't started, completed or [hidden](./HidingEpisodes.md#hide-an-episode), and how long they'd take to hear. |
 | **Time Saved** | Time saved by playback speed and by skipping silence and ads. Shown once there is a minute of it. See [Time saved](ListeningProgress.md#time-saved). |
 | **Activity** | A calendar of the last six months, darker on days you listened more. |
 | **Time of Day** | Listening by hour, with your busiest hour highlighted. |

@@ -18,10 +18,30 @@ The queue is your up-next list. It's saved on the server, so the web app, the de
 
 The **Queue** button in the player opens the queue panel next to whatever page you're on. It shows **Now Playing** and the episodes after it. Drag episodes to reorder them.
 
-**Manage queue** opens a larger view:
+**Manage queue**, in the panel and on the **Queue** page, opens a larger view:
 
-- **Sort** by **Manual order**, **Date: newest first**, **Date: oldest first**, or **Group by podcast**, check the **Preview of new order**, and click **Apply new order**. This rewrites the queue order and can't be undone.
+- Pick an order under **Sort** (see [Shuffle and sort](#shuffle-and-sort)), check the **Preview of new order**, and click **Apply new order**. This rewrites the queue order and can't be undone.
 - Search the queue, tick episodes, and **Remove selected**.
+
+In the mobile apps, tap the shuffle button above the queue and pick an order. It's applied right away, and **Undo** puts the old order back.
+
+### Shuffle and sort
+
+| Order | What it does |
+|---|---|
+| **Shuffle** | Puts the queue in a random order. |
+| **Smart shuffle** | Spreads each podcast's episodes evenly over the queue, so one podcast doesn't fill the next few hours. Each podcast's own episodes stay oldest first. |
+| **Newest first**, **Oldest first** | By publication date. |
+| **Shortest first**, **Longest first** | By the full length of the episode. |
+| **Group by podcast** | Keeps each podcast's episodes together. On the web it's a switch you can combine with any order except **Smart shuffle**. |
+
+- The episode that's playing keeps its place, including one playing on another of your devices.
+- An order is applied once. Episodes you add afterwards go where **Add to queue position** puts them, and you can still drag episodes around.
+- The server does the sorting, so every app gets the same result. YouTube videos are sorted along with podcast episodes.
+
+### Time left
+
+The queue shows how much listening is left in it. Episodes you've started count only what's left, and finished ones don't count. The time is for normal speed: it isn't adjusted for your playback speed, which can differ per podcast.
 
 Finishing an episode, or marking it complete, removes it from the queue.
 
@@ -31,7 +51,7 @@ When an episode ends, Pinepods picks the next one in this order:
 
 1. **Playing from a playlist:** the next episode in that [playlist](./smart-playlists.md).
 2. **Auto-play next episode** is on for the podcast: the next newer episode of the same podcast you haven't finished. Use this for shows meant to be heard in order, like audio dramas or courses. It's off by default and set per podcast in the podcast's settings, and switching it on while an episode of that podcast is playing applies to that episode too. The next episode isn't added to your queue. After the newest episode there's nothing newer, so the queue takes over.
-3. Otherwise: the next unfinished episode in your queue. In the mobile apps you can turn this off with **Settings → Playback → Play the queue automatically**; playback then stops at the end of the episode, while playlists and **Auto-play next episode** still carry on.
+3. Otherwise: the next unfinished episode in your queue. To turn this off, switch off **Play the queue automatically** under **Settings → Playback → Playback Settings** (web and desktop) or **Settings → Playback** (mobile). Playback then stops at the end of the episode, while playlists and **Auto-play next episode** still carry on. The setting is saved on the server and applies to every app you use, including Android Auto and CarPlay. If you turned it off in a mobile app before the server kept it, the app moves your choice to your account.
 
 If none of these finds anything, playback stops.
 

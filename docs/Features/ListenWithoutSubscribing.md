@@ -28,7 +28,7 @@ Unsubscribing removes the podcast and what you did with its episodes, as it alwa
 
 Pinepods forgets a podcast you never subscribed to once nothing of yours uses it any more (no listens, played marks, saves, queue entries, downloads or collection entries for its episodes) and it hasn't been used for 30 days. This runs with the nightly cleanup.
 
-A transcript you made is kept with the episode while the podcast is still around, but it doesn't keep the podcast around by itself. Save the episode or add it to a collection to keep it.
+A transcript you made is kept with the episode while the podcast is still around, but it doesn't keep the podcast around by itself. Save the episode or add it to a collection to keep it. A transcript you [uploaded](./Transcript.md#upload-your-own) does keep it.
 
 :::note Private and YouTube feeds
 This works for regular podcast feeds. Feeds that need a username and password, YouTube channels and local podcasts need a subscription first.

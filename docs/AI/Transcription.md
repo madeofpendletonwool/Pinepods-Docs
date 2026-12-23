@@ -60,8 +60,8 @@ then left alone until one of them is queued.
   from that copy. With server downloads turned off, it is transcribed from the stream.
 - Each episode is processed once. Queueing it again, or another user queueing it, doesn't
   repeat the work.
-- Episodes already in the queue when you turn this on aren't processed. Add or play them
-  again.
+- Episodes already in the queue when you turn this on aren't processed. Remove
+  one and add it again to have it done.
 - Adding to the queue is as fast as before. The work runs in the background, one episode at a
   time, and shows in the
   [Activity panel](../tutorial-extras/SettingUpNotifications.md#the-activity-panel).

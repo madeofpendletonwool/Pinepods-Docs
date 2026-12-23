@@ -89,6 +89,7 @@ module.exports = {
       label: 'Mobile',
       items: [
         'Mobile/SettingUpMobileApp',
+        'Mobile/ServerConnection',
         'Mobile/CarPlay',
         'Mobile/AndroidAuto',
         'Mobile/AndroidWidget',

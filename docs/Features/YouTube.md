@@ -17,8 +17,39 @@ Open the channel and its settings:
 |---|---|
 | **Youtube Download Episode Limit (days)** | Only keep videos from the last this-many days. Older ones are removed, except ones you've played, saved, queued, downloaded, or added to a playlist or collection. `0` keeps every video the channel lists. |
 | **Only add new videos that match** | Filters for new videos: **Shortest (minutes)**, **Longest (minutes)** and **Title contains**. Leave a field empty for no limit. For example, a minimum of 45 minutes keeps a channel's full episodes and skips its clips. Videos already added stay. |
+| **Leave out Shorts** | Off by default. New Shorts aren't added, and their audio isn't downloaded. Shorts already added are removed too, except ones you've played, saved, queued, downloaded, labelled, or added to a playlist or collection. |
+
+In the mobile apps these are under the channel's **⋯** menu, **Video settings**.
+
+Pinepods goes by YouTube's own list of a channel's videos to tell Shorts apart, so it doesn't matter how long a video is. Shorts added before you updated to a version with this option are recognised while they're among the channel's 15 newest videos. Older ones stay until your limit in days removes them.
 
 Each subscriber has their own limit and filters.
+
+## Skipping sponsors (SponsorBlock)
+
+[SponsorBlock](https://sponsor.ajay.app) is a community database of the sponsor reads, intros and other parts of YouTube videos people like to skip. Pinepods can use it so the web, desktop and mobile players jump over those parts. The audio itself isn't cut, so times and your listening position stay the same as on YouTube.
+
+It's off by default, and each user chooses for themselves. Turn on **Settings → Playback → Skip segments in YouTube videos (SponsorBlock)** (on mobile, **Settings → Skip segments in YouTube videos**), then pick what to skip:
+
+| Category | On at first | What it covers |
+|---|---|---|
+| **Sponsors** | Yes | Paid promotion and paid referrals |
+| **Self-promotion** | Yes | The creator's own merchandise, memberships or projects, and unpaid shout-outs |
+| **Reminders to subscribe** | Yes | Short reminders to like, subscribe or follow |
+| **Intros and pauses** | No | Intro animations and intermissions |
+| **Endcards and credits** | No | The end of the video once the content is over |
+| **Previews and recaps** | No | Clips of what's coming up or what happened before |
+| **Hooks and greetings** | No | Teasers, greetings and goodbyes |
+| **Tangents and jokes** | No | Asides that aren't needed to follow the video. Skips a lot |
+| **Non-music parts of music videos** | No | Parts of a music video without music |
+
+The setting applies to all your channels. Changed categories count from the next time you start a video. Skipped time is counted with skipped ads in your [statistics](./Statistics.md).
+
+**When segments show up.** People mark a video after it comes out, often hours later. Pinepods looks a new video up within about 10 minutes of adding it, then every hour for the first 6 hours, less often over the next days, and stops when the video is two weeks old. Older videos are looked up once. When you first turn it on, your videos are worked through newest first, about 300 an hour. If SponsorBlock can't be reached, Pinepods waits longer and longer between attempts, up to 6 hours. Segments sent in for a version of the video with a different length are ignored, because their times would be wrong.
+
+**What is sent.** Only your server talks to SponsorBlock, and only about videos from channels of users who turned this on. It sends the first 4 characters of a hash of the video's ID, which many videos share, and picks out the right video from the answer itself. It never sends the video's ID, anything about you, or which categories you picked, and lookups run on a schedule, not when you press play.
+
+**For admins.** Set `SPONSORBLOCK_ENABLED=false` to turn it off for everyone, or `SPONSORBLOCK_API_URL` to use a SponsorBlock mirror. See [Environment variables](../tutorial-basics/environment-variables.md#core-application-settings).
 
 ## Downloading videos
 

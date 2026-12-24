@@ -37,7 +37,7 @@ All of these are per user: changing them doesn't affect anyone else who subscrib
 | **Auto Skip Intros and Outros** | **Start Skip** starts episodes this many seconds in (or where you left off, if that's later); **End Skip** treats the episode as finished this many seconds before the end, marks it complete and moves on. Click **Confirm** to save. |
 | **Trim silence** | Skips silent gaps. See below. |
 | **Auto-transcribe new episodes**, **Auto-detect ads on new episodes** | AI features; see [AI Transcription](../AI/Transcription.md) and [AI Ad Detection](../AI/AdDetection.md). Only shown when the AI container is set up. |
-| **Youtube Download Episode Limit (days)** and the video filters | YouTube channels only. See [YouTube Channels](./YouTube.md#channel-settings). |
+| **Youtube Download Episode Limit (days)**, the video filters and **Leave out Shorts** | YouTube channels only. See [YouTube Channels](./YouTube.md#channel-settings). |
 | **Adjust Podcast Categories** | Add or remove the podcast's categories. Categories drive [collection auto-add](./Collections.md#adding-episodes-automatically) and your listening stats. |
 | **Merge Podcasts** | Shows the episodes of other podcasts you subscribe to under this one. **Unmerge** separates them again. |
 

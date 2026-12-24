@@ -6,7 +6,7 @@ The sidebar of the web and desktop apps starts with your avatar and name (click 
 |---|---|
 | **Listen** | |
 | **Home** | Continue listening, your week, recent episodes, top podcasts, collections and playlists. [Home](./sign-in-homescreen.md#the-home-page) |
-| **Feed** | Episodes from all your podcasts and YouTube channels published in the last 30 days, newest first. |
+| **Feed** | Episodes from all your podcasts and YouTube channels published in the last 30 days, newest first. You can [leave a podcast out of it](../Features/HidingEpisodes.md#leave-a-podcast-out-of-the-feed) or [hide single episodes](../Features/HidingEpisodes.md#hide-an-episode). |
 | **Inbox** | New episodes you haven't played, queued, saved or dismissed yet, with one-click triage and labels. [Inbox and Labels](../Features/Inbox.md) |
 | **Collections** | Saved episodes and your own collections. [Collections](../Features/Collections.md) |
 | **Playlists** | Smart playlists. [Smart Playlists](../Features/smart-playlists.md) |
@@ -62,4 +62,4 @@ Fresh episodes need a search service that has the `/api/episodes` endpoint (see 
 
 ## Episode actions
 
-Every episode has a three-dot menu with **Queue Episode**, **Save Episode**, **Add to Collection**, **Download Episode** (and **Download to this computer** in the desktop app), **Mark Episode Complete**, and **Play on** another device when one is online. Click an episode to open its page with the show notes, chapters, people, transcript and the **Share Episode** button.
+Every episode has a three-dot menu with **Queue Episode**, **Save Episode**, **Add to Collection**, **Download Episode** (and **Download to this computer** in the desktop app), **Mark Episode Complete**, [**Hide Episode**](../Features/HidingEpisodes.md#hide-an-episode), and **Play on** another device when one is online. Click an episode to open its page with the show notes, chapters, people, transcript and the **Share Episode** button.

@@ -59,6 +59,7 @@ module.exports = {
         'Features/Collections',
         'Features/Downloads',
         'Features/AutoDownload',
+        'Features/NewPodcastDefaults',
         'Features/Video',
         'Features/YouTube',
         'Features/LocalPodcasts',

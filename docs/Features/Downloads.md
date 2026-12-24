@@ -34,8 +34,33 @@ Files are written to `/opt/pinepods/downloads` inside the container. Mount it to
 |---|---|---|
 | **Auto-Delete Downloads After** | **Settings → Playback → Auto-Delete Downloads**, and per podcast | Deletes server downloads older than this many days. `0` turns it off. Checked every 6 hours. |
 | **Delete downloads when finished** | Same places | Deletes an episode's server download about an hour after you finish it. Downloading it again after finishing keeps it. |
+| **Keep Latest Downloads** | Same places | Keeps only this many of each podcast's newest auto-downloaded episodes. `0` keeps all. |
 
-The value in Settings is your default; a podcast's own setting overrides it, and **Reset** goes back to the default.
+The value in Settings is your default; a podcast's own setting overrides it, and **Reset** goes back to the default. In the mobile apps the defaults are under **Settings → Server Downloads**, and a podcast's own values are in its **Server downloads** settings.
+
+The three work independently: an episode is removed as soon as one of them says so.
+
+#### Keep Latest Downloads
+
+With **Keep Latest Downloads** at 5, the server keeps the five newest episodes that [Auto-Download](./AutoDownload.md) fetched for the podcast. When a sixth arrives, the oldest goes. The limit is also checked every hour, so lowering the number takes effect within the hour. If several episodes arrive together, only the ones that will be kept are downloaded.
+
+It never removes:
+
+- Episodes you downloaded yourself, with **Download Episode**, **Download all** or a selection. They don't count towards the number either. Choosing **Download Episode** on one that was auto-downloaded makes it yours to keep.
+- Episodes downloaded before you updated to the version with this setting, because the server didn't record how they were downloaded.
+- Episodes you saved, queued or added to a collection, episodes you've started and not finished, and anything played within the last hour. They can go once that's no longer true.
+- [Local podcasts](./LocalPodcasts.md) and YouTube videos.
+
+A podcast that also has **Auto-add new episodes to queue** on therefore keeps every episode still waiting in the queue.
+
+### Several users, one copy
+
+When someone downloads an episode another user already has on the server, the server reuses that audio instead of fetching it again. Each user still has their own file name in the podcast's folder, but they are hard links to the same data, so it takes up space once. Deleting a download, by hand or through the settings above, only removes that user's file name. The space is freed when the last user's is gone.
+
+- Audio is only shared between users whose subscriptions have the same feed URL and the same username and password. Private feeds with different logins are always downloaded separately.
+- File systems without hard links (some network shares, FAT and exFAT) get a copy instead, which still avoids downloading again.
+- Tools that add up file sizes may count a shared file more than once. `du` counts it once.
+- Files that were already on the server aren't changed or merged.
 
 ### Server download settings (admins)
 

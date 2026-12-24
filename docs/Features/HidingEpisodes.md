@@ -58,7 +58,7 @@ You see how many episodes it will mark before you confirm. Episodes that are hid
 
 When you subscribe to a podcast with 50 episodes or more from its page, Pinepods offers to do this for the older ones.
 
-Episodes marked this way, or with **Select** and **Mark Complete**, count as completed everywhere except in your listening history: they add no listening time, and statistics and Rewind don't count them among the episodes you finished. They aren't sent to synced apps. Marking a single episode as completed from its menu still counts as finishing it.
+Episodes marked this way, or with **Select** and **Mark Complete**, count as finished today, like one you mark as completed from its menu: the number of finished episodes for the month and year in your [statistics](./Statistics.md#periods) and [Rewind](./Statistics.md#rewind) includes them. They add no listening time and nothing to your listening history. They aren't sent to synced apps.
 
 ### Downloads
 

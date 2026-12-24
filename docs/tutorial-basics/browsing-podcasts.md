@@ -40,13 +40,15 @@ With the progress bar focused, the arrow keys move 5 seconds, **Page Up** / **Pa
 
 The **Podcasts** page lists your subscriptions as a grid or a list (toggle at the top). Sort by name (**A to Z**, **Z to A**), **Most Episodes** or **Least Episodes**, **Newest First** or **Oldest First**, **Most Played** or **Least Played**, and filter by category. The star on a cover marks it as a [favorite](../Features/Favorites.md). **Custom Feed** adds a podcast by its feed URL.
 
+The category you pick is part of the page's address, so you can bookmark or share it: `/podcasts?category=News`. While a category is selected, **Find … podcasts in Discover** opens [Discover](#discover) on the same category. Click the selected category again to clear it.
+
 Click a podcast to open its page. See [Podcast Page and Podcast Options](../Features/PodcastOptions.md).
 
 ## Discover
 
 Discover shows what's popular on the Podcast Index and what's new on it. From top to bottom:
 
-- **Category and language filters.** Pick a category to narrow the spotlight, fresh episodes and charts to it (**More categories** shows the full Podcast Index list). The language menu limits them to shows in one language; it starts at your Pinepods language and remembers what you pick.
+- **Category and language filters.** Pick a category to narrow the spotlight, fresh episodes and charts to it (**More categories** shows the full Podcast Index list). The category is in the address here too (`/discover?category=News`). The language menu limits them to shows in one language; it starts at your Pinepods language and remembers what you pick.
 - **Spotlight.** The five top trending shows take turns in a large banner (hover over it to pause). **Play latest** plays the show's newest episode, **Follow** subscribes, and **Open show** opens its page so you can look through its episodes first.
 - **Fresh episodes.** The newest episodes from the trending shows, at most two per show. Press play on one to listen without subscribing; Pinepods still keeps your progress. Click the card to open the episode's page.
 - **For You.** Podcasts similar to the ones you listen to, grouped by why they were picked ("Because you listen to…"). It's worked out on your server from your subscriptions, how much you listen to them and their categories, so it needs a few subscriptions first. Hidden while a category is selected.

@@ -2,6 +2,8 @@
 
 Open a podcast from **Podcasts**, a search result or an episode to see its page: cover, description, hosts, categories and the episode list.
 
+Click a category to see the podcasts you follow in it. On the web and desktop you can go on from there to the same category in [Discover](../tutorial-basics/browsing-podcasts.md#discover); feeds use Apple's category names, so a double one like *Society & Culture* opens the first half the Podcast Index has. The mobile apps show your library only.
+
 ## The episode list
 
 - **Sort:** **Newest First**, **Oldest First**, **Shortest First**, **Longest First**, **Title A-Z**, **Title Z-A**.

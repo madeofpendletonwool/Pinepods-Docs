@@ -57,7 +57,7 @@ You can rename a device, or turn it off so that nobody sees it. Pinepods looks f
 
 Speakers announce themselves with multicast messages, which don't get through Docker's default bridge network. If the search finds nothing, you have two choices:
 
-- **Add the device by its address.** Works with the default network. Enter the speaker's IP address under **Add by address**. Give the speaker a fixed address in your router so it stays the same. Some UPnP devices can only be added with the full address of their description, such as `http://192.168.1.20:49494/description.xml`.
+- **Add the device by its address.** Works with the default network. Enter the speaker's IP address under **Add by address**. Give the speaker a fixed address in your router so it stays the same. A few UPnP devices can only be added with the full address of their description, such as `http://192.168.1.20:49494/description.xml`.
 - **Use host networking.** Add `network_mode: host` to the Pinepods service and remove its `ports:`. Searching then works. Pinepods is on port 8040, and database and Valkey addresses have to work from the host, so `db` becomes for example `127.0.0.1`.
 
 ### This server's address

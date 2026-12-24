@@ -18,7 +18,7 @@ The search goes through your Pinepods server to the search service set by `SEARC
 
 The mobile apps search the same way. Their default directory is set in the app under **Settings → Search provider**.
 
-If a podcast isn't in any directory, add it by its feed URL: see [Adding a Feed by URL](../tutorial-basics/CustomFeeds.md).
+If a podcast isn't in any directory, add it by its feed URL: see [Adding a Feed by URL](../tutorial-basics/CustomFeeds.md). For a single episode, see [Adding one episode from a link](./ListenWithoutSubscribing.md#adding-one-episode-from-a-link).
 
 ![Seach Button](/img/search.png)
 

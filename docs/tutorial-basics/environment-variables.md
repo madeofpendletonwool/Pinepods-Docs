@@ -171,7 +171,7 @@ Transcripts and ad detection run in the optional `pinepods-ai` container or on e
 
 For running a public demo server, like try.pinepods.online. Leave these unset on a normal install.
 
-With `DEMO_MODE` on, the login page gets a **Try the demo** button that creates a throwaway account and signs the visitor in. A banner shows how long the demo has left, and the account and everything in it are deleted when time runs out. Anything that would write files on the server, send mail, reach servers the visitor names, or change the server is turned off: server downloads, uploads, OPML import, backups, email, single sign-on, sync and the gpodder server, YouTube, AI, and every admin setting.
+With `DEMO_MODE` on, the login page gets a **Try the demo** button that creates a throwaway account and signs the visitor in. A banner shows how long the demo has left, and the account and everything in it are deleted when time runs out. Anything that would write files on the server, send mail, reach servers the visitor names, or change the server is turned off: server downloads, uploads, OPML import, backups, email, single sign-on, sync and the gpodder server, YouTube, AI, adding an episode from a link, and every admin setting.
 
 | Variable | Default Value | Required | Description |
 |----------|---------------|----------|-------------|

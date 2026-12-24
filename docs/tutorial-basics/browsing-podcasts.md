@@ -54,9 +54,11 @@ Discover shows what's popular on the Podcast Index and what's new on it. From to
 - **Browse by category.** Large tiles for the popular categories; clicking one selects it above.
 - **Discover Hosts.** Hosts from PodPeopleDB with the most shows. See [People](../Features/Person.md).
 
+**Add from a link** at the top adds a single episode from its web page, feed or audio file: see [Adding one episode from a link](../Features/ListenWithoutSubscribing.md#adding-one-episode-from-a-link).
+
 The **+** on a show subscribes to it, and turns into a check once you follow it. Click it again to unsubscribe.
 
-When the admin turns the search service off (`SEARCH_ENABLED=false`), Discover and the search box are hidden; add podcasts with **Custom Feed** instead. See [Running without outside services](./environment-variables.md#running-without-outside-services).
+When the admin turns the search service off (`SEARCH_ENABLED=false`), the search box and Discover's podcasts are hidden; add podcasts with **Custom Feed** instead. See [Running without outside services](./environment-variables.md#running-without-outside-services).
 
 Fresh episodes need a search service that has the `/api/episodes` endpoint (see [Search API](../API/search_api.md)). With an older one the row is left out and a note says why; the rest of Discover still works.
 

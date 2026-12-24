@@ -27,6 +27,10 @@ If your server uses a self-signed or private certificate, or requires client cer
 
 The same options are in the app's **Settings → Certificates** later.
 
+### Access proxies and local addresses
+
+If your server sits behind Cloudflare Access, Pangolin or something similar, or you want the app to switch between a local and an external address, see [Connecting to Your Server](./ServerConnection.md).
+
 ## App settings
 
 The app's own **Settings** hold choices that apply to this device:
@@ -40,6 +44,7 @@ The app's own **Settings** hold choices that apply to this device:
 | **Server Downloads** | Your defaults for cleaning up server downloads. |
 | **Debug** | **App Logs** with debug logs and device information, useful for bug reports. |
 | **Certificates** | Server CA and client certificate, as above. |
+| **Custom Headers**, **Server Addresses** | See [Connecting to Your Server](./ServerConnection.md). |
 
 ### Interruptions (Android)
 

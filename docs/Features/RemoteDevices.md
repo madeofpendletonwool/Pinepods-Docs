@@ -4,6 +4,8 @@ Every Pinepods app you're signed in to reports what it's playing to the server. 
 
 Devices show up while the app is open and connected: web browser tabs, the desktop app, the mobile apps and [Firewood](../Firewood%20CLI/UsingPinepodsFirewood.md). Each shows what it's playing and how far in, or "idle".
 
+To save battery, a mobile app that has been in the background for 10 minutes with nothing playing disconnects and leaves the list. It comes back when you open the app or start playback.
+
 ## Where to find it
 
 - **Web and desktop:** the **Other devices** button in the top bar (on wide windows) opens the device list.

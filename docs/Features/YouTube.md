@@ -15,7 +15,7 @@ Open the channel and its settings:
 
 | Setting | What it does |
 |---|---|
-| **Youtube Download Episode Limit (days)** | Only keep videos from the last this-many days. Older ones are removed, except ones you've played, saved, queued, downloaded, or added to a playlist or collection. `0` keeps every video the channel lists. |
+| **Youtube Download Episode Limit (days)** | Only keep videos from the last this-many days. Older ones are removed, except ones you've played, saved, queued, downloaded, added to a playlist or collection, or written [notes](./ListeningNotes.md) on. `0` keeps every video the channel lists. |
 | **Only add new videos that match** | Filters for new videos: **Shortest (minutes)**, **Longest (minutes)** and **Title contains**. Leave a field empty for no limit. For example, a minimum of 45 minutes keeps a channel's full episodes and skips its clips. Videos already added stay. |
 
 Each subscriber has their own limit and filters.

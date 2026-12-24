@@ -14,7 +14,7 @@ Every category has its own address (`/settings?page=playback`, for example), so 
 | Category | Sections |
 |---|---|
 | **Account & security** | **Account Settings**: your username, name, email, password, language, timezone, date and time format. [Account Settings](./account-settings.md) · **MFA Settings**: two-factor sign-in. [MFA](./SettingUpMFA.md) · **API Keys**: keys for scripts and apps. [API Keys](./adding-an-api-key.md) |
-| **Appearance** | **Change Theme**: a built-in or custom theme. [Themes](./Theming.md) · **Custom Themes**: build your own. [Custom Theme Creator](../Features/CustomThemes.md) · **Display Settings**: start page, podcast episode count, podcast covers, Gravatar, collection add mode. [Display Settings](./display-settings.md) |
+| **Appearance** | **Change Theme**: a built-in or custom theme, or one each for your system's light and dark mode. [Themes](./Theming.md) · **Custom Themes**: build your own. [Custom Theme Creator](../Features/CustomThemes.md) · **Display Settings**: start page, podcast episode count, podcast covers, Gravatar, collection add mode. [Display Settings](./display-settings.md) |
 | **Playback** | **Playback Settings**: default speed, auto-complete threshold, default volume. [Playback Settings](./PlaybackSettings.md) · **Auto-Delete Downloads**: clean up old and finished server downloads. [Downloads](../Features/Downloads.md#cleaning-up-server-downloads) |
 | **Inbox & labels** | **Inbox**: how far back the inbox goes. **Episode labels**: create, rename, recolour and delete labels. [Inbox and Labels](../Features/Inbox.md) |
 | **Notifications** | Push notifications through ntfy or Gotify. [Notifications](../tutorial-extras/SettingUpNotifications.md) |

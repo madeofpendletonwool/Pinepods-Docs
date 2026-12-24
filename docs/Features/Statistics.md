@@ -43,7 +43,7 @@ The same data is available from `GET /api/data/rewind?user_id=…&period=YYYY` o
 | Item | What it is |
 |---|---|
 | **Listened in (year)** | Listening time this calendar year. |
-| **Episodes Finished** | Episodes you listened to at least 90% of, with that as a share of every episode you started (the completion rate). Episodes you only marked as completed aren't in this number; a month or a year counts them on the day you marked them. |
+| **Episodes Finished** | Episodes you listened to at least 90% of or marked as completed, one at a time or in bulk. A month or a year counts the ones completed in it, on the day they were marked. The percentage below **All time** is the completion rate: of the episodes you started, the share you heard at least 90% of. |
 | **Day Streak** | How many days in a row you've listened, up to today (or yesterday if you haven't listened yet today), with your best run underneath. |
 | **Days Listened** | How many different days you've listened on. |
 | **Episodes Played** | How many different episodes you've started. |

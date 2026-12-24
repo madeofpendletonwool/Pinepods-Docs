@@ -22,7 +22,7 @@ Opening the podcast again, for example from an episode in your queue, still show
 
 Someone sent you a link to an episode? You can add just that one.
 
-- **Web and desktop:** **Discover → Add from a link**.
+- **Web and desktop:** **Add from a link** on the **Discover** or **Podcasts** page.
 - **Mobile:** the link button at the top of the search page.
 
 Paste the link and press **Find**. It can be:

@@ -9,6 +9,8 @@ both. Today they cover:
 - **Ad detection ("ad removal")** — use a language model to find host-read ads and
   sponsor segments in an episode's transcript, then let the player automatically skip
   past them.
+- **[Ask your library](./AskYourLibrary.md)**: ask questions about what was said in your podcasts, and get
+  episode summaries, with links to the moments they come from.
 
 The `pinepods-ai` container follows the "optional sidecar" pattern (similar to Immich's
 machine-learning container): a stand-alone service that the main Pinepods server talks to
@@ -17,7 +19,7 @@ over HTTP. You don't need it if you use external services for both:
 | Feature | With the `pinepods-ai` container | Without it |
 | --- | --- | --- |
 | Transcription | Whisper inside the container | An OpenAI-compatible transcription server: [Speaches](https://speaches.ai/), faster-whisper-server, whisper.cpp's server, OpenAI, Groq… |
-| Ad detection | A local model inside the container, or a remote LLM | A remote LLM: OpenAI-compatible (Ollama, OpenAI…) or Anthropic-compatible |
+| Ad detection, questions and summaries | A local model inside the container, or a remote LLM | A remote LLM: OpenAI-compatible (Ollama, OpenAI…) or Anthropic-compatible |
 
 :::note Everything here is optional and off by default
 Until an admin sets up the container or an external service, none of these features appear
@@ -62,7 +64,8 @@ unless someone opts in: per episode, per podcast, or, by an admin, for every pod
 
 The AI container is **fully self-hosted**: with it, audio and transcripts never leave your
 server. External services are your choice: with an external transcription server, episode
-audio is sent to it, and with a remote LLM for ad detection, transcript text is sent to it.
+audio is sent to it, and with a remote language model, transcript text is sent to it, along with
+the questions people [ask](./AskYourLibrary.md#privacy).
 Both stay on your network if the service runs there.
 
 ## A note on performance
@@ -78,3 +81,4 @@ things dramatically faster — see [Setup](./Setup.md).
   Settings page.
 - **[Transcription](./Transcription.md)** — generate and read transcripts.
 - **[Ad Detection](./AdDetection.md)** — detect and skip ads.
+- **[Ask Your Library](./AskYourLibrary.md)** — questions, summaries and catching up.

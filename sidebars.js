@@ -83,6 +83,7 @@ module.exports = {
         'AI/Setup',
         'AI/Transcription',
         'AI/AdDetection',
+        'AI/AskYourLibrary',
       ],
     },
     {

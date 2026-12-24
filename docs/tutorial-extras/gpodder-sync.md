@@ -14,7 +14,7 @@ If your other apps can talk to a gpodder server, use the PinePods gpodder server
 ## What gets synced
 
 - **Subscriptions.** Adding or removing a podcast on one side adds or removes it on the other. A podcast an app subscribes to is imported in the background, so it can take a moment to show up in Pinepods.
-- **Episode progress.** Play position, and episodes marked played or unplayed. When two devices disagree, the most recent change wins, including when it moves an episode backwards. A change an app dates in the future (its clock is ahead) is treated as happening when it arrives.
+- **Episode progress.** Play position, and episodes marked played or unplayed. When two devices disagree, the most recent change wins, including when it moves an episode backwards. A change an app dates in the future (its clock is ahead) is treated as happening when it arrives. [Hiding episodes](../Features/HidingEpisodes.md) and marking them as completed in bulk isn't sent to other apps.
 
 Changes you make in Pinepods (web, desktop or mobile) are recorded the moment you make them, so an app sees them on its next sync.
 
@@ -80,6 +80,34 @@ Behind a reverse proxy, Pinepods reads the original host and scheme from the `X-
 
 You don't need to create devices yourself, and there's no "default device" to pick: apps register their own, and Pinepods uses its own.
 
+### Local, private and YouTube podcasts
+
+Some podcasts can't be fetched by other apps from their own address: [local podcasts](../Features/LocalPodcasts.md) from a folder on the server, feeds you added with a username and password, and [YouTube channels](../Features/YouTube.md). The PinePods gpodder server shares these with your apps under their [Pinepods feed](./RSSFeeds.md#one-podcasts-feed) instead, the same per-podcast feed as a podcast page's RSS button. Your apps subscribe to that feed like any other podcast:
+
+- Episodes downloaded on the server, and every YouTube video, play from Pinepods. Other episodes play from their original address.
+- Listening progress syncs both ways, for episodes and for YouTube videos.
+- Removing one of these podcasts in an app doesn't unsubscribe you in Pinepods, and it comes back on the app's next sync. Unsubscribe in Pinepods to remove it everywhere.
+- External sync servers never get these addresses: they carry a key that only works with your Pinepods.
+
+This needs two things, and happens automatically once both are in place:
+
+1. **RSS feeds on**, under **Settings → Sharing → Enable/Disable RSS Feeds**.
+2. **The server's public address** in `HOSTNAME` or `SERVER_URL` (see [environment variables](../tutorial-basics/environment-variables.md)), starting with `http://` or `https://`. It's the address your apps fetch the feeds from.
+
+### Sharing every podcast through Pinepods feeds
+
+**Sync all podcasts to gPodder apps through Pinepods feeds**, under **PinePods gpodder server**, shares every podcast this way, not just the ones apps can't fetch themselves. Your apps then get what Pinepods adds to its feeds: [generated transcripts](./RSSFeeds.md#transcripts), and episodes downloaded on the server playing from Pinepods. It needs RSS feeds on and the public address set, as above.
+
+:::warning Your apps resubscribe to everything
+Switching this on or off changes the address of every podcast, so your apps unsubscribe from each podcast and subscribe again at its new address. In most apps, AntennaPod included, that deletes the episodes downloaded on that device. Listening progress carries over. Let your apps finish syncing before you play anything on them.
+:::
+
+While it's on:
+
+- Removing a podcast in an app unsubscribes it in Pinepods too, like any other podcast. (Local, private and YouTube podcasts still work as described above.)
+- If an app adds a podcast back at its original address, Pinepods keeps the Pinepods feed and tells the app to drop the original again.
+- External sync servers still get each podcast's original address.
+
 ## External sync server
 
 Under **External sync server**, choose what to sync with: **Nothing else**, **gpodder server** or **Nextcloud**. You can use an external server and the PinePods gpodder server at the same time; Pinepods passes changes between them.
@@ -141,6 +169,10 @@ Pinepods keeps a history of sync changes; it's what apps download. After 90 days
 
 The PinePods gpodder server speaks the gpodder.net v2 API and the older Simple API, and its tests follow the way AntennaPod syncs. Kasts and other gpodder.net clients use the same API. For external servers, oPodSync, Podfetch and Nextcloud GPodder Sync have been used with Pinepods. If an app or server doesn't work, please [open an issue](https://github.com/madeofpendletonwool/PinePods/issues) with its name and version.
 
+## Upgrading from 0.9.2 or earlier
+
+If you use the PinePods gpodder server with RSS feeds on and `HOSTNAME` or `SERVER_URL` set, your local podcasts, podcasts with a username and password, and YouTube channels show up in your apps after the upgrade, under their Pinepods feeds. See [Local, private and YouTube podcasts](#local-private-and-youtube-podcasts).
+
 ## Upgrading from 0.9.0 or earlier
 
 - Your setup is carried over. The PinePods gpodder server stays on if it was on.
@@ -151,6 +183,7 @@ The PinePods gpodder server speaks the gpodder.net v2 API and the older Simple A
 ## Troubleshooting
 
 - **An app can't log in.** Compare the Server URL in the app with the one in the settings, and check that the gpodder server is switched on. Apps need an app password: your Pinepods password is refused. Try a fresh app password.
+- **A local, private or YouTube podcast isn't in my apps.** Check that RSS feeds are on and that `HOSTNAME` or `SERVER_URL` is your public `http(s)://` address. See [Local, private and YouTube podcasts](#local-private-and-youtube-podcasts).
 - **A podcast from an app doesn't show up.** New subscriptions are imported in the background. If the feed can't be fetched, Pinepods keeps trying for about a week and lists it under **Settings → Podcasts & feeds → Feed problems**, where you can try again, unsubscribe everywhere, or dismiss it. See [Feed updates, feed problems and Podping](../Features/feed-updates.md).
 - **The external server isn't syncing.** Look at the status for the last error, and use **Test connection** to check the login.
 - **Logs.** Sync failures are logged as warnings in the Pinepods container log.

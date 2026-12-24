@@ -383,7 +383,7 @@ helm install pinepods pinepods/pinepods -f my-values.yaml --namespace pinepods-n
 The Helm chart supports extensive configuration. Key areas include:
 
 **Main Application:**
-- Image repository and tag configuration
+- Image repository and tag configuration. The image tag defaults to the chart's own version, so upgrading the chart upgrades Pinepods; set `image.tag` only to pin a different one
 - Service type and port settings
 - Ingress configuration with TLS support
 - Persistent storage for downloads and backups
@@ -402,7 +402,8 @@ The Helm chart supports extensive configuration. Key areas include:
 # Main application configuration
 image:
   repository: madeofpendletonwool/pinepods
-  tag: latest
+  # Leave empty to run the Pinepods version the chart was released with.
+  tag: ""
   pullPolicy: IfNotPresent
 
 service:

@@ -19,6 +19,12 @@ The desktop apps for Linux, Windows and macOS are on the [releases page](https:/
 | **Windows** | `Pinepods_<version>_x64-setup.exe` or `Pinepods_<version>_x64_en-US.msi`; both install the app, use whichever your system prefers |
 | **macOS** | `Pinepods_<version>_aarch64.dmg`, for Apple Silicon Macs. Open it and drag Pinepods to Applications |
 
+The macOS app isn't notarized by Apple yet. The first time you open it, macOS says it can't verify Pinepods: click **Done**, then go to **System Settings → Privacy & Security** and click **Open Anyway**. If macOS instead says Pinepods "is damaged and can't be opened" (the first 0.9.3 download did this), run this in Terminal and open it again:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Pinepods.app
+```
+
 Linux also has:
 
 - **Flatpak** ([Flathub](https://flathub.org/apps/com.gooseberrydevelopment.pinepods)): `flatpak install flathub com.gooseberrydevelopment.pinepods`
@@ -26,7 +32,45 @@ Linux also has:
 
 For an AppImage, make it executable first: `chmod +x Pinepods_*.AppImage`.
 
-When the app starts, enter your **Server URL** (the address you open Pinepods at in a browser), your username and your password. The desktop app can also save episodes to your computer for offline listening; see [Downloads](../Features/Downloads.md#desktop-app).
+When the app starts, enter your **Server URL** (the address you open Pinepods at in a browser), your username and your password. The app stays signed in after that.
+
+#### Signing in with OIDC
+
+If your server has [OIDC providers](../tutorial-extras/OIDC-setup.md), their buttons appear under the sign-in form once you've typed the server URL. Clicking one opens the provider's sign-in page in your normal web browser (providers such as Google refuse to sign in inside an app window). When you finish there, the browser asks to open Pinepods; allow it and the app signs you in. While you're in the browser the app shows a **Cancel sign-in** link if you change your mind.
+
+No provider setup is needed beyond what the web app uses: the provider still returns to your server's `/api/auth/callback`, and the server hands the sign-in back to the app through a `pinepods://` link. Opening that link is set up when you install the app:
+
+- **macOS**: when Pinepods is in Applications (or anywhere, as an app bundle).
+- **Windows**: by the installer (`.exe` or `.msi`), and again by the app each time it starts.
+- **Linux**: by the `.deb` and `.rpm` packages; an AppImage registers itself when it first runs.
+
+If the browser says it can't open the link, sign in with a username and password instead, and attach the app's log (below) when reporting it.
+
+The desktop app can also save episodes to your computer for offline listening; see [Downloads](../Features/Downloads.md#desktop-app).
+
+Other things the desktop app does:
+
+- **Keeps running in the tray**: closing the window hides it and playback carries on. The tray icon (menu bar on macOS) has **Show Pinepods**, **Play** / **Pause**, **Back 15 seconds**, **Forward 15 seconds**, **Mini player** and **Quit Pinepods**, and its tooltip shows what's playing. On macOS, clicking the Dock icon brings the window back. Turn this off under **Settings → Desktop app → Window and startup** to have closing the window quit the app.
+- **Starts with your computer** if you turn on **Start with your computer** in the same place. It starts in the tray, without a window.
+- **Mini player**: a small window with the player that stays on top of other windows, with the next few episodes in your queue. Open it from the tray or from **Settings → Desktop app**.
+- **Media keys and system controls**: play/pause and skip keys, the macOS Now Playing widget, the Windows media overlay and the Linux media controls (MPRIS) all control the player.
+- **Podcast links**: clicking a `podcast://`, `itpc://` or `pinepods-subscribe://` link on a website opens the podcast in Pinepods, ready to subscribe. The installer makes Pinepods the handler for these links; if you use another podcast app for `podcast://` links, your system's default-apps settings decide which one opens.
+- **Drop an OPML file** on the window to import the subscriptions in it. The import page opens with the podcasts listed for you to confirm.
+- **Notifications** for new episodes and finished downloads, off until you turn them on under **Settings → Desktop app → Notifications**. New episodes are checked every 15 minutes while the app is running.
+- **Updates itself** on macOS, Windows and with the AppImage: when a new version is out, a prompt offers **Install and restart**. **Settings → Desktop app → Updates** turns the check off or checks right away. The `.deb`, `.rpm`, Flatpak and AUR packages are updated by your package manager instead.
+- **Keeps your login in the system keychain** (macOS Keychain, Windows Credential Manager, or the Secret Service, such as GNOME Keyring or KWallet, on Linux). Where none is available it falls back to a file only your user can read. Logins saved by earlier versions move into the keychain automatically. Set `PINEPODS_CREDENTIALS=file` to always use the file, for example for a portable setup.
+- **One window**: opening Pinepods again brings the running app forward instead of starting a second copy.
+- **Window size and position** are remembered between launches.
+
+#### Desktop app log
+
+When reporting a problem with the desktop app, attach its log, `Pinepods.log`:
+
+| System | Log folder |
+|---|---|
+| Linux | `~/.local/share/com.gooseberrydevelopment.pinepods/logs` |
+| macOS | `~/Library/Logs/com.gooseberrydevelopment.pinepods` |
+| Windows | `%LOCALAPPDATA%\com.gooseberrydevelopment.pinepods\logs` |
 
 ### Android Install :iphone:
 

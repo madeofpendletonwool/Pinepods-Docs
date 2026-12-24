@@ -93,3 +93,7 @@ See [Environment Variables](./tutorial-basics/environment-variables.md) for ever
 - **Trying it out, or a household:** one container with SQLite and the in-memory cache.
 - **A server many people depend on:** PostgreSQL and Valkey.
 - **One PostgreSQL instance but no wish to run Valkey:** PostgreSQL with `VALKEY_MODE=memory`.
+
+## Memory
+
+Give the Pinepods container at least 512 MB of memory. Turning artwork into thumbnails briefly takes tens of megabytes per image, and with the in-memory cache, cached images can use up to another 256 MB. If you limit the container much lower, the kernel can stop the Pinepods API while pages load lots of artwork.

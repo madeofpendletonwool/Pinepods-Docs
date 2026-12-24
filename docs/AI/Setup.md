@@ -1,8 +1,25 @@
 # Setting Up the AI Container
 
-The AI features run in the optional **`pinepods-ai`** container. This page covers deploying
-it, the environment variables, and the **AI Settings** page where you choose and manage
-models at runtime.
+The AI features run in the optional **`pinepods-ai`** container, on external services, or
+both. This page covers deploying the container, the environment variables, and the
+**AI Settings** page where you choose and manage models at runtime.
+
+## Without the AI container
+
+Transcription and ad detection can both run on services you already have, with no
+`pinepods-ai` container at all. Leave `PINEPODS_AI_URL` unset, then as an admin open
+**Settings → AI**:
+
+1. Set **Transcription backend** to **OpenAI-compatible server** and fill in its **Server URL**
+   and **Model** (see [Using an external transcription server](./Transcription.md#using-an-external-transcription-server)).
+2. Set **Ad-detection model** to **Remote (OpenAI-compatible)** or
+   **Remote (Anthropic-compatible)** with its URL and model (see
+   [Choosing the model](./AdDetection.md#choosing-the-model)).
+3. Click **Save**.
+
+You can also do just one of these, or mix: for example the container for transcription and a
+remote LLM for ad detection. Only a **Local (bundled)** ad-detection model and **Pull a model**
+need the container. Skip to [The AI Settings page](#3-the-ai-settings-page).
 
 ## Which image?
 
@@ -97,7 +114,7 @@ Raw Kubernetes manifests are also provided (`pinepods-ai.yml`) for non-Helm inst
 
 | Variable | Purpose |
 | --- | --- |
-| `PINEPODS_AI_URL` | Base URL of the sidecar, e.g. `http://pinepods-ai:8100`. **Unset = all AI features disabled.** |
+| `PINEPODS_AI_URL` | Base URL of the sidecar, e.g. `http://pinepods-ai:8100`. Unset, only external services set up in **Settings → AI** can be used, and with none set up the AI features stay hidden. |
 | `PINEPODS_AI_TOKEN` | Optional shared secret sent as an `X-AI-Token` header. Set the same value on the sidecar to require it. |
 
 **On the `pinepods-ai` sidecar:**
@@ -125,8 +142,8 @@ describe the hardware and limits.
 
 ## 3. The AI Settings page
 
-Once the container is reachable, an admin can open **Settings → AI** in the web app. It has
-the **AI features** switch and three parts below it:
+An admin can open **Settings → AI** in the web app, with or without the container. It has
+the **AI features** switch and the parts below it:
 
 ### Turning AI off
 
@@ -145,15 +162,22 @@ switch. It's on by default.
 
 ### Connection & capabilities
 
-- A connection indicator (**Connected** / **Not connected**).
+- The AI container's connection: **Connected** or **Not connected**. When transcription and
+  ad detection both use external services it shows **Not used** instead, since nothing
+  needs the container.
 - Two capability rows:
-  - **Transcription** — **Ready** once a Whisper model is set (it is, by default).
+  - **Transcription** — **Ready** once a Whisper model is set (it is, by default) or an
+    external transcription server is saved.
   - **Ad removal** — **Not configured** until you choose an ad-detection model (see below).
 
 ### Models
 
-- **Transcription model** — pick the Whisper model. `base` is a good default; larger models
-  are more accurate but slower and use more memory.
+- **Transcription backend** — **AI container (whisper)**, or **OpenAI-compatible server** for
+  an external transcription server, with its **Server URL**, **API key** (optional),
+  **Model**, **Language** (optional) and **Chunk length**. See
+  [Using an external transcription server](./Transcription.md#using-an-external-transcription-server).
+- **Transcription model** — with the AI container, pick the Whisper model. `base` is a good
+  default; larger models are more accurate but slower and use more memory.
 - **Ad-detection model** — choose the backend:
   - **Local (bundled)** — run a small quantized model *inside* the container. Select a model
     you've pulled (see next section).
@@ -168,12 +192,33 @@ switch. It's on by default.
   See [Ad Detection → Choosing the model](./AdDetection.md#choosing-the-model) for a worked
   z.ai example (the Coding Plan and the general API use different backends).
 
-Click **Save** to apply. The API key (for remote endpoints) is stored encrypted and never
+Click **Save** to apply. API keys (for remote endpoints) are stored encrypted and never
 shown back.
+
+### Automatic for every podcast
+
+Two switches turn on automatic AI work for every podcast on the server, so users don't
+have to opt in podcast by podcast:
+
+- **Auto-transcribe every podcast** — new episodes of every subscribed podcast are
+  transcribed.
+- **Auto-detect ads on every podcast** — every new transcript is scanned for ads. Ads are
+  only found once there's a transcript, so this usually goes with the switch above.
+
+**Which episodes**, shown with **Auto-transcribe every podcast**, picks between **Every new
+episode** and **Only episodes added to the queue**: an episode is then processed once any user
+queues or plays it. This saves a lot of work on a server with many podcasts. Users can still
+turn on auto-transcribe for a podcast to have every new episode of it done. See
+[Only episodes in your queue](./Transcription.md#only-episodes-in-your-queue).
+
+With **Every new episode**, while a switch is on, the matching options in each podcast's
+settings show as on and can't be turned off there. Each run sends audio or transcript text to the backend you chose, so
+with a paid external service these can add up on a big library.
 
 ### Pull a model
 
-To run ad detection **locally**, you first pull a model file:
+This part only shows with the AI container connected. To run ad detection **locally**, you
+first pull a model file:
 
 1. Under **Pull a model**, choose the source:
    - **GGUF (Hugging Face)** — enter the repo and file, e.g.

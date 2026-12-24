@@ -5,10 +5,12 @@ and sponsor segments** in an episode's transcript, then lets the player **automa
 past them** during playback. Nothing is cut from the audio file — detected ads are stored as
 **skip ranges**, so it's non-destructive and reversible.
 
-:::note Requires the AI container **and** a language model
-Ad detection needs [the AI container](./Setup.md) plus an ad-detection LLM configured in
-**Settings → AI**. Unlike transcription (which has a sensible default), ad detection has
-**no default model** — you must pick one first. See [Setup → Pull a model](./Setup.md#pull-a-model).
+:::note Requires a language model
+Ad detection needs an ad-detection LLM configured in **Settings → AI**, and transcription set
+up, since it works from transcripts. Unlike transcription (which has a sensible default), ad
+detection has **no default model** — you must pick one first. A remote model works without
+[the AI container](./Setup.md); a local one runs inside it (see
+[Setup → Pull a model](./Setup.md#pull-a-model)).
 :::
 
 ## How it works
@@ -47,6 +49,13 @@ In a podcast's settings:
    - **Require confirmation first** — ads are found but **not** skipped until you confirm
      them on the episode page.
 
+**Which episodes** limits both options to episodes you add to your queue or play. See
+[Only episodes in your queue](./Transcription.md#only-episodes-in-your-queue).
+
+An admin can also turn on **Auto-detect ads on every podcast** in **Settings → AI** (see
+[Automatic for every podcast](./Setup.md#automatic-for-every-podcast)). Every new transcript is
+then scanned, and the option shows as on and locked in each podcast's settings.
+
 ## Reviewing detected ads
 
 Open the episode's **Transcript** tab. Detected ad ranges are **highlighted** in the
@@ -68,14 +77,19 @@ the server.
 
 Set this in **Settings → AI → Ad-detection model**:
 
-- **Local (bundled)** — runs entirely on your server. Fully private, but **slow on CPU** and
-  needs a 2–4 GB model file and matching RAM. Good default choice for pull:
-  `Qwen/Qwen2.5-3B-Instruct-GGUF` → `qwen2.5-3b-instruct-q4_k_m.gguf`.
+- **Local (bundled)** — runs entirely on your server, inside the AI container. Fully private,
+  but **slow on CPU** and needs a 2–4 GB model file and matching RAM. Good default choice for
+  pull: `Qwen/Qwen2.5-3B-Instruct-GGUF` → `qwen2.5-3b-instruct-q4_k_m.gguf`.
 - **Remote (OpenAI-compatible)** — point at an external endpoint such as
-  [Ollama](https://ollama.com/) or an OpenAI-style cloud API. Usually **much faster**.
+  [Ollama](https://ollama.com/) or an OpenAI-style cloud API. Usually **much faster**. No AI
+  container needed.
 - **Remote (Anthropic-compatible)** — point at an [Anthropic Messages
   API](https://docs.anthropic.com/en/api/messages) endpoint (Anthropic itself, or providers
-  that expose that format).
+  that expose that format). No AI container needed.
+
+OpenAI's own API (`https://api.openai.com/v1`) works with its reasoning models too: Pinepods
+sends them `max_completion_tokens` instead of `max_tokens`, and if a model refuses Pinepods'
+low temperature, asks again with the model's default.
 
 :::warning Remote endpoints send transcript text out
 With either remote option, the episode's **transcript text is sent to that service**. Local
@@ -119,8 +133,9 @@ treat auto-skip as a helpful default you can correct, not a guarantee.
 
 - **"Ad removal: Not configured".** You haven't chosen an ad-detection model yet. Pull a
   local model or configure a remote endpoint in Settings → AI, then Save.
-- **The Detect ads button is missing.** The AI container isn't connected (check
-  `PINEPODS_AI_URL`).
+- **The Detect ads button is missing.** No ad-detection model is ready. A local model needs
+  the AI container connected (check `PINEPODS_AI_URL`); a remote one needs its URL and model
+  saved in Settings → AI.
 - **Auto-detect can't be enabled.** Turn on **Auto-transcribe** for that podcast first.
 - **It's very slow / high memory.** Local CPU inference on a multi-GB model is demanding.
   Prefer a remote (e.g. GPU-backed Ollama) endpoint for speed. Local detections run one at a

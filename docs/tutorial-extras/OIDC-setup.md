@@ -4,6 +4,8 @@ You can now setup OIDC logins in Pinepods to use either your own self-hosted OID
 
 Providers are managed by admins under **Settings → Users & sign-in → OIDC/SSO Settings**. The callback to give your provider is shown there as **OIDC Redirect URL**.
 
+The mobile and desktop apps sign in through the same callback, so there's nothing extra to register for them: the server sends the result on to the app with a `pinepods://` link.
+
 ### Resources
 
 Before we get started your OIDC provider may provider the option to upload an image of Pinepods to use as the App Image. You should be able to use the one below:
@@ -58,8 +60,11 @@ These apply to every provider.
 - **Roles Claim**, **User Role**, **Admin Role:** set these to control access from your provider's groups or roles.
   - With a **Roles Claim** and **User Role** set, only users who have the user role or the admin role can sign in.
   - With an **Admin Role** set, users with that role are made admins, and users without it lose admin rights, every time they sign in.
+  - The **Roles Claim** can be a list, like `groups`, or a single value, like `sub`. A single value must equal the role exactly, so a small server can let in one account by putting its `sub` in **User Role**.
 
-The first time someone signs in through a provider, Pinepods creates their account. Later sign-ins update their full name from the provider, and their username if a **Username Claim** is set.
+The first time someone signs in through a provider, Pinepods creates their account and remembers which provider user it belongs to (the provider's `sub` claim, or the user ID for GitHub). Later sign-ins find the account by that ID, not by email, so changing an email at the provider can't move anyone into another account. They also update the full name from the provider, and the username if a **Username Claim** is set.
+
+If the email matches an account that already exists, such as one created with a password, Pinepods links the two only when the provider reports the email as verified (`email_verified: true`; GitHub only returns verified addresses). Otherwise the sign-in is refused and the person keeps using their password. An account already linked to one provider user can't be claimed by another. Accounts created through OIDC by an earlier version are linked the next time their owner signs in. Removing a provider unlinks its accounts.
 
 ### Providers from environment variables
 

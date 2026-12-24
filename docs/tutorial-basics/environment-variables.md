@@ -1,6 +1,6 @@
 ---
 sidebar_label: Environment Variables
-keywords: [environment variables, env, docker compose, configuration, PINEPODS_SYNC_CRON, PINEPODS_PUBLIC_URL, PINEPODS_REFRESH_MAX_INTERVAL, DB_WAIT_TIMEOUT]
+keywords: [environment variables, env, docker compose, configuration, DEMO_MODE, PINEPODS_SYNC_CRON, PINEPODS_PUBLIC_URL, PINEPODS_REFRESH_MAX_INTERVAL, DB_WAIT_TIMEOUT, SEARCH_ENABLED, SPONSORBLOCK_ENABLED, SPONSORBLOCK_API_URL, PEOPLE_ENABLED, privacy]
 ---
 
 # PinePods Environment Variables Guide
@@ -15,7 +15,11 @@ Below are all the environment variables supported by PinePods. These should be c
 |----------|---------------|----------|-------------|
 | `SEARCH_API_URL` | `https://search.pinepods.online/api/search` | No | URL of the search API. Change it only if you run your own search service |
 | `PEOPLE_API_URL` | `https://people.pinepods.online` | No | URL of the people/person lookup API |
-| `HOSTNAME` | - | No | The URL where you will access the app (e.g., `https://pods.example.com`), used in RSS feed links. Without it, links use the address each request came in on; set it behind a reverse proxy that doesn't pass `X-Forwarded-Host` |
+| `SEARCH_ENABLED` | `true` | No | Set to `false` and Pinepods never contacts the search service: no podcast search, no Discover, and no Podping unless `PINEPODS_PODPING_URL` is set. You add podcasts by their feed URL. See [Running without outside services](#running-without-outside-services) |
+| `PEOPLE_ENABLED` | `true` | No | Set to `false` and Pinepods never contacts [PodPeopleDB](../tutorial-extras/podpeopledb.md). Hosts and guests from the feeds still show, and people you add stay on your server |
+| `SPONSORBLOCK_ENABLED` | `true` | No | Set to `false` and Pinepods never contacts [SponsorBlock](../Features/YouTube.md#skipping-sponsors-sponsorblock), whatever users have turned on. While it's `true`, it's only contacted once a user turns SponsorBlock on |
+| `SPONSORBLOCK_API_URL` | `https://sponsor.ajay.app` | No | The SponsorBlock server to use, for example a mirror you run. The address without `/api` |
+| `HOSTNAME` | - | No | The URL where you will access the app (e.g., `https://pods.example.com`), used in RSS feed links and to [share local, private and YouTube podcasts with gpodder apps](../tutorial-extras/gpodder-sync.md#local-private-and-youtube-podcasts). Without it, links use the address each request came in on; set it behind a reverse proxy that doesn't pass `X-Forwarded-Host` |
 | `SERVER_URL` | (falls back to `HOSTNAME`) | No | Explicit public URL for building absolute RSS feed links. Checked before `HOSTNAME`; set it if your container platform overrides `HOSTNAME` (see note below) |
 | `DEFAULT_LANGUAGE` | `en` | No | Language the web app uses until a user picks their own. A language code such as `en`, `de`, `fr`, `pt-BR` or `zh-Hans` |
 
@@ -34,6 +38,7 @@ PinePods builds absolute RSS feed URLs (`<link>`, `<guid>`, `<enclosure>`) from 
 | `DB_USER` | - | **Yes** | Database username |
 | `DB_PASSWORD` | - | **Yes** | Database password |
 | `DB_NAME` | - | **Yes** | Database name, usually `pinepods_database` |
+| `DB_CREATE_DATABASE` | `true` | No | PostgreSQL only. `false` when `DB_NAME` already exists and the account can't connect to the `postgres` database, as on many hosted or shared servers: startup checks only `DB_NAME` and doesn't try to create it. Must be `true` or `false` |
 | `DB_WAIT_TIMEOUT` | `300` | No | Seconds to wait at startup for the database to accept connections before giving up. `0` waits forever. Raise it if your database starts slowly (first boot, slow hosts) |
 
 With `DB_TYPE: sqlite`, only `DB_PATH` applies; the other database variables aren't used.
@@ -106,14 +111,14 @@ OIDC is turned on when `OIDC_PROVIDER_NAME`, `OIDC_CLIENT_ID` and `OIDC_CLIENT_S
 | `OIDC_NAME_CLAIM` | - | No | OIDC claim field for user's display name |
 | `OIDC_EMAIL_CLAIM` | - | No | OIDC claim field for user's email |
 | `OIDC_USERNAME_CLAIM` | - | No | OIDC claim field for username |
-| `OIDC_ROLES_CLAIM` | - | No | OIDC claim field for user roles |
+| `OIDC_ROLES_CLAIM` | - | No | OIDC claim field for user roles: a list (like `groups`) or a single value (like `sub`), which must equal the role exactly |
 | `OIDC_USER_ROLE` | - | No | Role value that grants regular user access |
 | `OIDC_ADMIN_ROLE` | - | No | Role value that grants administrator access |
 | `OIDC_DISABLE_STANDARD_LOGIN` | `false` | No | Set to `true` to disable username/password login entirely |
 
 ## Initial Admin Account Setup
 
-These are only used the first time PinePods sets up a new database, and only when all four are set. Otherwise the web app asks you to create the first admin account when you first open it.
+These are only used the first time PinePods sets up a new database, and only when all four are set. Otherwise the web app asks you to create the first admin account when you first open it. If only some are set, the server logs a warning naming the missing ones and creates no admin.
 
 | Variable | Default Value | Required | Description |
 |----------|---------------|----------|-------------|
@@ -121,6 +126,17 @@ These are only used the first time PinePods sets up a new database, and only whe
 | `PASSWORD` | - | No | Initial admin password |
 | `FULLNAME` | - | No | Initial admin full name |
 | `EMAIL` | - | No | Initial admin email address |
+
+## Running without outside services
+
+By default Pinepods uses two services the project hosts: the search service (`SEARCH_API_URL`) for finding podcasts, Discover and Podping, and [PodPeopleDB](../tutorial-extras/podpeopledb.md) (`PEOPLE_API_URL`) for community host and guest credits. Pinepods works without either:
+
+- `SEARCH_ENABLED=false`: the search box and **Discover** are hidden. Add podcasts with **Custom Feed** on the Podcasts page (or OPML import). Matching podcasts to the Podcast Index under **Settings** works only by entering an id.
+- `PEOPLE_ENABLED=false`: hosts and guests from the feeds themselves still show, and people you add with **Add people** are kept on your server instead of being shared.
+
+Skipping sponsors in YouTube videos uses [SponsorBlock](../Features/YouTube.md#skipping-sponsors-sponsorblock), which isn't run by the project. It's only contacted once a user turns it on; `SPONSORBLOCK_ENABLED=false` rules it out for everyone.
+
+Either way, Pinepods never sends the address of a private feed anywhere. A feed counts as private when it has a username and password, or its address carries something that looks like a key (a query string such as `?auth=…`, a long token in the path, or a paid-feed host such as Patreon or Supercast). Those podcasts are looked up in PodPeopleDB only by their Podcast Index id or `podcast:guid`, if they have one.
 
 ## Feed Refreshing, Podping and Podcast People
 
@@ -132,7 +148,7 @@ How these work is explained in [Feed updates, feed problems and Podping](../Feat
 | `PINEPODS_REFRESH_CRON` | - | No | Deprecated. Only read when `PINEPODS_REFRESH_MAX_INTERVAL` isn't set; the gap between its runs becomes the maximum interval |
 | `PINEPODS_PODPING_URL` | the search service (`SEARCH_API_URL` without `/api/search`) | No | Where Podping announcements are read from. See [Podping](../Features/feed-updates.md#podping) |
 | `PINEPODS_PODPING_INTERVAL` | `60` | No | Seconds between Podping reads |
-| `PEOPLE_SYNC_ENABLED` | `true` | No | Set to `false` to stop the background sync of host and guest credits from [PodPeopleDB](../tutorial-extras/podpeopledb.md). Credits from the feeds themselves still work |
+| `PEOPLE_SYNC_ENABLED` | `true` | No | Set to `false` to stop only the background sync of host and guest credits from [PodPeopleDB](../tutorial-extras/podpeopledb.md). Credits from the feeds themselves still work. `PEOPLE_ENABLED=false` turns off every PodPeopleDB call |
 
 ## Podcast Sync (gpodder)
 
@@ -148,12 +164,28 @@ How these work is explained in the [Podcast Sync Guide](../tutorial-extras/gpodd
 
 ## AI Features
 
-Transcripts and ad detection run in the optional `pinepods-ai` container. See [Setting Up the AI Container](../AI/Setup.md), which also lists the AI container's own variables.
+Transcripts and ad detection run in the optional `pinepods-ai` container or on external services. See [Setting Up the AI Container](../AI/Setup.md), which also lists the AI container's own variables.
 
 | Variable | Default Value | Required | Description |
 |----------|---------------|----------|-------------|
-| `PINEPODS_AI_URL` | - | No | Address of the AI container, e.g. `http://pinepods-ai:8100`. AI features stay off while it's unset |
+| `PINEPODS_AI_URL` | - | No | Address of the AI container, e.g. `http://pinepods-ai:8100`. Unset, only external services set up in **Settings → AI** can be used. See [Without the AI container](../AI/Setup.md#without-the-ai-container) |
 | `PINEPODS_AI_TOKEN` | - | No | Shared secret sent to the AI container. Must match the AI container's `PINEPODS_AI_TOKEN` if you set one there |
+
+## Public demo mode
+
+For running a public demo server, like try.pinepods.online. Leave these unset on a normal install.
+
+With `DEMO_MODE` on, the login page gets a **Try the demo** button that creates a throwaway account and signs the visitor in. A banner shows how long the demo has left, and the account and everything in it are deleted when time runs out. Anything that would write files on the server, send mail, reach servers the visitor names, or change the server is turned off: server downloads, uploads, OPML import, backups, email, single sign-on, sync and the gpodder server, YouTube, AI, adding an episode from a link, and every admin setting.
+
+| Variable | Default Value | Required | Description |
+|----------|---------------|----------|-------------|
+| `DEMO_MODE` | `false` | No | `true` makes the server a public demo |
+| `DEMO_SESSION_MINUTES` | `120` | No | How long a demo account lives |
+| `DEMO_MAX_SESSIONS` | `50` | No | How many demo accounts may exist at once. Past it, new visitors are asked to try again later |
+| `DEMO_SESSIONS_PER_IP_HOUR` | `6` | No | New demo accounts per visitor address per hour |
+| `DEMO_SEED_FEEDS` | - | No | Feeds each new demo account starts subscribed to, comma separated. Feeds with a few hundred episodes load in a second or two |
+
+A ready-made compose file is in the repository at `deployment/docker/compose-files/docker-compose-demo/docker-compose.yml`. It uses SQLite and keeps the downloads and backups folders in memory. To start over from nothing, for example nightly from cron, run `docker compose down -v && docker compose up -d`.
 
 ## Logging & Debugging
 

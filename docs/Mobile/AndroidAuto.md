@@ -13,6 +13,8 @@ The media browser shows:
 
 You can also search by voice or from the car's search button.
 
+Pressing play in the car, on a steering-wheel button or on headphones with nothing loaded continues the episode you were last listening to. If nothing is in progress, it starts the first episode in your queue.
+
 The car's controls, the steering-wheel buttons and the notification controls all control the same playback. Skipping forward and back uses the **Fast-forward interval** and **Rewind interval** from the app's **Settings**.
 
 Download episodes before a drive (see [Downloads](../Features/Downloads.md#device-downloads-mobile)) so playback doesn't depend on mobile signal.

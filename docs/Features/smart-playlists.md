@@ -43,7 +43,7 @@ The totals respect **Max Episodes**, so a playlist capped at 20 counts only thos
 ### Filter by Podcasts (Optional)
 - **Purpose**: Limit episodes to specific podcasts in your collection
 - **Options**:
-  - None selected = Include episodes from ALL podcasts
+  - None selected = Include episodes from ALL podcasts, except those with [**Show in Feed**](./HidingEpisodes.md#leave-a-podcast-out-of-the-feed) turned off
   - Select specific podcasts = Only include episodes from those podcasts
 - **Effect**: Acts as a primary filter - only episodes from selected podcasts will be considered for other criteria
 
@@ -118,11 +118,23 @@ Determines the order episodes appear in your playlist:
 - **Longest First** (`duration_desc`): Longest episodes at the top
 - **Shortest First** (`duration_asc`): Shortest episodes at the top
 
-### Group by Podcast
-- **Default**: `false` (disabled)
-- **When Enabled**: Episodes are grouped by their podcast, then sorted within each podcast group
-- **Effect**: Prevents one very active podcast from dominating your playlist
-- **Use Case**: Ensures variety when you follow podcasts with different posting frequencies
+### Podcasts
+How episodes of different podcasts are arranged. **Sort Order** then applies within each podcast or priority.
+
+| Choice | What it does |
+|---|---|
+| **Mixed together** | Only the sort order counts. This is the default. |
+| **Group by podcast** | All episodes of one podcast, then all of the next. |
+| **Take turns** | One episode of each podcast in turn. |
+| **Highest priority first** | Podcasts with a higher [priority](./Queue.md#podcast-priority) first. Podcasts with the same priority are mixed together. |
+
+With **Take turns** and **Oldest First**, a playlist holding two episodes of podcast A, three of B and one of C plays A1, B1, C1, A2, B2, B3. A podcast that runs out drops from the rotation.
+
+- The order doesn't change while you're listening. When you finish an episode it leaves the playlist and its podcast's next turn comes after the others, so the rotation carries on where you left it.
+- **Max Episodes** counts after the turns are worked out, so a short playlist still gets episodes from as many podcasts as it can.
+- The playlist's [RSS feed](../tutorial-extras/RSSFeeds.md) lists the first 500 episodes in the same order. It's updated when playlists are refreshed.
+
+You can set this when creating a playlist, and change it on the web by editing the playlist.
 
 ### Max Episodes
 - **Purpose**: Limits the total number of episodes in the playlist
@@ -134,14 +146,16 @@ Determines the order episodes appear in your playlist:
 
 ## How Filtering Works (Order of Operations)
 
+[Hidden episodes](./HidingEpisodes.md#hide-an-episode) are never in a smart playlist.
+
 1. **Podcast Filter**: Start with episodes from selected podcasts (or all if none selected)
 2. **Time Filter**: Remove episodes outside the time window (if specified)
 3. **Duration Filter**: Remove episodes outside duration range (if specified)
 4. **Episode State Filter**: Include only episodes matching your play state criteria
 5. **Play Progress Filter**: Further filter partially played episodes by progress percentage
 6. **Sorting**: Order the remaining episodes according to sort criteria
-7. **Grouping**: If enabled, group episodes by podcast while maintaining sort order within groups
-8. **Max Episodes**: Take only the first X episodes from the sorted/grouped list
+7. **Podcasts**: Group the podcasts, take turns between them or put high priorities first, keeping the sort order within each
+8. **Max Episodes**: Take only the first X episodes of the result
 
 ## Example Playlist Scenarios
 
@@ -156,7 +170,7 @@ Determines the order episodes appear in your playlist:
 - **Duration**: 60+ minutes
 - **Include**: Unplayed only
 - **Sort**: Oldest First
-- **Group by Podcast**: Enabled
+- **Podcasts**: Take turns
 - **Max Episodes**: 15
 - **Result**: Oldest unplayed long-form episodes, distributed across podcasts
 
@@ -172,7 +186,7 @@ Determines the order episodes appear in your playlist:
 - **Include**: Unplayed only
 - **Duration**: 15-60 minutes
 - **Sort**: Newest First
-- **Group by Podcast**: Enabled
+- **Podcasts**: Take turns
 - **Max Episodes**: 50
 - **Result**: This week's new episodes of reasonable length, with variety across podcasts
 
@@ -180,7 +194,7 @@ Determines the order episodes appear in your playlist:
 
 1. **Start Simple**: Begin with basic filters and add complexity as needed
 2. **Use Max Episodes**: Prevents overwhelming playlists and improves performance. It will select the most relevant episodes to what you select first. For example, if you set filtering to longest first, it will pick the longest ones first for the playlist.
-3. **Group by Podcast**: Essential when following many active podcasts
+3. **Take turns**: Keeps one very active podcast from filling the playlist
 4. **Combine State Filters**: Mix unplayed and partially played for variety
 5. **Time + Duration**: Combine for targeted content (e.g., "This week's short episodes")
 6. **Progress Ranges**: Fine-tune partially played content to match your preferences

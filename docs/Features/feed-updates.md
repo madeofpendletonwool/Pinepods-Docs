@@ -47,8 +47,10 @@ YouTube channels follow the same schedule, worked out from their videos.
 - **yt-dlp only runs for new videos.** All of a channel's new videos are fetched in one yt-dlp run, for their duration and description, and then their audio is downloaded. At most 3 yt-dlp processes run at once during refreshes.
 - **A channel several people subscribe to is checked once for all of them.** Each subscriber gets the new videos within their own cutoff ("only videos from the last N days"; 0 keeps every video the channel lists). Nothing older than the longest cutoff among them is fetched.
 - **Video filters** (the channel's settings, under the download limit): add only videos of at least or at most a number of minutes, or only videos whose title contains some text (any case). For example, a channel's 45-minute-plus podcast episodes without its short clips, nothing over 2 hours to leave out streams, or only titles with "The Standup". Videos a filter turns down aren't added or downloaded. Filters apply to new videos; videos already added stay. Each subscriber has their own filters.
+- **Leave out Shorts** (same place) turns down Shorts, which YouTube marks in the channel's RSS feed, before yt-dlp is run for them. See [YouTube Channels](./YouTube.md#channel-settings) for what happens to Shorts already added.
 - **If the RSS feed fails**, Pinepods lists the channel's 15 newest videos with yt-dlp instead. If that fails too, the channel shows up under [Feed problems](#feed-problems) like any other feed.
 - Videos that yt-dlp can't read (members-only, private, upcoming premieres) are skipped without counting as a failure.
+- **If YouTube blocks the server** (yt-dlp is asked to sign in to prove it isn't a bot, or is rate limited) and no new video can be read, the refresh counts as failed. The channel's new videos are tried again on its next refresh instead of being passed over.
 - **Old videos past your cutoff are removed**, except ones you've played, saved, queued, downloaded, or added to a playlist or collection.
 - New videos show up in **Refresh** in the app as they arrive, the same way new podcast episodes do.
 
@@ -63,7 +65,8 @@ When a feed keeps failing, you see it instead of the podcast quietly going stale
   - the host refuses access;
   - the address doesn't return a podcast feed;
   - the host can't be reached, or keeps answering with an error;
-  - the host asked Pinepods to slow down (it's then left alone for as long as it asks).
+  - the host asked Pinepods to slow down (it's then left alone for as long as it asks);
+  - the feed is on a private network this server doesn't trust (an admin can allow it under [Trusted Networks](../tutorial-extras/TrustedNetworks.md)).
 
   **Refresh now** tries straight away. **Stop refreshing** keeps the podcast and its episodes but turns off its [automatic refresh](#turning-automatic-refresh-off), which takes it off this list. **Unsubscribe** removes the podcast.
 - **Podcasts from sync apps that couldn't be added.** A podcast an app subscribed to through the [PinePods gpodder server](../tutorial-extras/gpodder-sync.md) (or that came from your external sync server) is retried after an hour, six hours, and then daily for about a week. **Try again** starts it now, **Unsubscribe** removes it from your sync apps too, **Dismiss** only hides it here.

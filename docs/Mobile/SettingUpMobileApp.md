@@ -14,6 +14,10 @@ The Pinepods apps for Android and iOS connect to your own Pinepods server. Your 
 
 If your server has [OIDC/SSO](../tutorial-extras/OIDC-setup.md) set up, its buttons appear under **Or continue with**.
 
+### Plain http addresses
+
+The app plays and downloads `http://` episode and artwork addresses as `https://`, except on your own network: your Pinepods server, `localhost`, single-word names like `nas`, names ending in `.local`, `.lan`, `.home.arpa`, `.internal` or `.ts.net`, and addresses in 127.x, 10.x, 172.16–31.x, 192.168.x, 169.254.x, Tailscale's 100.64–127.x and private IPv6. Those stay on http, so a server on your LAN or tailnet that only speaks http works.
+
 ### Private certificates
 
 If your server uses a self-signed or private certificate, or requires client certificates (mTLS), open **Advanced: Certificates** on the sign-in screen before connecting:
@@ -23,19 +27,24 @@ If your server uses a self-signed or private certificate, or requires client cer
 
 The same options are in the app's **Settings → Certificates** later.
 
+### Access proxies and local addresses
+
+If your server sits behind Cloudflare Access, Pangolin or something similar, or you want the app to switch between a local and an external address, see [Connecting to Your Server](./ServerConnection.md).
+
 ## App settings
 
 The app's own **Settings** hold choices that apply to this device:
 
 | Group | Settings |
 |---|---|
-| **Personalisation** | **Language**, theme (shared with your account, see [Themes](../tutorial-basics/Theming.md)), **Show my Gravatar**, **Artwork colours** and the card style. |
+| **Personalisation** | **Language**, **Match system** and the theme (shared with your account, see [Themes](../tutorial-basics/Theming.md)), **Show my Gravatar**, **Artwork colours** and the card style. |
 | **Navigation** | **Reorganize Bottom Bar** to choose and order the bottom navigation items. |
-| **Playback** | **Full screen player mode on episode start**, **Fast-forward interval** (10–60 s) and **Rewind interval** (5–45 s), **Play the queue automatically** (see [What plays next](../Features/Queue.md#what-plays-next)), **Pause for interruptions** (Android, see [Interruptions](#interruptions-android)), where **Add to queue** puts episodes, **Search provider**. |
+| **Playback** | **Full screen player mode on episode start**, **Fast-forward interval** (10–60 s) and **Rewind interval** (5–45 s), **Play the queue automatically** (saved to your account, see [What plays next](../Features/Queue.md#what-plays-next)), **Pause for interruptions** (Android, see [Interruptions](#interruptions-android)), where **Add to queue** puts episodes, **Search provider**. |
 | **Download Management** | WiFi-only, server-copy downloads, queue auto-download, mirroring and cleanup. See [Downloads](../Features/Downloads.md#device-downloads-mobile). |
 | **Server Downloads** | Your defaults for cleaning up server downloads. |
 | **Debug** | **App Logs** with debug logs and device information, useful for bug reports. |
 | **Certificates** | Server CA and client certificate, as above. |
+| **Custom Headers**, **Server Addresses** | See [Connecting to Your Server](./ServerConnection.md). |
 
 ### Interruptions (Android)
 

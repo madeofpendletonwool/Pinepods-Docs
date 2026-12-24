@@ -4,6 +4,10 @@
 
 If you set `USERNAME`, `PASSWORD`, `FULLNAME` and `EMAIL` when you started the server, that's your admin account; sign in with it. If you didn't, the first time you open Pinepods it asks you to create the admin account. See [Admin User Info](../intro.md#admin-user-info).
 
+All four have to be set. If only some are, no admin is created and the server logs a warning naming the missing ones; create the admin in the web app instead.
+
+If the sign-in card shows **Can't reach the server API**, the page loaded but the Pinepods API isn't answering, so neither sign-in nor first-admin setup can work. Check the container logs. The API may have failed to start, often because Valkey/Redis is unreachable, or a reverse proxy may be blocking `/api`.
+
 ## Signing in
 
 Enter your username and password and press **Login**. The eye button in the password field shows what you typed. Depending on how the server is set up, the sign-in card can also show:

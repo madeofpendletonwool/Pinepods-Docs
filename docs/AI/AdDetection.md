@@ -49,6 +49,9 @@ In a podcast's settings:
    - **Require confirmation first** — ads are found but **not** skipped until you confirm
      them on the episode page.
 
+**Which episodes** limits both options to episodes you add to your queue or play. See
+[Only episodes in your queue](./Transcription.md#only-episodes-in-your-queue).
+
 An admin can also turn on **Auto-detect ads on every podcast** in **Settings → AI** (see
 [Automatic for every podcast](./Setup.md#automatic-for-every-podcast)). Every new transcript is
 then scanned, and the option shows as on and locked in each podcast's settings.

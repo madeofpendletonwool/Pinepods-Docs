@@ -39,7 +39,7 @@ Turn on **Search inside transcripts** under the search box to also find episodes
 
 - the lines where the words were said, with the words highlighted
 - a timestamp button on each line that plays the episode from there
-- how many times they were said, and whether the match came from the podcast's own transcript or an AI one
+- how many times they were said, and whether the match came from the podcast's own transcript, an AI one or your upload
 
 Click an episode to open its page at the first match: the **Transcript** tab opens scrolled to that line, with **Play from here** and the search already in the transcript's find box.
 
@@ -49,8 +49,9 @@ Only episodes with a stored transcript can be found:
 
 - **Transcripts the podcast publishes** ([Podcasting 2.0 transcripts](./Transcript.md)) are fetched in the background a batch at a time, newest episodes first, so a big library takes a few hours to become fully searchable after upgrading. One that can't be fetched is tried again a week later.
 - **AI transcripts** are searchable as soon as they finish. See [AI Transcription](../AI/Transcription.md).
+- **[Transcripts you upload](./Transcript.md#upload-your-own)** are searchable right away, for you only.
 
-When an episode has both, the AI transcript is searched first, because its timings match the audio your server plays.
+When an episode has more than one, the AI transcript is searched first, because its timings match the audio your server plays, then your upload, then the podcast's own.
 
 The mobile apps have the same switch (**Transcripts**) on their search page.
 

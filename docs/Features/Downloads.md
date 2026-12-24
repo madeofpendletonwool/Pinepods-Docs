@@ -47,6 +47,7 @@ With **Keep Latest Downloads** at 5, the server keeps the five newest episodes t
 It never removes:
 
 - Episodes you downloaded yourself, with **Download Episode**, **Download all** or a selection. They don't count towards the number either. Choosing **Download Episode** on one that was auto-downloaded makes it yours to keep.
+- Episodes downloaded because they joined your queue, to [find their ads](../AI/Transcription.md#only-episodes-in-your-queue). These don't count towards the number either.
 - Episodes downloaded before you updated to the version with this setting, because the server didn't record how they were downloaded.
 - Episodes you saved, queued or added to a collection, episodes you've started and not finished, and anything played within the last hour. They can go once that's no longer true.
 - [Local podcasts](./LocalPodcasts.md) and YouTube videos.

@@ -205,8 +205,14 @@ have to opt in podcast by podcast:
 - **Auto-detect ads on every podcast** — every new transcript is scanned for ads. Ads are
   only found once there's a transcript, so this usually goes with the switch above.
 
-While a switch is on, the matching options in each podcast's settings show as on and can't
-be turned off there. Each run sends audio or transcript text to the backend you chose, so
+**Which episodes**, shown with **Auto-transcribe every podcast**, picks between **Every new
+episode** and **Only episodes added to the queue**: an episode is then processed once any user
+queues or plays it. This saves a lot of work on a server with many podcasts. Users can still
+turn on auto-transcribe for a podcast to have every new episode of it done. See
+[Only episodes in your queue](./Transcription.md#only-episodes-in-your-queue).
+
+With **Every new episode**, while a switch is on, the matching options in each podcast's
+settings show as on and can't be turned off there. Each run sends audio or transcript text to the backend you chose, so
 with a paid external service these can add up on a big library.
 
 ### Pull a model

@@ -22,11 +22,13 @@ While an episode plays, its position is saved every 30 seconds. It is also saved
 
 Nothing is sent while playback is paused.
 
+If the connection to the episode drops in the web or desktop app, the player tries to continue from the same place, a few times over about half a minute. If it can't, playback pauses; press play to try again.
+
 If the server can't be reached, progress is kept on the device and sent when it can be. Listening done offline hours ago doesn't overwrite something you have done on another device since: it is recorded as of the time you listened. On mobile you can see what is waiting in the [action queue](../Mobile/OfflineQueue.md).
 
 ## Finished episodes
 
-An episode is marked completed when it plays to the end, or within your **auto complete** time of the end if you set one. You can also mark it by hand.
+An episode is marked completed when it plays to the end, or within your **auto complete** time of the end if you set one. The web and desktop apps show it as completed in their lists straight away. You can also mark it by hand.
 
 Playing a completed episode again keeps it marked completed while its position follows the replay, so you can stop and resume partway through. Mark it as not completed to reset it.
 
@@ -69,4 +71,4 @@ Newer apps also work with an older server, using the earlier behaviour.
 
 ## Other podcast apps
 
-With [Podcast Sync](../tutorial-extras/gpodder-sync.md) on, positions reach AntennaPod, gPodder and Nextcloud the same way, rewinds included. Listening done in those apps counts toward your listening time too: each play they report covers the stretch from where it started to where it stopped. A play that arrives after you've done something newer with the episode still counts as listening, even though its position doesn't replace yours.
+With [Podcast Sync](../tutorial-extras/gpodder-sync.md) on, positions reach AntennaPod, gPodder and Nextcloud the same way, rewinds included. Listening done in those apps counts toward your listening time too: each play they report covers the stretch from where it started to where it stopped. When an app reports the same play again after each pause, only the part since the last report is added. A play that arrives after you've done something newer with the episode still counts as listening, even though its position doesn't replace yours.

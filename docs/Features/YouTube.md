@@ -9,6 +9,12 @@ You can subscribe to YouTube channels and listen to them like podcasts. Pinepods
 
 The channel's videos from the last 30 days are added in the background, so they take a moment to appear. After that, new videos are picked up as the channel refreshes; see [Feed updates](./feed-updates.md#youtube-channels) for how often and how.
 
+## Live streams and premieres
+
+A stream that is still running, or a premiere that hasn't aired, isn't added yet: there's nothing to play and no length to show. Pinepods remembers it and asks YouTube about it on the channel's refreshes, at most once an hour. Once YouTube has the finished recording, it's added as a normal episode with its real length, dated when the stream went out. The channel's filters, **Leave out Shorts** included, apply to it then. YouTube can need a few hours to prepare the recording of a long stream.
+
+If the recording still isn't there a week after the stream was last seen live, Pinepods stops asking about it.
+
 ## Channel settings
 
 Open the channel and its settings:
@@ -76,4 +82,4 @@ If a channel can't be read, the error says why, using yt-dlp's own message. A me
 
 If the subscription goes through but the channel's videos can't be loaded, a message in the [Activity panel](../tutorial-extras/SettingUpNotifications.md#the-activity-panel) says so, with the reason. The channel then tries again on its normal refreshes.
 
-On later refreshes, a video yt-dlp can't read, such as a members-only video or an upcoming premiere, is skipped and the rest of the channel updates as usual. If YouTube blocks the server instead, the refresh fails and the channel is listed under [Feed problems](feed-updates.md) with yt-dlp's message. Its new videos arrive on a later refresh, once YouTube lets the server through again.
+On later refreshes, a video yt-dlp can't read, such as a members-only video, is skipped and the rest of the channel updates as usual. If YouTube blocks the server instead, the refresh fails and the channel is listed under [Feed problems](feed-updates.md) with yt-dlp's message. Its new videos arrive on a later refresh, once YouTube lets the server through again.

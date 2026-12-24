@@ -39,7 +39,7 @@ With the progress bar focused, the arrow keys move 5 seconds, **Page Up** / **Pa
 
 ## Podcasts
 
-The **Podcasts** page lists your subscriptions as a grid or a list (toggle at the top). Sort by name (**A to Z**, **Z to A**), **Most Episodes** or **Least Episodes**, **Newest First** or **Oldest First**, **Most Played** or **Least Played**, and filter by category. The star on a cover marks it as a [favorite](../Features/Favorites.md). **Custom Feed** adds a podcast by its feed URL.
+The **Podcasts** page lists your subscriptions as a grid or a list (toggle at the top). Sort by name (**A to Z**, **Z to A**), **Most Episodes** or **Least Episodes**, **Newest First** or **Oldest First**, **Most Played** or **Least Played**, and filter by category. The star on a cover marks it as a [favorite](../Features/Favorites.md). **Custom Feed** adds a podcast by its feed URL, and **Add from a link** adds [a single episode](../Features/ListenWithoutSubscribing.md#adding-one-episode-from-a-link).
 
 Click a podcast to open its page. See [Podcast Page and Podcast Options](../Features/PodcastOptions.md).
 
@@ -54,6 +54,8 @@ Discover shows what's popular on the Podcast Index and what's new on it. From to
 - **Top charts.** Trending shows six to twenty-five, with their main category.
 - **Browse by category.** Large tiles for the popular categories; clicking one selects it above.
 - **Discover Hosts.** Hosts from PodPeopleDB with the most shows. See [People](../Features/Person.md).
+
+**Add from a link** at the top adds a single episode from its web page, feed or audio file: see [Adding one episode from a link](../Features/ListenWithoutSubscribing.md#adding-one-episode-from-a-link).
 
 The **+** on a show subscribes to it, and turns into a check once you follow it. Click it again to unsubscribe.
 

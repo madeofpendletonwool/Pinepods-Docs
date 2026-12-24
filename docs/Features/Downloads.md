@@ -7,6 +7,8 @@ Pinepods has two kinds of downloads:
 
 ![The PinePods downloads page](/img/screenshots/downloadspage.png)
 
+Episodes that are HLS streams (their address ends in `.m3u8`) can be played but not downloaded. See [Streams](./Streams.md).
+
 ## Server downloads
 
 Download an episode with **Download Episode** in its menu. To download a whole podcast, use the download-all button on the podcast's page. To download every new episode as it arrives, see [Auto-Download](./AutoDownload.md).

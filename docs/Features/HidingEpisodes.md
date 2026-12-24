@@ -60,6 +60,8 @@ When you subscribe to a podcast with 50 episodes or more from its page, Pinepods
 
 Episodes marked this way, or with **Select** and **Mark Complete**, count as finished today, like one you mark as completed from its menu: the number of finished episodes for the month and year in your [statistics](./Statistics.md#periods) and [Rewind](./Statistics.md#rewind) includes them. They add no listening time and nothing to your listening history. They aren't sent to synced apps.
 
+Marked too many? **Select** them on the podcast's page and choose **Mark Incomplete** (**Mark Unplayed** in the mobile app). They stop counting as finished and your statistics are as they were. Episodes you had started begin from the start again.
+
 ### Downloads
 
 With [**Delete downloads when finished**](./Downloads.md#cleaning-up-server-downloads) on, for you or for the podcast, completed episodes count as finished: their server downloads are deleted about an hour later, including saved ones and those you downloaded yourself. **Mark episodes as completed** shows how many before you confirm. **Select** and **Mark Complete** does the same without showing a number.

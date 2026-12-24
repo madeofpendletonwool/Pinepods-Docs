@@ -2,13 +2,15 @@
 
 Open a podcast from **Podcasts**, a search result or an episode to see its page: cover, description, hosts, categories and the episode list.
 
+Click a category to see the podcasts you follow in it. On the web and desktop you can go on from there to the same category in [Discover](../tutorial-basics/browsing-podcasts.md#discover); feeds use Apple's category names, so a double one like *Society & Culture* opens the first half the Podcast Index has. The mobile apps show your library only.
+
 ## The episode list
 
 - **Sort:** **Newest First**, **Oldest First**, **Shortest First**, **Longest First**, **Title A-Z**, **Title Z-A**.
 - **Filter** completed episodes: **All**, **Hide** completed, or **Show Only** completed, plus **In Progress** and **Hidden** (episodes you've [hidden](./HidingEpisodes.md#hide-an-episode), which the other filters leave out).
 - **Search** the episode list. Every word you type has to appear in the episode's title or description; put words in quotes ("100 ornithopters") to find them together. Episodes with your words in the title come first, under **Title matches**, followed by the ones that only mention them in the description, under **Mentioned in the description**. Links and web addresses in descriptions aren't searched, so a link a show repeats in every episode doesn't match them all. Open an episode and press your browser's **Back** button to return to the same search and scroll position, with the episodes you'd scrolled through still loaded. Ctrl-click, Cmd-click or middle-click an episode's title to open it in a new tab.
 - The web app remembers the sort and the completed filter you pick for each podcast in that browser, and the mobile apps remember the sort and filter on that device. **Hidden** isn't remembered.
-- **Select** turns on checkboxes. Use **Select All**, **Select Unplayed** or **Select In Progress**, then **Mark Complete**, **Save**, **Add to Collection**, **Queue**, **Hide** or **Download** the selected episodes. **Select All** covers the episodes loaded so far; to mark a whole podcast, use [**Mark episodes as completed**](./HidingEpisodes.md#mark-episodes-as-completed). With the [AI container](../AI/Setup.md) running, **Transcribe** queues AI transcripts for them too. In the mobile app, the select button in the episode toolbar does the same: tick episodes (or **Select all**) and use the bar at the bottom.
+- **Select** turns on checkboxes. Use **Select All**, **Select Unplayed** or **Select In Progress**, then **Mark Complete**, **Mark Incomplete**, **Save**, **Add to Collection**, **Queue**, **Hide** or **Download** the selected episodes. **Select All** covers the episodes loaded so far; to mark a whole podcast, use [**Mark episodes as completed**](./HidingEpisodes.md#mark-episodes-as-completed). With the [AI container](../AI/Setup.md) running, **Transcribe** queues AI transcripts for them too. In the mobile app, the select button in the episode toolbar does the same: tick episodes (or **Select all**) and use the bar at the bottom; **Mark Unplayed** there is the web's **Mark Incomplete**.
 
 ## Buttons on the page
 
@@ -32,6 +34,7 @@ All of these are per user: changing them doesn't affect anyone else who subscrib
 | **Show in Inbox** | On by default. Off: this podcast's new episodes don't appear in your [Inbox](./Inbox.md). They're still in the Feed and on this page. In the mobile app it's in the podcast's **⋯** menu. |
 | **Show in Feed** | On by default. Off: this podcast's episodes stay out of the Feed, the home page and playlists of all podcasts. See [Leave a podcast out of the Feed](./HidingEpisodes.md#leave-a-podcast-out-of-the-feed). In the mobile app it's in the podcast's **⋯** menu. |
 | **Mark episodes as completed** | Marks all episodes, or those before a date, as completed. See [Mark episodes as completed](./HidingEpisodes.md#mark-episodes-as-completed). In the mobile app it's in the podcast's **⋯** menu. |
+| **Audio only for video episodes** | Shown for podcasts with video. Plays them without the picture on the web and desktop. See [Listening without the picture](./Video.md#listening-without-the-picture). |
 | **Get Notifications For New Episodes** | Sends a push notification per new episode. See [Notifications](../tutorial-extras/SettingUpNotifications.md). |
 | **Favorite Podcast** | See [Favorites](./Favorites.md). |
 | **Default Playback Speed** | This podcast's speed, 0.5x–2.0x. **Reset** goes back to your default from **Settings → Playback → Playback Settings**. |

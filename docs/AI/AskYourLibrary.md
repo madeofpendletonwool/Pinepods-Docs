@@ -26,10 +26,10 @@ Leaving the page doesn't stop the question. The answer will be under **Earlier q
 
 Only episodes of podcasts you follow that have a transcript: the podcast's own, an AI one, or [your upload](../Features/Transcript.md#upload-your-own). See [Searching inside transcripts](../Features/Search.md#searching-inside-transcripts) for how transcripts get there. YouTube videos aren't included.
 
-Pinepods lets the model suggest search words that fit your question, looks for those and your own words in the transcripts, and gives the model the best passages. The answer may use nothing else. If the passages don't answer the question, it says that nothing was found, and doesn't guess.
+Pinepods lets the model suggest search words that fit your question, looks for those and your own words in the transcripts, and gives the model the best passages. This works by words, not meaning: if it finds nothing, ask again with words that were likely said. The answer may use nothing else. If the passages don't answer the question, it says that nothing was found, and doesn't guess.
 
 :::warning It can be wrong
-Transcripts have mistakes and models misread them. Pinepods checks that every source exists and was really given to the model, and leaves out any sentence without one. It can't check that the sentence says the same as its source. Small local models get this wrong more often than large ones, for example who said something. Tap the time and listen.
+Transcripts have mistakes and models misread them. Pinepods makes sure that every source was really given to the model, leaves out any sentence without one, and has the model compare each sentence with its source once more. That catches a lot, not everything. Small local models get things wrong more often than large ones, for example who said something. Tap the time and listen.
 :::
 
 ## Episode summaries

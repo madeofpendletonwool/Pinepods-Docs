@@ -10,7 +10,7 @@ In the **Transcript** tab:
 - While the episode plays, the line being said is highlighted.
 - Clicking a line's timestamp plays the episode from there.
 
-Published transcripts are also stored on your server so you can [search inside them](./Search.md#searching-inside-transcripts).
+Published transcripts are also stored on your server so you can [search inside them](./Search.md#searching-inside-transcripts). Transcripts published as PDF or Word files are skipped.
 
 ## AI-generated transcripts
 

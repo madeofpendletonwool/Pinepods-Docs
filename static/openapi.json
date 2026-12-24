@@ -4280,6 +4280,49 @@
         ]
       }
     },
+    "/api/data/get_auto_play_queue/{user_id}": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Get whether the queue plays automatically",
+        "operationId": "get_auto_play_queue",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutoPlayQueueSetting"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing API key"
+          },
+          "403": {
+            "description": "Another user's setting"
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
     "/api/data/get_auto_queue_new_podcasts/{user_id}": {
       "get": {
         "tags": [
@@ -10938,6 +10981,52 @@
         ]
       }
     },
+    "/api/data/set_podcast_priority": {
+      "post": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Set a podcast's priority",
+        "operationId": "set_podcast_priority",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PodcastPriorityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Priority out of range"
+          },
+          "401": {
+            "description": "Invalid or missing API key"
+          },
+          "403": {
+            "description": "Another user's podcast"
+          },
+          "404": {
+            "description": "Podcast not found"
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
     "/api/data/setup_time_info": {
       "post": {
         "tags": [
@@ -11004,6 +11093,48 @@
           },
           "401": {
             "description": "Invalid or missing API key"
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/api/data/sort_queue": {
+      "post": {
+        "tags": [
+          "podcasts"
+        ],
+        "summary": "Shuffle or sort the queue",
+        "operationId": "sort_queue",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SortQueueRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The queue in its new order",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueuedEpisodesResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing API key"
+          },
+          "403": {
+            "description": "Another user's queue"
           }
         },
         "security": [
@@ -11551,6 +11682,48 @@
           },
           "401": {
             "description": "Invalid or missing API key"
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/api/data/update_auto_play_queue": {
+      "put": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Set whether the queue plays automatically",
+        "operationId": "update_auto_play_queue",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutoPlayQueueSetting"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutoPlayQueueSetting"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing API key"
+          },
+          "403": {
+            "description": "Another user's setting"
           }
         },
         "security": [
@@ -15663,6 +15836,23 @@
           }
         }
       },
+      "AutoPlayQueueSetting": {
+        "type": "object",
+        "description": "Whether the next episode in the queue starts when one ends (#754).",
+        "required": [
+          "user_id",
+          "enabled"
+        ],
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
       "AutoQueueNewPodcastsSetting": {
         "type": "object",
         "description": "Whether a podcast the user subscribes to starts with auto-queue on (#648).",
@@ -15721,11 +15911,17 @@
       "AutoQueueStatusResponse": {
         "type": "object",
         "required": [
-          "auto_queue"
+          "auto_queue",
+          "priority"
         ],
         "properties": {
           "auto_queue": {
             "type": "boolean"
+          },
+          "priority": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Where new episodes go in the queue, from -2 (lowest) to 2 (highest). 0 is normal."
           }
         }
       },
@@ -16765,6 +16961,17 @@
               "format": "int32"
             },
             "description": "Only episodes with any of these labels (see `/api/data/labels`)."
+          },
+          "podcast_order": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PlaylistPodcastOrder",
+                "description": "Take turns between podcasts, or put high priority podcasts first. `sort_order` then\norders the episodes within, and `group_by_podcast` is ignored."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -19534,6 +19741,14 @@
           }
         }
       },
+      "PlaylistPodcastOrder": {
+        "type": "string",
+        "description": "How a smart playlist arranges its podcasts.",
+        "enum": [
+          "alternate",
+          "priority"
+        ]
+      },
       "PodcastCountDisplay": {
         "type": "string",
         "description": "Which episode count the Podcasts page shows for each podcast.",
@@ -19899,6 +20114,31 @@
           "podcast_id": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "PodcastPriorityRequest": {
+        "type": "object",
+        "required": [
+          "podcast_id",
+          "user_id",
+          "priority"
+        ],
+        "properties": {
+          "podcast_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "user_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "priority": {
+            "type": "integer",
+            "format": "int32",
+            "description": "From -2 (lowest) to 2 (highest). 0 is normal.",
+            "maximum": 2,
+            "minimum": -2
           }
         }
       },
@@ -20383,6 +20623,20 @@
             "$ref": "#/components/schemas/QueueAddPosition"
           }
         }
+      },
+      "QueueOrder": {
+        "type": "string",
+        "description": "An order for the whole queue.",
+        "enum": [
+          "current",
+          "shuffle",
+          "smart_shuffle",
+          "date_asc",
+          "date_desc",
+          "duration_asc",
+          "duration_desc",
+          "priority"
+        ]
       },
       "QueuePodcastRequest": {
         "type": "object",
@@ -22083,6 +22337,43 @@
           }
         }
       },
+      "SortQueueRequest": {
+        "type": "object",
+        "required": [
+          "user_id"
+        ],
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "order": {
+            "$ref": "#/components/schemas/QueueOrder"
+          },
+          "group_by_podcast": {
+            "type": "boolean",
+            "description": "Put each podcast's episodes next to each other, keeping `order` within a podcast.\nIgnored for `smart_shuffle`."
+          },
+          "preview": {
+            "type": "boolean",
+            "description": "Return the new order without saving it."
+          },
+          "playing_episode_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The episode playing on the caller's device, which keeps its place. Without it the\nserver uses the user's active session."
+          },
+          "playing_is_youtube": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
       "StoreStateRequest": {
         "type": "object",
         "required": [
@@ -23236,6 +23527,17 @@
               "format": "int32"
             },
             "description": "Only episodes with any of these labels (see `/api/data/labels`)."
+          },
+          "podcast_order": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PlaylistPodcastOrder",
+                "description": "Take turns between podcasts, or put high priority podcasts first. `sort_order` then\norders the episodes within, and `group_by_podcast` is ignored."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },

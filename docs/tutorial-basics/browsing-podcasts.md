@@ -40,6 +40,13 @@ With the progress bar focused, the arrow keys move 5 seconds, **Page Up** / **Pa
 
 The **Podcasts** page lists your subscriptions as a grid or a list (toggle at the top). Sort by name (**A to Z**, **Z to A**), **Most Episodes** or **Least Episodes**, **Newest First** or **Oldest First**, **Most Played** or **Least Played**, and filter by category. The star on a cover marks it as a [favorite](../Features/Favorites.md). **Custom Feed** adds a podcast by its feed URL.
 
+To change several podcasts at once on the web or desktop, click **Select**, then click the podcasts, or **Select all** for everything the page lists. A search or filter narrows both what's listed and what the buttons act on. The bar above the list has:
+
+- **Favorite** and **Unfavorite**.
+- **Add category**: pick one you use or type a new one. The podcasts keep the categories they have.
+- **Settings**: turn automatic downloads, auto-queue, automatic refresh, the Inbox and notifications on or off. Anything left at **Don't change** stays as it is on each podcast. The options are explained in [Podcast Options](../Features/PodcastOptions.md#podcast-options).
+- **Unsubscribe**, after asking you to confirm.
+
 The category you pick is part of the page's address, so you can bookmark or share it: `/podcasts?category=News`. While a category is selected, **Find … podcasts in Discover** opens [Discover](#discover) on the same category. Click the selected category again to clear it.
 
 Click a podcast to open its page. See [Podcast Page and Podcast Options](../Features/PodcastOptions.md).

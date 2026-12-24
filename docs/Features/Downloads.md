@@ -52,7 +52,7 @@ MP3 downloads always get ID3 tags: the episode title, the podcast as album and i
 
 ## Device downloads (mobile)
 
-Download an episode from its menu or the download button on its card. The **Downloads** screen lists what's on the device, and download activity shows progress while files come in.
+Download an episode from its menu or the download button on its card. The **Downloads** screen lists what's on the device, also when the server can't be reached; server downloads appear once it can. Download activity shows progress while files come in.
 
 Download activity lists device and server downloads, plus transcriptions queued on the server. A queued transcription has a **Cancel** button. Swipe a finished server task away to dismiss it, or tap the broom to clear every finished one. Clearing works the same as **Clear** in the web app's Activity panel, so cleared tasks are gone there too.
 

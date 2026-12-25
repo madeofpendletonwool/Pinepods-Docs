@@ -26,6 +26,7 @@ On mobile without a connection, the moment is kept as a highlight. Make it a cli
 - A link works for 60 days unless you choose another time or **No end date**. You can have 200 working links.
 - **Remove link** turns it off straight away. So does deleting the clip.
 - Changes you make to the clip later show on the page too.
+- Unsubscribing from the podcast doesn't end its clips' links. You can still remove them under **Notes**, **Clips**.
 
 The page never shows your name, the text of your notes, a transcript, or the address of the feed or its audio. The link to the full episode comes from the podcast's own website address for it, and is left out when the feed doesn't have one.
 

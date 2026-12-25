@@ -101,8 +101,8 @@ PINEPODS_SERVER=http://localhost:8040 PINEPODS_API_KEY=your-key cargo run -p pin
 - **Links**: `pinepods://podcast/<id>` and `pinepods://episode/<id>` open a podcast or episode in your library. A link given to a second copy of the app is passed to the one already running.
 - **Listening**: Home, Feed, Search (your library, or Podcast Index, iTunes and YouTube to subscribe; transcripts and people too), Inbox, podcast and episode pages, Playlists, Collections, Queue (drag to reorder), Saved, History, Notes and Downloads. A full Now Playing view slides up from the player bar (⌘⇧P) with chapters, show notes and the transcript; the current transcript line follows playback and clicking a line jumps there.
 - **Video**: episodes that are MP4 files play with their picture in Now Playing, also full screen. H.264 works everywhere and HEVC on macOS; for other formats you hear the sound.
-- **Streams**: HLS episodes and live streams play. A live stream shows **Live** in place of the seek bar.
-- **Other devices**: the devices button in the player lists where else you're signed in, and can move playback there or control it.
+- **Streams**: HLS episodes and live streams play. A live stream shows **Live** in place of the seek bar. Streams can't be downloaded.
+- **Other devices**: the devices button in the player lists where else you're signed in, and can move playback there or control it. Speakers and TVs show up too. Setting their volume, speed or sleep timer needs the web or mobile app.
 - **Notes**: mark a moment, highlight a stretch of the transcript, or write a note. They're all on the Notes page, where you can search and export them.
 - **Transcripts**: upload your own (`.srt`, `.vtt` or `.txt`), and save the server's as a file.
 - **Picking several**: the checkbox button on a list, or on Podcasts, picks several at once to queue, save, label, hide, download, transcribe, change settings or unsubscribe.

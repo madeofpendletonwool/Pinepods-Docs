@@ -52,11 +52,16 @@ A summary is written once and kept. If it came from the podcast's own transcript
 
 ## How long it takes
 
-A remote model or a GPU usually answers in seconds. The local model runs on the CPU: expect one to several minutes for a question, and longer for the summary of a long episode. Local jobs run one at a time, and take turns with ad detection.
+A remote model or a GPU usually answers in seconds. The local model runs on the CPU: expect one to several minutes for a question, and longer for the summary of a long episode. Local jobs run one at a time. Ad detection of a long episode lets questions in between its parts.
 
 - Each user can have one question running at a time.
+- A single step may take 20 minutes with the local model and 5 with a remote one. Waiting for others doesn't count.
 - Each user can ask **40** questions and summaries an hour. Change it with `ASK_LIMIT_PER_HOUR` on the Pinepods server; `0` removes the limit.
 - With many people waiting, the server asks you to try again later.
+
+:::tip Remote Ollama models
+Pinepods sends up to about 14,000 tokens at once. Ollama cuts off what doesn't fit its context length, without saying so, and answers get worse. Set `OLLAMA_CONTEXT_LENGTH=16384` or more on the Ollama server.
+:::
 
 ## API
 

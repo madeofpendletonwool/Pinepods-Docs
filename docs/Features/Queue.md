@@ -14,6 +14,15 @@ The queue is your up-next list. It's saved on the server, so the web app, the de
 - To have every podcast you subscribe to from now on start with it on, turn on **Queue new episodes of new subscriptions** under **Settings → Playback**. It's off by default. Only episodes that arrive after you subscribe are queued, not the back catalogue, and podcasts you already have keep their own setting.
 - On a podcast's page, **Select** lets you tick several episodes and **Queue** them at once. They're added in order, at the end you chose in **Add to queue position**.
 
+## Filtering what's added automatically
+
+To keep reruns, "best of" episodes or trailers out of the queue, turn on **Auto-add new episodes to queue** for the podcast and fill in **Only auto-add episodes that match**. It appears under the switch in the podcast's settings on the web, and in the **⋯** menu on its page in the mobile apps.
+
+- **Title doesn't contain:** one word or phrase per line. A new episode with any of them in its title isn't queued. Capitals don't matter, accents do, and a phrase also matches inside longer words. You can add up to 50 phrases of up to 100 characters.
+- **Shortest** and **Longest:** limits in minutes. An episode exactly at a limit is queued, and so is one whose length isn't known. If a feed gives only a file size, Pinepods estimates the length from it, so the limits are approximate for those episodes.
+
+Leave a field empty for no limit. The filter only affects what the server queues for you from then on: episodes it leaves out are still in your feed and on the podcast's page, you can queue them yourself, and nothing already queued is removed. It doesn't apply to YouTube channels, whose videos aren't queued automatically.
+
 ## Podcast priority
 
 Give a podcast a **Priority in the queue** to decide where its automatically queued episodes go. It's in the podcast's settings on the web and in the **⋯** menu on its page in the mobile apps, next to **Auto-add new episodes to queue**. The levels are **Highest**, **High**, **Normal**, **Low** and **Lowest**, and every podcast starts at **Normal**.

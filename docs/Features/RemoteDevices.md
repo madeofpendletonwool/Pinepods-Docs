@@ -70,7 +70,7 @@ Use an `http://` address on your own network. Speakers often can't use a name on
 
 A speaker plays for one person at a time. Others see that it's **In use**, but not by whom or what's playing, and can't control it until it's free.
 
-If someone starts something else on the speaker, for example music from their phone, Pinepods lets go of it and keeps your position. The same happens when it loses power. A speaker that only dropped off the network for a while, or that played on while the server restarted, is picked up again.
+If someone starts something else on the speaker, for example music from their phone, Pinepods lets go of it and keeps your position. The same happens when it loses power, or when it says it's playing but gets nowhere for a minute. A speaker that only dropped off the network for a while, or that played on while the server restarted, is picked up again.
 
 ### What the speaker gets
 

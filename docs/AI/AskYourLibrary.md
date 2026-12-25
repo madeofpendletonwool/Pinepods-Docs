@@ -48,7 +48,7 @@ A summary is written once and kept. If it came from the podcast's own transcript
 - **Deleting:** delete one conversation or **Delete all** on the Ask page. Answers are deleted with their questions. They're also removed with your account.
 - **Where the text goes:** with a **local** model, nothing leaves your server. With a **remote** one, your question, the last few questions and answers of the conversation, and the matching transcript passages are sent to that service. For a summary that is most of the transcript. The page says so before you ask.
 - A transcript you uploaded is only used for your own questions and summaries. With a remote model, its passages are sent to that service too.
-- If you unsubscribe from a podcast, older answers stop showing what was said in it.
+- If you unsubscribe from a podcast, older answers no longer show its episodes or quotes. The sentences of the answer itself stay until you delete the conversation.
 
 ## How long it takes
 

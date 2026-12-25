@@ -10,7 +10,7 @@ The sidebar of the web and desktop apps starts with your avatar and name (click 
 | **Inbox** | New episodes you haven't played, queued, saved or dismissed yet, with one-click triage and labels. [Inbox and Labels](../Features/Inbox.md) |
 | **Collections** | Saved episodes and your own collections. [Collections](../Features/Collections.md) |
 | **Playlists** | Smart playlists. [Smart Playlists](../Features/smart-playlists.md) |
-| **Notes** | Moments you've marked, highlights and notes. [Listening Notes](../Features/ListeningNotes.md) |
+| **Notes** | Moments you've marked, highlights, notes and [clips](../Features/Clips.md). [Listening Notes](../Features/ListeningNotes.md) |
 | **History** | Episodes you've listened to, with search. |
 | **Downloads** | Episodes downloaded to the server. [Downloads](../Features/Downloads.md) |
 | **Local Downloads** | Desktop app only: episodes saved to your computer. |

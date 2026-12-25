@@ -64,6 +64,8 @@ module.exports = {
         'Features/YouTube',
         'Features/LocalPodcasts',
         'Features/Favorites',
+        'Features/ListeningNotes',
+        'Features/Clips',
         'Features/SharedLinks',
         'Features/Statistics',
         'Features/CustomThemes',
@@ -83,6 +85,7 @@ module.exports = {
         'AI/Setup',
         'AI/Transcription',
         'AI/AdDetection',
+        'AI/AskYourLibrary',
       ],
     },
     {

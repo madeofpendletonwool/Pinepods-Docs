@@ -1,0 +1,63 @@
+# Ask Your Library
+
+Ask a question about what was said in your podcasts, like "Who talked about sourdough starters?", and get a short answer. Every part of it links to the episode and the moment it comes from, so you can listen for yourself. The same model writes episode summaries and catches you up on a podcast.
+
+:::note When it's there
+This needs AI switched on and a language model that answers. Transcription alone isn't enough. An admin sets one up under **Settings → AI → Language model**: the same model as for [ad detection](./AdDetection.md#choosing-the-model), local or remote.
+
+Whenever that isn't the case (AI is switched off, nothing is set up, or the AI container or service is down) nothing on this page exists for anyone: no buttons, no page, and no work on the server. If it goes away while you have the page open, the page closes. It isn't available on [public demo servers](../tutorial-basics/environment-variables.md#public-demo-mode) either.
+:::
+
+## Asking
+
+Open **Ask your library** in the sidebar (web) or the account menu (mobile), or start from:
+
+- **Search**: ask what you typed instead of searching for the words
+- **a podcast's page**: **Ask about this podcast**
+- **an episode's page**: **Ask about this episode**, if it has a transcript
+
+On the page itself you can pick one podcast to ask about. After an answer, type a follow-up such as "and when was that?"; the last three questions are taken into account.
+
+Tap a time in the answer, or under **Where it was said**, to play the episode from there. A transcript without times still shows the words, but can't be played from.
+
+Leaving the page doesn't stop the question. The answer will be under **Earlier questions**.
+
+### What gets searched
+
+Only episodes of podcasts you follow that have a transcript: the podcast's own, an AI one, or [your upload](../Features/Transcript.md#upload-your-own). See [Searching inside transcripts](../Features/Search.md#searching-inside-transcripts) for how transcripts get there. YouTube videos aren't included.
+
+Pinepods lets the model suggest search words that fit your question, looks for those and your own words in the transcripts, and gives the model the best passages. This works by words, not meaning: if it finds nothing, ask again with words that were likely said. The answer may use nothing else. If the passages don't answer the question, it says that nothing was found, and doesn't guess.
+
+:::warning It can be wrong
+Transcripts have mistakes and models misread them. Pinepods makes sure that every source was really given to the model, leaves out any sentence without one, and has the model compare each sentence with its source once more. That catches a lot, not everything. Small local models get things wrong more often than large ones, for example who said something. Tap the time and listen.
+:::
+
+## Episode summaries
+
+An episode with a transcript has a **Summary** part on its page. **Summarise** writes a few sentences and up to eight key points, each with its time.
+
+A summary is written once and kept. If it came from the podcast's own transcript or an AI one, other followers of the podcast see it too. One made from a transcript **you uploaded** is only for you, and is deleted when you replace or remove the upload, or unsubscribe.
+
+## Catch me up
+
+**Catch me up** on a podcast's page shows the five newest episodes you haven't played, with their summaries. **Summarise** writes the missing ones. Episodes without a transcript are listed without a summary.
+
+## Privacy
+
+- **Your questions are yours.** Other users can't see them, and Pinepods doesn't show them to admins. They're kept in your server's database, so whoever runs the server could still read them there. Questions and passages aren't written to the log.
+- **Deleting:** delete one conversation or **Delete all** on the Ask page. Answers are deleted with their questions. They're also removed with your account.
+- **Where the text goes:** with a **local** model, nothing leaves your server. With a **remote** one, your question, the last few questions and answers of the conversation, and the matching transcript passages are sent to that service. For a summary that is most of the transcript. The page says so before you ask.
+- A transcript you uploaded is only used for your own questions and summaries. With a remote model, its passages are sent to that service too.
+- If you unsubscribe from a podcast, older answers stop showing what was said in it.
+
+## How long it takes
+
+A remote model or a GPU usually answers in seconds. The local model runs on the CPU: expect one to several minutes for a question, and longer for the summary of a long episode. Local jobs run one at a time, and take turns with ad detection.
+
+- Each user can have one question running at a time.
+- Each user can ask **40** questions and summaries an hour. Change it with `ASK_LIMIT_PER_HOUR` on the Pinepods server; `0` removes the limit.
+- With many people waiting, the server asks you to try again later.
+
+## API
+
+The endpoints are under `/api/data/ask` and act for the user whose API key makes the call. They answer `503` while there's no language model. See the **ask** section of the [API reference](/docs/API/reference/).

@@ -97,6 +97,7 @@ whisper.cpp's server, OpenAI, Groq and others. In **Settings → AI**, set
 | **Model** | The server's model name, e.g. `whisper-1` for OpenAI or `Systran/faster-whisper-small` for Speaches. |
 | **Language** | Optional ISO-639-1 code such as `en` or `de`. Blank lets the server detect it. |
 | **Chunk length** | Seconds of audio per request, 10–780 (default 600). Pinepods cuts the audio at a pause near each chunk end. Every allowed length fits OpenAI's 25 MB upload limit; lower it if another server rejects large uploads. |
+| **Episodes at once** | How many episodes to send together when you transcribe several, 1–8 (default 1). Check what your service allows; hosted ones often limit requests. |
 
 Pinepods decodes the audio itself and sends it in chunks, so episodes of any length work.
 With a cloud service, the episode's audio is sent to that service.
@@ -124,8 +125,8 @@ volume.
   Settings → AI.
 - **Nothing transcribes automatically.** Auto-transcribe is off by default; enable it per
   podcast, or for every podcast in Settings → AI.
-- **Several episodes at once.** Transcriptions run one at a time; the rest wait their turn
-  (`PINEPODS_AI_MAX_TRANSCRIBE_JOBS` raises the limit). A job cut off by a restart is marked
+- **Several episodes at once.** When you transcribe several, they run one at a time and the
+  rest wait their turn. With an external server, raise **Episodes at once** in Settings → AI. A job cut off by a restart is marked
   failed and can be started again; automatic jobs retry once on their own.
 - **`libcublas.so.12` not found.** You set `WHISPER_DEVICE: "cuda"` on the CPU image. Use the
   `-cuda` image (see [GPU acceleration](./Setup.md#gpu-acceleration)).

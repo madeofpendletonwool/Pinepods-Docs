@@ -101,6 +101,7 @@ PINEPODS_SERVER=http://localhost:8040 PINEPODS_API_KEY=your-key cargo run -p pin
 - **Links**: `pinepods://podcast/<id>` and `pinepods://episode/<id>` open a podcast or episode in your library. A link given to a second copy of the app is passed to the one already running.
 - **Listening**: Home, Feed, Search (your library, or Podcast Index, iTunes and YouTube to subscribe; transcripts and people too), Inbox, podcast and episode pages, Playlists, Collections, Queue (drag to reorder), Saved, History, Notes and Downloads. A full Now Playing view slides up from the player bar (⌘⇧P) with chapters, show notes and the transcript; the current transcript line follows playback and clicking a line jumps there.
 - **Video**: episodes that are MP4 files play with their picture in Now Playing, also full screen. H.264 works everywhere and HEVC on macOS; for other formats you hear the sound.
+- **Audio formats**: MP3, AAC (`.m4a`, `.mp4` and most `.aac` files), Opus and Vorbis in Ogg files, FLAC and WAV. HE-AAC plays without its highest notes. For anything else, such as WMA or WebM, the player says it can't play that format.
 - **Streams**: HLS episodes and live streams play. A live stream shows **Live** in place of the seek bar. Streams can't be downloaded.
 - **Other devices**: the devices button in the player lists where else you're signed in, and can move playback there or control it. Speakers and TVs show up too. Setting their volume, speed or sleep timer needs the web or mobile app.
 - **Notes**: mark a moment, highlight a stretch of the transcript, or write a note. They're all on the Notes page, where you can search and export them.
@@ -110,7 +111,7 @@ PINEPODS_SERVER=http://localhost:8040 PINEPODS_API_KEY=your-key cargo run -p pin
 - **Episode lists**: on a podcast's page you can search its episodes, show only unplayed or in-progress ones, sort by date or length, and mark them all played. The Feed has the same filter, and History shows when you played each episode.
 - **Collections** group episodes your own way: use Add to collection… from an episode's ⋯ menu or page. Your saved episodes are the built-in Saved collection.
 - **Podcast settings** (Settings on a podcast's page) set its own speed, intro and outro skips, silence trimming, server auto-download notifications, what shows in the Feed and Inbox, priority in the queue, and how many downloads to keep, on the server and on this computer. Speed, the outro skip and silence trimming apply straight away to an episode of that podcast that's playing; the intro skip applies from the next episode. Skip lengths in Settings also apply at once, including to the media keys and Control Center.
-- **Downloads to this computer**: choose Download to this computer from an episode's ⋯ menu or page, or have a podcast keep its newest episodes here. You can move the folder in Settings → Downloads. Downloaded episodes play from the file. If the server can't be reached at startup, the app opens on your downloads.
+- **Downloads to this computer**: choose Download to this computer from an episode's ⋯ menu or page, or have a podcast keep its newest episodes here. You can move the folder in Settings → Downloads. Downloaded episodes play from the file. If the server can't be reached at startup, the app opens on your downloads. If it goes away later, a banner says so until it's back, and when an episode ends the next one in your queue that's on this computer plays.
 - **Offline changes**: listening progress, and marking played, saving and queueing, are kept on this computer while the server can't be reached (the offline banner counts them) and sent once it's back, also after a restart. Progress carries when it was listened to, so the server keeps the newest position from any device rather than whichever arrived last.
 - **Keyboard**: Tab and Shift-Tab move between controls, Enter and Space press them, the up and down arrows move between episodes in a list, Space plays and pauses when you aren't typing, and Esc closes Now Playing, dialogs and menus. Screen readers get names for every button. ⌘1–⌘9 open the sidebar's pages.
 - **Desktop integration**: a full menu bar with shortcuts (⌘P play/pause, ⌘←/⌘→ skip, ⇧⌘. and ⇧⌘, speed, ⌘↑/⌘↓ volume, ⌘1–⌘9 pages; Ctrl on Linux and Windows), a tray icon with playback controls, and playback that continues when the window is closed (Settings → On this computer). That section also has starting with your computer, the mini player, notifications and the log to attach to bug reports. Only one copy runs at a time, and the window reopens where you left it. Media keys work through Now Playing on macOS, MPRIS on Linux and the system media controls on Windows. On Linux the tray needs StatusNotifier support (on GNOME, the AppIndicator extension).
@@ -135,7 +136,7 @@ Links only reach a packaged macOS app, whose `Info.plist` declares the `pinepods
 
 `desktop/core/tests/server.rs` checks the app's calls against a real server. It changes, backs up and restores data, so give it a throwaway one: `PINEPODS_SERVER=... PINEPODS_API_KEY=... cargo test -p pinepods-core --test server -- --ignored --test-threads=1`.
 
-Outside macOS, the build compiles OpenH264 for video, which needs a C++ compiler.
+The build compiles libopus, which needs CMake and a C compiler. Outside macOS it also compiles OpenH264 for video, which needs a C++ compiler.
 
 Icons are [Phosphor](https://phosphoricons.com), bundled as SVG files. To add one, list it in `desktop/app/src/icons.rs` and run `desktop/scripts/fetch_icons.sh`, which downloads the regular and filled versions. The script also fetches the icons the web app offers for playlists.
 
@@ -167,6 +168,7 @@ The app checks for updates when it starts, every 12 hours while it runs, and whe
 - **Windows**: PinePods quits and the installer runs.
 - **AppImage**: the file replaces itself and PinePods starts again.
 - **.deb**: the package opens in your system's software installer.
+- **Any other Linux install** (a distribution's own package, a copied binary, or an AppImage in a folder you can't write to): the strip only says there's a new version. Get it the way you installed this one.
 
 Turn the automatic check off under **Settings → About → Check for updates**. Development builds don't check. To try an update before publishing it, point `PINEPODS_UPDATE_MANIFEST` at a manifest; `PINEPODS_DEV_UPDATE_INSTALL=1` installs it without a click.
 

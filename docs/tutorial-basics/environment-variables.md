@@ -115,7 +115,7 @@ OIDC is turned on when `OIDC_PROVIDER_NAME`, `OIDC_CLIENT_ID` and `OIDC_CLIENT_S
 | `OIDC_ROLES_CLAIM` | - | No | OIDC claim field for user roles: a list (like `groups`) or a single value (like `sub`), which must equal the role exactly |
 | `OIDC_USER_ROLE` | - | No | Role value that grants regular user access |
 | `OIDC_ADMIN_ROLE` | - | No | Role value that grants administrator access |
-| `OIDC_DISABLE_STANDARD_LOGIN` | `false` | No | Set to `true` to disable username/password login entirely |
+| `OIDC_DISABLE_STANDARD_LOGIN` | `false` | No | Set to `true` to disable username/password login entirely. Needs an OIDC provider, set with these variables or added in the admin settings; without one the server doesn't start and says why in the container log |
 
 ## Initial Admin Account Setup
 

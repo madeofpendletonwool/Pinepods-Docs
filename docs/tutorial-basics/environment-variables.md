@@ -170,6 +170,7 @@ Transcripts and ad detection run in the optional `pinepods-ai` container or on e
 |----------|---------------|----------|-------------|
 | `PINEPODS_AI_URL` | - | No | Address of the AI container, e.g. `http://pinepods-ai:8100`. Unset, only external services set up in **Settings → AI** can be used. See [Without the AI container](../AI/Setup.md#without-the-ai-container) |
 | `PINEPODS_AI_TOKEN` | - | No | Shared secret sent to the AI container. Must match the AI container's `PINEPODS_AI_TOKEN` if you set one there |
+| `ASK_LIMIT_PER_HOUR` | `40` | No | Questions and episode summaries each user can ask for in an hour. `0` means no limit. See [Ask Your Library](../AI/AskYourLibrary.md#how-long-it-takes) |
 
 ## Public demo mode
 

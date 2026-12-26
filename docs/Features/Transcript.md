@@ -42,4 +42,4 @@ Even when a podcast doesn't publish its own transcript, Pinepods can **generate 
 using the optional AI container — complete with a timecoded, clickable view. It's also the
 foundation for [AI ad detection](../AI/AdDetection.md).
 
-See **[AI Transcription](../AI/Transcription.md)** for how to set it up and use it.
+See **[AI Transcription](../AI/Transcription.md)** for how to set it up and use it. With a language model set up, you can also [get a summary or ask about an episode](../AI/AskYourLibrary.md).

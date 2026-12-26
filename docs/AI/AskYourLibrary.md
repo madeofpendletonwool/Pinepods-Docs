@@ -16,7 +16,9 @@ Open **Ask your library** in the sidebar (web) or the account menu (mobile), or 
 - **a podcast's page**: **Ask about this podcast**
 - **an episode's page**: **Ask about this episode**, if it has a transcript
 
-On the page itself you can pick one podcast to ask about. After an answer, type a follow-up such as "and when was that?"; the last three questions are taken into account.
+To ask about a single podcast, choose it from **All podcasts** below the question: type part of its name (or, on the web, its author) to find it.
+
+The best matching moments show up under **Matches so far** while the answer is still being written, and you can play them right away. Then comes the answer, which is checked against the transcripts once more, so a sentence can still disappear. After an answer, type a follow-up such as "and when was that?"; the last three questions are taken into account.
 
 Tap a time in the answer, or under **Where it was said**, to play the episode from there. A transcript without times still shows the words, but can't be played from.
 
@@ -52,7 +54,7 @@ A summary is written once and kept. If it came from the podcast's own transcript
 
 ## How long it takes
 
-A remote model or a GPU usually answers in seconds. The local model runs on the CPU: expect one to several minutes for a question, and longer for the summary of a long episode. Local jobs run one at a time. Ad detection of a long episode lets questions in between its parts.
+Searching takes about a second, even with thousands of transcripts; the rest is waiting for the model. A remote model or a GPU usually answers in seconds. The local model runs on the CPU: expect one to several minutes for a question, and longer for the summary of a long episode. Local jobs run one at a time. Ad detection of a long episode lets questions in between its parts.
 
 - Each user can have one question running at a time.
 - A single step may take 20 minutes with the local model and 5 with a remote one. Waiting for others doesn't count.
@@ -65,4 +67,4 @@ Pinepods sends up to about 14,000 tokens at once. Ollama cuts off what doesn't f
 
 ## API
 
-The endpoints are under `/api/data/ask` and act for the user whose API key makes the call. They answer `503` while there's no language model. See the **ask** section of the [API reference](/docs/API/reference/).
+The endpoints are under `/api/data/ask` and act for the user whose API key makes the call. While a question is running, `so_far` in `/api/data/ask/{ask_id}` has the matching moments, then a draft of the answer. The endpoints answer `503` while there's no language model. See the **ask** section of the [API reference](/docs/API/reference/).

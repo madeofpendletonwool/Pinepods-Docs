@@ -18578,6 +18578,13 @@
               "null"
             ],
             "format": "int32"
+          },
+          "transcription_at_once": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
           }
         }
       },
@@ -18785,6 +18792,17 @@
             "oneOf": [
               {
                 "$ref": "#/components/schemas/AskAnswer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "so_far": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AskAnswer",
+                "description": "While running, once there is something: moments that match the question (`claims` is empty),\nthen a draft of the answer that still has to be checked."
               },
               {
                 "type": "null"

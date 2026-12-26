@@ -34,8 +34,10 @@ model, and why you can review and correct results (below).
 
 ### Manually, per episode
 
-On an episode's **Transcript** tab, click **Detect ads with AI**. The job runs (transcribing
-first if needed) and detected ads then appear in the tab for review.
+On an episode's **Transcript** tab, click **Detect ads with AI** above the transcript. The job
+runs (transcribing first if needed), and the tab shows its progress. You can leave the page. When it's
+done, the detected ads appear there for review, or a message says that none were found. If it fails, the
+reason is shown with a **Try again** button.
 
 ### Automatically, per podcast
 
@@ -59,7 +61,7 @@ then scanned, and the option shows as on and locked in each podcast's settings.
 ## Reviewing detected ads
 
 Open the episode's **Transcript** tab. Detected ad ranges are **highlighted** in the
-transcript, and a **Detected ads** list shows each range with **Confirm** / **Deny** buttons:
+transcript, and a **Detected ads** list above it (click to open) shows each range with **Confirm** / **Deny** buttons:
 
 - **Confirm** — keep skipping this ad.
 - **Deny** — a false positive; stop skipping it (you'll hear it).

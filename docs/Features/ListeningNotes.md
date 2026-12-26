@@ -31,7 +31,7 @@ When an episode has a [transcript](./Transcript.md) with timestamps:
 - **Web:** open the **Transcript** tab on the episode's page, press the highlighter beside the first line, then the one beside the last line, and choose **Make highlight**.
 - **Mobile:** open the transcript in the full-screen player, hold a line to start picking, tap another to extend to it, and tap **Highlight**.
 
-If the server has the episode's transcript, the words around each mark and inside each highlight are shown with the note. They're looked up when the note is shown, so a transcript added later works for older notes too. A transcript you uploaded yourself is only used for your own notes.
+If the server has the episode's transcript, the words around each mark and inside each highlight are shown with the note. They're looked up when the note is shown, so a transcript added later works for older notes too. Without a transcript the note still has its time and your text. Adding a note never starts a transcription, whether AI is on or off. A transcript you uploaded yourself is only used for your own notes.
 
 ## On an episode's or podcast's page
 
@@ -41,7 +41,7 @@ A podcast's page has the same section for notes about the podcast as a whole.
 
 ## All your notes
 
-**Notes** in the web sidebar, or in the **⋮** menu at the top of the mobile app, lists every note, grouped by episode with the most recent first. Search looks in your text, episode titles and podcast names.
+**Notes & clips** in the web sidebar, **All notes & clips** beside an episode's or podcast's notes, or in the **⋮** menu at the top of the mobile app, lists every note, grouped by episode with the most recent first. Select an episode or podcast name to open it. Search looks in your text, episode titles and podcast names.
 
 Notes keep a copy of the episode's title, podcast and artwork, so they stay readable after you unsubscribe or the episode leaves the feed. Those are labelled **No longer on this server** and can't be played. If you subscribe to the podcast again and the episode is still in its feed, its notes are connected to it again.
 

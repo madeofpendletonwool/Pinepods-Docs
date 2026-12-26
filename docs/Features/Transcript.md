@@ -30,7 +30,7 @@ Files can be up to 5 MB, in UTF-8, UTF-16 (with a byte order mark) or Western Eu
 - **Only you see your upload.** Other users of your server don't, and it doesn't change the podcast's own transcript or the AI one.
 - It opens first when the episode has other transcripts as well.
 - You can [search inside it](./Search.md#searching-inside-transcripts) like any other transcript.
-- Each episode holds one upload of yours. **Replace uploaded transcript** swaps it for another file and **Remove uploaded transcript** deletes it.
+- Each episode holds one upload of yours. **Replace uploaded transcript** swaps it for another file and **Remove uploaded transcript** deletes it. On the web they're in the **⋯** menu next to the transcript's other buttons.
 - Unsubscribing from the podcast deletes your uploads for it.
 - [Ad detection](../AI/AdDetection.md) doesn't use uploads. It needs the times of the AI transcript, which match your server's audio.
 

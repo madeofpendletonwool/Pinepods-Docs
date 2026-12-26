@@ -49,7 +49,7 @@ Making a video takes the server a while, often longer than the clip itself on a 
 
 ## Your clips
 
-**Notes** has a **Clips** tab where you play, edit, share, save and delete them. They're also listed with your other notes. In the Markdown and JSON [exports](./ListeningNotes.md#exporting) they appear with their titles, without their links.
+**Notes & clips** has a **Clips** tab where you play, edit, share, save and delete them. They're also listed with your other notes. In the Markdown and JSON [exports](./ListeningNotes.md#exporting) they appear with their titles, without their links.
 
 ## For server admins
 

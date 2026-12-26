@@ -48,15 +48,20 @@ A summary is written once and kept. If it came from the podcast's own transcript
 - **Deleting:** delete one conversation or **Delete all** on the Ask page. Answers are deleted with their questions. They're also removed with your account.
 - **Where the text goes:** with a **local** model, nothing leaves your server. With a **remote** one, your question, the last few questions and answers of the conversation, and the matching transcript passages are sent to that service. For a summary that is most of the transcript. The page says so before you ask.
 - A transcript you uploaded is only used for your own questions and summaries. With a remote model, its passages are sent to that service too.
-- If you unsubscribe from a podcast, older answers stop showing what was said in it.
+- If you unsubscribe from a podcast, older answers no longer show its episodes or quotes. The sentences of the answer itself stay until you delete the conversation.
 
 ## How long it takes
 
-A remote model or a GPU usually answers in seconds. The local model runs on the CPU: expect one to several minutes for a question, and longer for the summary of a long episode. Local jobs run one at a time, and take turns with ad detection.
+A remote model or a GPU usually answers in seconds. The local model runs on the CPU: expect one to several minutes for a question, and longer for the summary of a long episode. Local jobs run one at a time. Ad detection of a long episode lets questions in between its parts.
 
 - Each user can have one question running at a time.
+- A single step may take 20 minutes with the local model and 5 with a remote one. Waiting for others doesn't count.
 - Each user can ask **40** questions and summaries an hour. Change it with `ASK_LIMIT_PER_HOUR` on the Pinepods server; `0` removes the limit.
 - With many people waiting, the server asks you to try again later.
+
+:::tip Remote Ollama models
+Pinepods sends up to about 14,000 tokens at once. Ollama cuts off what doesn't fit its context length, without saying so, and answers get worse. Set `OLLAMA_CONTEXT_LENGTH=16384` or more on the Ollama server.
+:::
 
 ## API
 

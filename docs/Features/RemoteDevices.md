@@ -33,9 +33,11 @@ Controls a device doesn't support are hidden. Remote control only passes command
 
 Pinepods can play on **Chromecast** devices (Chromecast, Google TV, Nest and other speakers with Chromecast built in) and on **UPnP/DLNA** players (many network speakers, receivers and TVs). They appear in the same device list and in the same **Play on** menu as your phones and browsers, on every app.
 
-Your server talks to the speaker, not the app you're holding. Playback goes on when you close the app or your phone leaves the house, and every app you're signed in to can control it. While a speaker plays and nothing plays in the app itself, the player bar shows and controls the speaker.
+Your server talks to the speaker, not the app you're holding. Playback goes on when you close the app or your phone leaves the house, and every app you're signed in to can control it. While a speaker plays and nothing plays in the app itself, the player bar shows and controls the speaker. Sending an episode to a speaker closes it in the app. Times you tap in a transcript, the show notes, a note or an answer then move the speaker, if it's playing that episode.
 
 Your queue, the podcast's own playback speed, skipped intros and outros, skipped ads and silence, auto-play of the next episode, listening progress and statistics work as they do in the apps. Video episodes show their video on a TV. **Play here** brings playback back to your phone or browser at the same position.
+
+An episode that can't be played is passed over, up to five in a row. A sleep timer keeps running when you pick another episode. If you play the same episode in an app and on a speaker at once, the app's position is the one that's kept.
 
 | | Chromecast | UPnP/DLNA |
 |---|---|---|
@@ -70,7 +72,7 @@ Use an `http://` address on your own network. Speakers often can't use a name on
 
 A speaker plays for one person at a time. Others see that it's **In use**, but not by whom or what's playing, and can't control it until it's free.
 
-If someone starts something else on the speaker, for example music from their phone, Pinepods lets go of it and keeps your position. The same happens when it loses power. After a restart of the server, a speaker that's still playing is picked up again.
+If someone starts something else on the speaker, for example music from their phone, Pinepods lets go of it and keeps your position. The same happens when it loses power, or when it says it's playing but gets nowhere for a minute. A speaker that only dropped off the network for a while, or that played on while the server restarted, is picked up again.
 
 ### What the speaker gets
 

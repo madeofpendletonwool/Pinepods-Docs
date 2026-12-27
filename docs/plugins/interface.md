@@ -47,9 +47,11 @@ This replaces the whole description. The server keeps it, so sending it each tim
 | `min`, `max`, `step` | For a `number`. The server enforces `min` and `max`; `step` is for the apps. |
 | `options` | For a `select`: 1 to 50 of `{ "value", "label" }`. |
 
-Use `secret` for passwords and tokens. Once entered, a secret is never sent to an app again; the user sees only that there is one. All values are stored encrypted.
+Use `secret` for passwords and tokens, and for **addresses that work without a login**, such as the webhook addresses of Discord, Slack or Home Assistant: whoever has one can use it. Once entered, a secret is never sent to an app again; the user sees only that there is one. All values are stored encrypted.
 
-When you send a new description, the user's values stay for settings that still have the same `key` and `type`, as long as they still fit: a number outside a new range, or an option that's gone, is dropped. So are the values of all other settings.
+When you send a new description, the user's values stay for settings that still have the same `key` and `type`. Values of settings that are gone or changed their type are deleted.
+
+**The options of a `select` can come and go**, for example the speakers you can reach right now. While the user's choice isn't among them, the setting counts as not set: you and the apps get its `default`, or `null`. The choice is kept, and is back as soon as you offer it again. The same goes for a number outside a new range. If the user picks something else in the meantime, that replaces it.
 
 ### Actions
 
@@ -92,7 +94,7 @@ Authorization: Bearer ppl_...
 { "values": { "url": "http://192.168.1.5:8095", "token": "eyJ...", "volume": 30, "announce": false, "quality": "high" } }
 ```
 
-Every setting is in there: what the user entered, else its default, else `null`. Handle `null` even for a `required` setting, since the user may not have opened the page yet.
+Every setting is in there: what the user entered, else its default, else `null`. Handle `null` even for a `required` setting: the user may not have opened the page yet, or what they chose [isn't offered right now](#settings).
 
 Read them when you start, and again when the [socket](#the-socket) says they changed. Don't log secrets.
 

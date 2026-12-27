@@ -169,6 +169,8 @@ Something was wrong with a message you sent. The connection stays open.
 
 The args come from the user's app as they are. Check them before you use them.
 
+A sleep timer of 1 episode means **the end of this one**, the same as `end_of_episode`; with 2, one more follows, and so on. Count down when an episode ends, and report `end_of_episode` once 1 is left.
+
 If you can't set a sleep timer or skip to the next episode, leave `sleep_timer` and `next` out of the capabilities.
 
 ## Controls
@@ -220,17 +222,18 @@ A button has no `value`. The server has already checked these args against the c
 
 The server sends a WebSocket ping every 30 seconds and drops a connection that has been silent for 75. Almost every WebSocket library answers pings by itself.
 
-When the connection is lost, connect again and register and report every device again. Wait a little longer after each failed try, for example 1, 2, 4 seconds and so on up to a minute.
+When the connection is lost, connect again and register and report every device again. Wait a little longer after each failed try, for example 1, 2, 4 seconds and so on up to a minute at most. Add some randomness, such as 50 to 100% of that time, so that not every plugin comes back at the same moment after a restart. Start over at 1 second once you've been connected for a while.
 
 | Close code | Meaning | What to do |
 |---|---|---|
 | `4000` | A newer connection with the same token took over. | Stay away: reconnecting would throw the other one out. |
-| `4001` | The token was revoked, its user was deleted, or an admin turned plugins off. | Stop, or try again rarely. Connecting gets `401` or `403` until it's allowed again. |
+| `1001` | The server is stopping, often for an update. | Reconnect. |
+| `4001` | The token was revoked, its user was deleted, or an admin turned plugins off. | Try again. `401` means that the token is gone: stop. `403` means that plugins are off: go on trying every 30 to 60 seconds, so that you're back soon after they're turned on. |
 | `4002` | Too many messages. | Send less. |
 | `4003` | You're not reading what the server sends. Often the connection breaks before this code arrives. | Read all the time, also while a device is busy. |
 | `4004` | Too many devices. | Register fewer. |
 | `1009` | A message was too large. | |
-| None | The network, or the server restarted. | Reconnect. |
+| None | The network, or the server was cut off. | Reconnect. |
 
 ## Limits
 

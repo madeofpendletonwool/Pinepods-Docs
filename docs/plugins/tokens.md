@@ -64,7 +64,7 @@ Errors are JSON, with the reason in `message`:
 | Status | Meaning | What to do |
 |---|---|---|
 | `401` | The token is missing, wrong or was revoked. | Stop, and ask the user for a new token. Don't keep retrying. |
-| `403` | The token lacks the scope, or an admin turned plugins off. `message` says which. | Tell the user. If plugins are off, try again every few minutes at most. |
+| `403` | The token lacks the scope, or an admin turned plugins off. `message` says which. | Tell the user. If plugins are off, try again every 30 to 60 seconds, a different time each try, so that your plugin is back soon after they're turned on. |
 | `404` | No such thing, or it isn't this user's. The answer is the same for both. | Skip it. |
 
 A token can be revoked at any moment, and that also closes your open connections. When a connection closes, check `/me` before connecting again.

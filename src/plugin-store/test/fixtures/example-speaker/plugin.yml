@@ -4,7 +4,7 @@ tagline: A made-up speaker, used to test every part of a plugin's page.
 category: speakers
 author: {name: Test Author, github: test-author}
 repository: https://github.com/test-author/example-speaker
-license: MIT
+license: GPL-3.0-only
 version: 1.2.0
 min_pinepods: 0.9.4
 image: ghcr.io/test-author/example-speaker:1.2.0

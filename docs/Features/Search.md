@@ -55,6 +55,8 @@ When an episode has more than one, the AI transcript is searched first, because 
 
 The mobile apps have the same switch (**Transcripts**) on their search page.
 
+When an admin turned on [search by meaning](../AI/SearchByMeaning.md), **Related moments** below the results lists what's about your search without having its words.
+
 If your server has a language model set up, you can also [ask a question](../AI/AskYourLibrary.md) about what was said.
 
 :::note SQLite

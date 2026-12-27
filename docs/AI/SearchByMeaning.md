@@ -4,6 +4,11 @@
 
 With search by meaning, questions also find passages that are about the same thing, whatever the words, and even when the podcast is in another language than the question. Words are still searched: names and exact phrases are found as before.
 
+It also shows you what's related, on the web and in the app:
+
+- **Related moments**: when you [search inside transcripts](../Features/Search.md), moments that are about your search without having its words are listed below the results, with a button to play from there. There's nearly always something that comes closest, so some may be off.
+- **More like this**: an episode's page lists other episodes of your podcasts that are about the same. Episodes you hid aren't suggested. It needs a transcript of both, and shows nothing when no episode is close enough, which is common in a small library.
+
 It's **off by default**. Nothing changes, and nothing is indexed, until an admin turns it on.
 
 ## Turning it on
@@ -32,7 +37,7 @@ These are the numbers for the container's own model.
 | **Memory in the AI container** | About 600 MB while indexing or answering, given back after the container's [idle time](./Setup.md#2-environment-variables) |
 | **Memory on the Pinepods server** | A few MB, however large the library: transcripts are compared in small portions |
 | **Indexing** | Uses up to 2 CPU cores and takes a break after every transcript. Depending on the CPU, 1,000 hours take from about an hour to several |
-| **Each question** | Well under a second more, up to about a second with 10,000 hours |
+| **Each question or search** | Well under a second more, up to about a second with 10,000 hours |
 
 It uses no vector database and no database extension: the index is a normal table, the same on PostgreSQL, MariaDB/MySQL and SQLite. No GPU is needed.
 
@@ -52,7 +57,7 @@ The model can also run on any server with an OpenAI-compatible `/embeddings` end
 Pinepods tries the server before saving. For E5, Nomic, EmbeddingGemma, Qwen3, mxbai and Arctic 2 models it adds the prefixes they need by itself.
 
 :::warning Your transcripts are sent there
-The full text of **every indexed transcript** goes to that server, including transcripts your users uploaded, and so does **every question**. Providers may charge for it. With [only chosen podcasts](#only-some-podcasts), the others aren't sent.
+The full text of **every indexed transcript** goes to that server, including transcripts your users uploaded, and so does **every question and transcript search**. Providers may charge for it. With [only chosen podcasts](#only-some-podcasts), the others aren't sent.
 :::
 
 Vectors of different models can't be compared. When you change the model, Pinepods asks first, then deletes the index and makes a new one. The same model at another address keeps it.
@@ -61,7 +66,7 @@ Vectors of different models can't be compared. When you change the model, Pinepo
 
 Turn the switch off and questions go by words only, exactly as before. You're asked whether to delete the index too. If you keep it, turning the feature back on only indexes what's new. **Delete index** removes it later.
 
-If the AI container or the server is down, questions use words only, without an error. The settings page then says what's wrong.
+If the AI container or the server is down, questions use words only, without an error, and no related moments are shown. **More like this** only needs the index. The settings page then says what's wrong.
 
 ## Who can find what
 
@@ -77,4 +82,4 @@ The model is [multilingual-e5-small](https://huggingface.co/intfloat/multilingua
 
 ## API
 
-`GET /api/data/semantic_search` tells an admin how far the index is, `POST` turns it on or off, and `DELETE` deletes the index. `POST /api/data/semantic_search/model` changes the model, and `/api/data/podcast_semantic_search` chooses a podcast. See the [API reference](/docs/API/reference/).
+`GET /api/data/semantic_search` tells an admin how far the index is, `POST` turns it on or off, and `DELETE` deletes the index. `POST /api/data/semantic_search/model` changes the model, and `/api/data/podcast_semantic_search` chooses a podcast. `/api/data/transcripts/related` and `/api/data/transcripts/similar_episodes` find what's related. See the [API reference](/docs/API/reference/).

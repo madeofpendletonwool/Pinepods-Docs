@@ -1,0 +1,46 @@
+id: mpv-speaker
+name: mpv Speaker
+tagline: Turn any computer or Raspberry Pi into a speaker for PinePods.
+category: speakers
+author: {name: PinePods, github: madeofpendletonwool}
+repository: https://github.com/madeofpendletonwool/pinepods-plugins
+license: MIT
+version: 1.0.0
+min_pinepods: 0.9.4
+image: ghcr.io/madeofpendletonwool/pinepods-mpv-speaker:1.0.0
+platforms: [linux/amd64, linux/arm64]
+scopes: [interface, devices, playback, progress, queue]
+scope_reasons:
+  interface: Shows its settings and the test sound in the apps
+  devices: Puts the speaker in your device list
+  playback: Gets the episodes you play on it
+  progress: Saves how far you listened
+  queue: Goes on with what's next
+network: Talks to your PinePods server, and gets public episodes from where they're hosted unless you turn that off.
+environment:
+  - name: AUDIO_DRIVER
+    default: ""
+    description: How mpv plays sound, if it picks the wrong one. Such as alsa, pulse or pipewire.
+    required: false
+    secret: false
+  - name: LOG_LEVEL
+    default: INFO
+    description: How much it writes to its log. DEBUG, INFO, WARNING or ERROR.
+    required: false
+    secret: false
+compose_extra:
+  devices: ["/dev/snd:/dev/snd"]
+  group_add: ["29"]
+  read_only: true
+  tmpfs: ["/tmp"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+links:
+  docs: https://github.com/madeofpendletonwool/pinepods-plugins/tree/main/mpv-speaker#readme
+  issues: https://github.com/madeofpendletonwool/pinepods-plugins/issues
+keywords: [raspberry pi, audio, speaker, mpv, multi-room]
+screenshots:
+  - {file: playing.png, alt: "The speaker in the device list, playing an episode"}
+  - {file: settings.png, alt: "The speaker's settings: name, start volume, audio output"}
+added: 2026-12-27
+updated: 2026-12-27

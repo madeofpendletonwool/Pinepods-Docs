@@ -2,7 +2,11 @@
 sidebar_label: Overview
 ---
 
+import ComingSoon from '@site/src/components/PluginStore/ComingSoon';
+
 # Plugins
+
+<ComingSoon boxed />
 
 A plugin is a program of its own that uses Pinepods for one person: a bridge to a multi-room audio system, a home automation add-on, a script. It runs wherever you like, usually as a container next to Pinepods, and talks to the server over HTTP and a WebSocket. Pinepods doesn't load or run plugin code.
 

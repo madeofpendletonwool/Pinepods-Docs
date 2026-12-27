@@ -1,0 +1,16 @@
+id: example-tool
+name: Example Tool with a Rather Long Name
+tagline: "A made-up tool with the least an entry can have, and a tagline of the greatest length: 90."
+category: tools
+author: {name: Test Author, github: test-author}
+repository: https://github.com/test-author/example-tool
+license: Apache-2.0
+version: 2.0.0-beta.1
+min_pinepods: 1.0.0
+image: ghcr.io/test-author/example-tool:2.0.0-beta.1
+platforms: [linux/amd64, linux/arm64, linux/arm/v7]
+scopes: [queue]
+scope_reasons: {queue: "Reads what comes next to print it"}
+network: "Nothing but your PinePods server."
+added: 2026-12-10
+updated: 2026-12-24

@@ -65,6 +65,7 @@ A link:
 - opens the one episode it was made for;
 - lasts three times the episode's length, but at least 12 hours and at most 48. `expires_at` is the end, in unix seconds. Using a link doesn't extend it.
 - stops working as soon as the token is revoked, the user is deleted or unsubscribes from the podcast, and while plugins are turned off. Revoking the token or turning plugins off also cuts off what's being sent at that moment;
+- is cut off when the server stops, like everything else that's being sent;
 - is lost when a Pinepods server without Valkey restarts.
 
 All of these answer `404`. **When a link stops working, ask for playback again** and go on where the speaker was. Do the same after a long pause.
@@ -81,7 +82,7 @@ All times are seconds in the episode.
 | `start_skip` | What the user skips at the start of this podcast. Start here instead when playing from the beginning. |
 | `end_skip` | Treat the episode as finished this long before its end. `0` for none. |
 | `speed` | The user's speed for this podcast. Ignore it if your player can't change speed. |
-| `skips` | Parts to jump over: silence, ads and SponsorBlock segments, by the user's settings. When playback gets to `start`, seek to `end`. |
+| `skips` | Parts to jump over: silence, ads and SponsorBlock segments, by the user's settings. When playback gets to `start`, seek to `end`. If `end` is within a second of the episode's end, don't seek: it's finished. |
 | `ads_from_length` | Set when ad times may not fit this copy, see below |
 | `duration` | From the feed, and not always right. `0` when unknown. Prefer the player's own length. |
 | `content_type` | The likely type; the server the audio comes from has the last word |
@@ -139,10 +140,11 @@ Only `episode_id` and `position` are required:
 | `sent_at` | Your clock when sending. Needed with `at`: only the difference is used, so your clock needn't be right. |
 | `listened` | Seconds actually spent listening since your last report for this episode, for the user's statistics. Not the change in position. |
 | `duration` | The player's length of the episode |
-| `finished` | `true` once it has played to the end, or to `end_skip` |
-| `speed_saved`, `silence_skipped`, `ads_skipped` | Seconds saved since the last report, for statistics |
+| `finished` | `true` once it has played to the end or to `end_skip`, or a skip took it there |
+| `speed_saved` | Seconds the speed saved since the last report: `listened × (speed − 1)`. 20 seconds of listening at 1.5x save 10. Negative below 1x. |
+| `silence_skipped`, `ads_skipped` | Seconds of the episode you jumped over since the last report: `end` minus where you were. `ads_skipped` for `"ad": true`, `silence_skipped` for the others. |
 | `started` | `true` once, when the episode starts playing. [See below](#when-an-episode-starts). |
-| `playlist_id` | With `started`: the playlist it was started from |
+| `playlist_id` | With `started`: the playlist it was started from. One that was deleted in the meantime does no harm. |
 | `from_next` | With `started`: `true` if it's an answer from [What plays next](./next.md), not something the user picked |
 | `client` | What the statistics call it: `music_assistant` or `speaker`. Anything else counts as "other". |
 
@@ -160,9 +162,18 @@ The newest observation wins, whichever device it's from. `applied: false` means 
 
 - **Report** every 15 seconds or so while playing, and on pause, seek, stop and end.
 - **When offline**, keep the reports with their `at` and send them later, up to 100 at once.
-- An episode the user doesn't have comes back with `found: false`. If that's all of them, or a `playlist_id` isn't one of the user's playlists, the request answers `404`.
+- An episode the user doesn't have comes back with `found: false`, and the others are saved. If that's all of them, the request answers `404`.
+- **Near the end counts as finished.** Users can have Pinepods complete an episode a number of seconds before its end. A position in there, also one you jumped to, gets `completed: true` without `finished`.
 - An empty list, or more than 100 updates, answers `400`.
 - Reports are always for the token's own user.
+
+### When an answer is lost
+
+If the connection drops before you get the answer, you can't know whether the report was saved. `position`, `at`, `finished` and `started` are safe to send again. **`listened`, `speed_saved`, `silence_skipped` and `ads_skipped` are not**: they are added up, so a second time counts twice.
+
+- **It surely never arrived**, such as when you couldn't connect at all: send it again as it was, or add its seconds to the next report.
+- **It may have arrived**, such as after a timeout: send it again with those four at `0`, or go on with the next report, which only has the seconds since. The place is right either way, and at worst the statistics miss a few seconds.
+- After an answer of `4xx` nothing was saved. After a `5xx`, part of it may have been.
 
 ### When an episode starts
 
@@ -175,7 +186,7 @@ Send `"started": true` with the first report after a speaker starts an episode:
 It does what the apps and cast devices do at that moment:
 
 1. **The play is counted** in the user's statistics.
-2. **The episode goes to the top of the queue**, or is added there, so the queue goes on after it. The queue is left alone when you send a `playlist_id` or `"from_next": true`, and when the podcast is set to play its next episode by itself.
+2. **The episode goes to the top of the queue**, or is added there, so the queue goes on after it. The queue is left alone when you send a `playlist_id` (whether or not the playlist still exists) or `"from_next": true`, and when the podcast is set to play its next episode by itself.
 
 Send `from_next` for every episode you got from [What plays next](./next.md). Its `anchor` already keeps the user's place in the queue, and moving episodes on top of that would play some of them again.
 

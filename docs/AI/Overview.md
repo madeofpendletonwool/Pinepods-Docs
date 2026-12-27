@@ -24,7 +24,7 @@ over HTTP. You don't need it if you use external services for both:
 | --- | --- | --- |
 | Transcription | Whisper inside the container | An OpenAI-compatible transcription server: [Speaches](https://speaches.ai/), faster-whisper-server, whisper.cpp's server, OpenAI, Groq… |
 | Ad detection, questions, summaries and chapters | A local model inside the container, or a remote LLM | A remote LLM: OpenAI-compatible (Ollama, OpenAI…) or Anthropic-compatible |
-| Search by meaning | A small model inside the container | Not available |
+| Search by meaning | A small model inside the container | An OpenAI-compatible server with an embedding model |
 
 :::note Everything here is optional and off by default
 Until an admin sets up the container or an external service, none of these features appear

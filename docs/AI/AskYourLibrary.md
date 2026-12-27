@@ -43,7 +43,7 @@ Transcripts have mistakes and models misread them. Pinepods makes sure that ever
 
 ## Episode summaries
 
-An episode with a transcript has a **Summary** part on its page. **Summarise** writes a few sentences and up to eight key points, each with its time.
+An episode with a transcript has a **Summary** part on its page (a tab in a phone's browser). **Summarise** writes a few sentences and up to eight key points, each with its time.
 
 A summary is written once and kept. If it came from the podcast's own transcript or an AI one, other followers of the podcast see it too. One made from a transcript **you uploaded** is only for you, and is deleted when you replace or remove the upload, or unsubscribe.
 

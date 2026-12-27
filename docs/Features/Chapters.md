@@ -8,6 +8,10 @@ Clicking the button will show you all the episode chapters. You can click them t
 
 ![Chapters Display](/img/chapter-show.png)
 
+## On the episode page
+
+When an episode has chapters, its page on the web has a **Chapters** tab, on computers and phones alike. Click a chapter to play from there, even if the episode isn't playing yet. The chapter being played is highlighted.
+
 ## Where chapters come from
 
 Pinepods looks in these places, in this order:
@@ -29,7 +33,7 @@ After upgrading to a version with Podlove support, every feed is read in full on
 
 Most podcasts don't publish chapters. If your server has a [language model](../AI/Setup.md) set up, Pinepods can make them from an episode's transcript.
 
-Open an episode that has a [transcript](../AI/Transcription.md) and no chapters, and choose **Make chapters**, on web or mobile. When they're ready they show on the episode page and in the player. **Make them again** replaces them, for example after switching to a better model.
+Open an episode that has a [transcript](../AI/Transcription.md) and no chapters, and choose **Make chapters**, on web or mobile. In a phone's browser it's in the **Chapters** tab. When they're ready they show on the episode page and in the player. **Make them again** replaces them, for example after switching to a better model.
 
 - The model picks the line where a subject starts. The time always comes from the transcript, so the transcript needs times.
 - An episode gets at most one chapter for every three minutes, and never more than 20.

@@ -13,7 +13,7 @@ POST /api/plugin/v1/playback
 Authorization: Bearer ppl_...
 Content-Type: application/json
 
-{ "episode_id": 4211, "is_youtube": false, "video": false }
+{ "episode_id": 4211, "is_youtube": false, "video": false, "via_server": false }
 ```
 
 | Field | |
@@ -21,6 +21,7 @@ Content-Type: application/json
 | `episode_id` | The episode's ID, or the video's with `is_youtube` |
 | `is_youtube` | `true` for a video of a YouTube channel. Default `false`. |
 | `video` | `true` if the player has a screen. Otherwise it gets just the sound of a downloaded video. Default `false`. |
+| `via_server` | `true` to always get a link through the Pinepods server, for a player without internet access. Default `false`. |
 
 The answer:
 
@@ -50,7 +51,7 @@ The answer:
 
 Exactly one of `url` and `path` is set:
 
-- **`url`** is the episode's own address on the internet, for an episode of a public feed. Give it to the speaker as it is. It may redirect, and the speaker needs internet access.
+- **`url`** is the episode's own address on the internet, for an episode of a public feed. Give it to the speaker as it is. It may redirect, and the speaker needs internet access. If it has none, ask with `"via_server": true` and you always get a `path`.
 - **`path`** is a link through the Pinepods server, for everything else: downloads, private feeds, local files and YouTube videos. Add it to the address your plugin uses for Pinepods, such as `http://192.168.1.10:8040`. Use an address the *speaker* can reach too.
 
 Links answer `GET` and `HEAD` and support range requests, so a speaker can seek. They need no token or other header.
@@ -98,7 +99,7 @@ Many podcasts put in different ads for each download, which moves everything aft
 |---|---|---|
 | `404` | `not_found` | The user has no such episode |
 | `409` | `not_downloaded` | A YouTube video that isn't downloaded to the server |
-| `422` | `unplayable` | There's nothing to play: a post without audio, a missing local file, or a live stream (HLS) of a private feed |
+| `422` | `unplayable` | There's nothing to play: a post without audio, a missing local file, or a live stream (HLS) that would have to go through the server: one of a private feed, or any with `via_server` |
 | `401` | | The token is missing, unknown or revoked |
 | `403` | | The token doesn't have the `playback` scope, or plugins are turned off |
 

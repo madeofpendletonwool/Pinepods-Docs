@@ -47,6 +47,7 @@ The user picks these when creating the plugin. They can't be changed afterwards:
 | `playback` | Play episodes | Get links that [play the user's episodes](./playback.md). |
 | `progress` | Save progress | [Save how far the user listened](./playback.md). |
 | `queue` | See what's next | Read [which episode comes next](./next.md). |
+| `interface` | Show settings and actions | Have [settings and buttons](./interface.md) in the user's apps. |
 
 ## Errors
 
@@ -99,13 +100,14 @@ curl -X POST https://pinepods.example.com/api/data/plugins \
     "created": "2026-12-27T15:04:05Z",
     "last_seen": null,
     "user_id": 3,
-    "username": "alex"
+    "username": "alex",
+    "has_interface": false
   },
   "token": "ppl_5f0c..."
 }
 ```
 
-This answer is the only place the token ever appears. The server keeps just a hash of it, so no list includes it. `last_seen` is accurate to about a minute.
+This answer is the only place the token ever appears. The server keeps just a hash of it, so no list includes it. `last_seen` is accurate to about a minute. `has_interface` says whether the plugin described [settings or actions](./interface.md); what's in them only its owner can see.
 
 A name has 1 to 64 characters. Creating a plugin answers `400` for an unusable name or an empty scope list, `422` for an unknown scope, `403` while plugins are off, and `409` when you already have 20.
 

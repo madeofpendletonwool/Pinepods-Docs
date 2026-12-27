@@ -11,6 +11,8 @@ both. Today they cover:
   past them.
 - **[Ask your library](./AskYourLibrary.md)**: ask questions about what was said in your podcasts, and get
   episode summaries, with links to the moments they come from.
+- **[Chapters](../Features/Chapters.md#make-chapters-with-ai)**: divide an episode into chapters when the podcast
+  doesn't publish any.
 
 The `pinepods-ai` container follows the "optional sidecar" pattern (similar to Immich's
 machine-learning container): a stand-alone service that the main Pinepods server talks to
@@ -19,7 +21,7 @@ over HTTP. You don't need it if you use external services for both:
 | Feature | With the `pinepods-ai` container | Without it |
 | --- | --- | --- |
 | Transcription | Whisper inside the container | An OpenAI-compatible transcription server: [Speaches](https://speaches.ai/), faster-whisper-server, whisper.cpp's server, OpenAI, Groq… |
-| Ad detection, questions and summaries | A local model inside the container, or a remote LLM | A remote LLM: OpenAI-compatible (Ollama, OpenAI…) or Anthropic-compatible |
+| Ad detection, questions, summaries and chapters | A local model inside the container, or a remote LLM | A remote LLM: OpenAI-compatible (Ollama, OpenAI…) or Anthropic-compatible |
 
 :::note Everything here is optional and off by default
 Until an admin sets up the container or an external service, none of these features appear

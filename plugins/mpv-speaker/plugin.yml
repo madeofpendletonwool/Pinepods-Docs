@@ -23,9 +23,18 @@ environment:
     description: How mpv plays sound, if it picks the wrong one. Such as alsa, pulse or pipewire.
     required: false
     secret: false
+  - name: LOG_LEVEL
+    default: INFO
+    description: How much it writes to its log. DEBUG, INFO, WARNING or ERROR.
+    required: false
+    secret: false
 compose_extra:
   devices: ["/dev/snd:/dev/snd"]
   group_add: ["29"]
+  read_only: true
+  tmpfs: ["/tmp"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
 links:
   docs: https://github.com/madeofpendletonwool/pinepods-plugins/tree/main/mpv-speaker#readme
   issues: https://github.com/madeofpendletonwool/pinepods-plugins/issues

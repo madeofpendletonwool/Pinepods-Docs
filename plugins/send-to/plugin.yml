@@ -13,6 +13,11 @@ scopes: [interface]
 scope_reasons:
   interface: Adds "Send to my service" to the menus, and a page for its settings
 network: Talks to your PinePods server, and to the ntfy, Discord or webhook address you enter.
+compose_extra:
+  read_only: true
+  tmpfs: ["/tmp"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
 links:
   docs: https://github.com/madeofpendletonwool/pinepods-plugins/tree/main/send-to#readme
   issues: https://github.com/madeofpendletonwool/pinepods-plugins/issues

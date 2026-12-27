@@ -33,6 +33,8 @@ You don't have to use the template. Any language works, as long as the plugin:
 - reads its token from `PINEPODS_TOKEN`, or from the file named in `PINEPODS_TOKEN_FILE`
 - never writes the token to its logs
 
+Make it work with as few rights as possible: as an ordinary user, with a read-only file system and without any capabilities. [Add that to your entry](#compose_extra), and everyone who installs it gets it. The template is already set up this way.
+
 ## 2. Publish the image
 
 With the template, push a version tag, and GitHub builds the image for PCs and ARM and publishes it:
@@ -89,6 +91,11 @@ scope_reasons:
 network: Sends the episode's title and address to the message service you choose.
 environment:
   - {name: LOG_LEVEL, default: "info", description: "How much it writes to the logs", required: false}
+compose_extra:
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
 links: {issues: "https://github.com/your-user-name/your-plugin/issues"}
 keywords: [messages, phone]
 added: 2026-12-27
@@ -154,7 +161,7 @@ Fields marked * are needed. Anything else in the file is refused, so a typing mi
 | `network` * | What it connects to besides PinePods, in plain words, at most {LIMITS.network} characters. If nothing, say so. |
 | `added`, `updated` * | Dates such as `2026-12-27`. |
 | `environment` | [Settings](#environment) it reads from its environment. |
-| `compose_extra` | [What it needs](#compose_extra) from the computer it runs on. |
+| `compose_extra` | [Fewer rights](#compose_extra) for the container, and what it needs from the computer. |
 | `links` | `docs` and `issues`, both https. |
 | `keywords` | Up to {LIMITS.keywords} more words that people may search for. |
 | `screenshots` | A list of `{file: settings.png, alt: "What the picture shows"}`, in the order they appear. |
@@ -186,7 +193,18 @@ If your plugin has the `interface` scope, prefer settings that people fill in in
 
 ### compose_extra
 
-Only for plugins that need something from the computer they run on. The page shows people everything you list here.
+Two kinds of things go here. All of them end up in the install steps, so people see them.
+
+**Fewer rights.** We recommend all four. They limit what someone can do who finds a hole in your plugin. Try it with them first: if it writes files somewhere else than `/tmp`, add that folder to `tmpfs`, or keep it in a volume.
+
+| Field | What's allowed |
+|---|---|
+| `read_only` | `true`: the plugin can't change its own files. |
+| `tmpfs` | Folders in the container that it can write to anyway, kept in memory, such as `[/tmp]`. |
+| `cap_drop` | `[ALL]`: it gets none of the special rights of the system. |
+| `security_opt` | `["no-new-privileges:true"]`: it can't get more rights later. |
+
+**Access to the computer it runs on.** Only if it needs it.
 
 | Field | What's allowed |
 |---|---|

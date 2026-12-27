@@ -160,7 +160,7 @@ function Install({ plugin }) {
         <p>
           {hasSettings ? (
             <>
-              Go back to <strong>Settings → Plugins</strong>. Once the plugin has connected, choose <strong>Settings</strong>
+              Go back to <strong>Settings → Plugins</strong>. Once the plugin has connected, choose <strong>Settings</strong>{' '}
               next to it and fill them in.
             </>
           ) : (

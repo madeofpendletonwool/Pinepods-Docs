@@ -239,16 +239,17 @@ const AUDIO_SOCKET = /^\/run\/user\/\d+\/(pulse(\/native)?|pipewire-0)$/;
 const CLOCK = ['/etc/localtime', '/etc/timezone'];
 const DEVICE = /^\/dev\/(snd|dri|serial|gpiomem|ttyUSB\d+|ttyACM\d+|ttyAMA\d+|video\d+|cec\d+|i2c-\d+|spidev\d+\.\d+)(\/[\w.:-]+)*$/;
 const GROUPS = ['audio', 'video', 'render', 'dialout', 'gpio', 'i2c', 'spi', 'plugdev'];
+const DANGEROUS = ['privileged', 'cap_add', 'pid', 'ipc', 'userns_mode', 'user'];
 
 function checkComposeExtra(extra, { bad, keys, items, unique }) {
   if (!isMap(extra)) {
     bad('compose_extra', 'must look like {devices: ["/dev/snd:/dev/snd"]}');
     return;
   }
-  for (const key of ['privileged', 'cap_add', 'security_opt', 'pid', 'ipc', 'userns_mode', 'user']) {
+  for (const key of DANGEROUS) {
     if (has(extra, key)) bad(`compose_extra.${key}`, "isn't allowed: it would give the plugin control over the computer it runs on");
   }
-  keys('compose_extra', Object.fromEntries(Object.entries(extra).filter(([k]) => !['privileged', 'cap_add', 'security_opt', 'pid', 'ipc', 'userns_mode', 'user'].includes(k))), rules.COMPOSE_EXTRA);
+  keys('compose_extra', Object.fromEntries(Object.entries(extra).filter(([k]) => !DANGEROUS.includes(k))), rules.COMPOSE_EXTRA);
 
   const each = (key, check) => {
     if (!has(extra, key)) return;
@@ -299,6 +300,18 @@ function checkComposeExtra(extra, { bad, keys, items, unique }) {
   each('group_add', (value, field) => {
     if (!GROUPS.includes(value) && !/^[1-9]\d{0,9}$/.test(value)) bad(field, `${show(value)} isn't allowed. Use one of ${list(GROUPS)}, or a group's number in quotes`);
   });
+
+  each('tmpfs', (value, field) => {
+    if (!/^\/[\w.-]+(\/[\w.-]+)*$/.test(value) || value.split('/').some((part) => part === '.' || part === '..')) {
+      bad(field, `${show(value)} must be a folder inside the container, such as "/tmp"`);
+    }
+  });
+
+  for (const [key, allowed] of Object.entries(rules.HARDENING)) {
+    if (has(extra, key) && JSON.stringify(extra[key]) !== JSON.stringify(allowed)) {
+      bad(`compose_extra.${key}`, `can only be ${JSON.stringify(allowed)}`);
+    }
+  }
 
   if (has(extra, 'network_mode')) {
     if (!['host', 'bridge'].includes(extra.network_mode)) bad('compose_extra.network_mode', `${show(extra.network_mode)} isn't one of: host, bridge`);

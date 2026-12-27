@@ -127,6 +127,14 @@ for (const [name, [change, pattern]] of Object.entries(BAD_FIELDS)) {
 const BAD_COMPOSE = [
   [{ privileged: true }, /privileged: isn't allowed/],
   [{ cap_add: ['SYS_ADMIN'] }, /cap_add: isn't allowed/],
+  [{ security_opt: ['seccomp:unconfined'] }, /security_opt: can only be \["no-new-privileges:true"\]/],
+  [{ security_opt: ['no-new-privileges:true', 'apparmor:unconfined'] }, /security_opt: can only be/],
+  [{ security_opt: 'no-new-privileges:true' }, /security_opt: can only be/],
+  [{ cap_drop: ['NET_RAW'] }, /cap_drop: can only be \["ALL"\]/],
+  [{ read_only: false }, /read_only: can only be true/],
+  [{ read_only: 'true' }, /read_only: can only be true/],
+  [{ tmpfs: '/tmp' }, /tmpfs: must be a list/],
+  ...['/', 'tmp', '/tmp/../etc', '/tmp:exec', '/tmp/', '/a b'].map((folder) => [{ tmpfs: [folder] }, /tmpfs\[0\]: /]),
   [{ command: 'sh' }, /command: isn't a known field/],
   [{ volumes: ['/var/run/docker.sock:/var/run/docker.sock'] }, /Docker socket isn't allowed/],
   [{ volumes: ['/run/user/1000/podman/podman.sock:/x.sock'] }, /Docker socket isn't allowed/],
@@ -284,6 +292,26 @@ test('the compose file says what the entry says, whatever is in it', async () =>
   // Compose turns $$ back into $.
   const dollars = composeFile({ id: 'x', image: 'x', environment: [{ name: 'A', default: '${HOME} $5' }] });
   assert.equal(yaml.load(dollars).services.x.environment.A, '$${HOME} $$5');
+});
+
+test('hardening is allowed and ends up in the compose file', async () => {
+  const hardening = { read_only: true, tmpfs: ['/tmp', '/var/cache/app'], cap_drop: ['ALL'], security_opt: ['no-new-privileges:true'] };
+  const { entries, errors } = await readEntries(entry((d) => { Object.assign(d.compose_extra, hardening); }));
+  assert.deepEqual(errors, []);
+  for (const secretFile of [false, true]) {
+    const service = yaml.load(composeFile(entries[0], { secretFile })).services['example-speaker'];
+    for (const [key, value] of Object.entries(hardening)) assert.deepEqual(service[key], value);
+  }
+});
+
+// JSX drops the line break after a tag, so the words around it stick together.
+test('inline tags at the end of a line are followed by a space', () => {
+  const dir = path.join(__dirname, '../../components/PluginStore');
+  for (const name of fs.readdirSync(dir).filter((n) => n.endsWith('.js'))) {
+    const stuck = fs.readFileSync(path.join(dir, name), 'utf8')
+      .match(/(<\/(strong|code|em|a|Link)>\n *[\w(]|^ +[A-Z(][^\n{}=;]*[\w,.:]\n *<(strong|code|em|a|Link)[ >]).*/gm);
+    assert.equal(stuck, null, `${name}: ${stuck}`);
+  }
 });
 
 test('image sizes', () => {

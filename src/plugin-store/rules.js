@@ -90,7 +90,13 @@ const FIELDS = {
   optional: ['environment', 'compose_extra', 'links', 'keywords', 'screenshots'],
 };
 
-const COMPOSE_EXTRA = ['devices', 'volumes', 'ports', 'network_mode', 'group_add'];
+const COMPOSE_EXTRA = [
+  'devices', 'volumes', 'ports', 'network_mode', 'group_add',
+  'read_only', 'tmpfs', 'cap_drop', 'security_opt',
+];
+
+// These only take rights away, so the one useful value is the one that's allowed.
+const HARDENING = { read_only: true, cap_drop: ['ALL'], security_opt: ['no-new-privileges:true'] };
 
 // Set for every plugin already, so an entry can't list them.
 const BUILT_IN_ENV = ['PINEPODS_URL', 'PINEPODS_TOKEN', 'PINEPODS_TOKEN_FILE'];
@@ -122,6 +128,7 @@ module.exports = {
   LICENSES,
   FIELDS,
   COMPOSE_EXTRA,
+  HARDENING,
   BUILT_IN_ENV,
   FIRST_VERSION,
   RESERVED_IDS,

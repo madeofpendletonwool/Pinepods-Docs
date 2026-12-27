@@ -41,6 +41,10 @@ function composeFile(entry, { secretFile = false } = {}) {
       lines.push(`    ${key}:`, ...extra[key].map((value) => `      - ${composeValue(value)}`));
     }
   }
+  if (extra.read_only) lines.push('    read_only: true');
+  for (const key of ['tmpfs', 'cap_drop', 'security_opt']) {
+    if (extra[key]?.length) lines.push(`    ${key}: [${extra[key].map(composeValue).join(', ')}]`);
+  }
   const named = [...new Set((extra.volumes || []).filter(isNamedVolume).map((v) => v.split(':')[0]))];
   if (named.length) lines.push('', 'volumes:', ...named.map((v) => `  ${quoteKey(v)}:`));
   if (secretFile) {

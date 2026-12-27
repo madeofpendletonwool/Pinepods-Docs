@@ -24,7 +24,7 @@ On a private feed (one with a password, or a members-only feed such as Patreon) 
 
 ## A person's page
 
-Click a person to open their page: their shows, their latest episodes, and which are **In your library** and which are **Elsewhere** (shows you don't subscribe to, found through PodPeopleDB and the Podcast Index). You can play episodes from either list.
+Click a person to open their page: who they are and a link to their website when PodPeopleDB has them, their shows, their latest episodes, and which are **In your library** and which are **Elsewhere** (shows you don't subscribe to, found through PodPeopleDB and the Podcast Index). You can play episodes from either list.
 
 ## Following people
 

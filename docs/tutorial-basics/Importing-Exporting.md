@@ -6,7 +6,7 @@ OPML is the file format podcast apps use to move a subscription list from one ap
 
 Under **Export/Backup Podcasts**, click **Download/Export OPML**. The browser downloads `podcasts.opml` with the title and feed address of every podcast you subscribe to.
 
-This is a list of feeds, not a backup of your listening history. For a full backup of the server, see [Server Backup and Restore](./Backup-Restore.md).
+This is a list of feeds, not a backup of your listening history. For a full backup of the server, see [Server Backup and Restore](./Backup-Restore.md). Your notes have [their own export](../Features/ListeningNotes.md#exporting).
 
 ## Importing
 

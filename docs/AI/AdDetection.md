@@ -34,8 +34,10 @@ model, and why you can review and correct results (below).
 
 ### Manually, per episode
 
-On an episode's **Transcript** tab, click **Detect ads with AI**. The job runs (transcribing
-first if needed) and detected ads then appear in the tab for review.
+On an episode's **Transcript** tab, click **Detect ads with AI** above the transcript. The job
+runs (transcribing first if needed), and the tab shows its progress. You can leave the page. When it's
+done, the detected ads appear there for review, or a message says that none were found. If it fails, the
+reason is shown with a **Try again** button.
 
 ### Automatically, per podcast
 
@@ -49,6 +51,9 @@ In a podcast's settings:
    - **Require confirmation first** — ads are found but **not** skipped until you confirm
      them on the episode page.
 
+**Which episodes** limits both options to episodes you add to your queue or play. See
+[Only episodes in your queue](./Transcription.md#only-episodes-in-your-queue).
+
 An admin can also turn on **Auto-detect ads on every podcast** in **Settings → AI** (see
 [Automatic for every podcast](./Setup.md#automatic-for-every-podcast)). Every new transcript is
 then scanned, and the option shows as on and locked in each podcast's settings.
@@ -56,7 +61,7 @@ then scanned, and the option shows as on and locked in each podcast's settings.
 ## Reviewing detected ads
 
 Open the episode's **Transcript** tab. Detected ad ranges are **highlighted** in the
-transcript, and a **Detected ads** list shows each range with **Confirm** / **Deny** buttons:
+transcript, and a **Detected ads** list above it (click to open) shows each range with **Confirm** / **Deny** buttons:
 
 - **Confirm** — keep skipping this ad.
 - **Deny** — a false positive; stop skipping it (you'll hear it).
@@ -70,9 +75,23 @@ auto-skip-vs-confirm setting — is **per user**. Your decisions never affect an
 the server.
 :::
 
+## YouTube videos
+
+Ad detection also works on YouTube videos, by hand or automatically through the channel's settings. You can use
+it together with [SponsorBlock](../Features/YouTube.md#skipping-sponsors-sponsorblock), which relies on people
+marking videos instead of AI:
+
+- The player skips what either of them found. When both know the same ad, it's one jump.
+- The **Detected ads** list shows both. SponsorBlock's entries are labelled **SponsorBlock** and have no
+  Confirm/Deny buttons: they follow the categories you picked in your SponsorBlock settings.
+- If you **Deny** an ad that AI found, SponsorBlock doesn't skip that part either.
+- Neither needs the other. With SponsorBlock off you still get the ads AI found, and the other way round.
+
+SponsorBlock is quick and exact for popular channels. AI fills in for videos nobody has marked.
+
 ## Choosing the model
 
-Set this in **Settings → AI → Ad-detection model**:
+Set this in **Settings → AI → Language model**:
 
 - **Local (bundled)** — runs entirely on your server, inside the AI container. Fully private,
   but **slow on CPU** and needs a 2–4 GB model file and matching RAM. Good default choice for

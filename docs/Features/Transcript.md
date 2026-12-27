@@ -2,7 +2,7 @@
 
 Pinepods supports Transcripts as defined by the PodcastIndex Namespace. When an episode's feed includes a transcript, its episode page shows **View Transcript**, which opens the transcript in Pinepods. When an episode has more than one transcript, you can switch between **Built-in**, **AI** and **Uploaded**.
 
-![Chapters Button](/img/transcript.png)
+![The Transcript tab on an episode page](/img/screenshots/episode-transcript.webp)
 
 In the **Transcript** tab:
 

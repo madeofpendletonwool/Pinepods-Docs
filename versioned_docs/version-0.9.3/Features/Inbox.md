@@ -4,6 +4,8 @@ The **Inbox** holds the new episodes you haven't dealt with yet. Go through it, 
 
 Open it from **Inbox** in the sidebar on the web (the number beside it is how many episodes are waiting), or the **Inbox** tab in the mobile apps. If you've reordered the mobile tab bar before, the Inbox tab is added at the end; move it with **Settings → Reorganize Bottom Bar**.
 
+![The Inbox, with label filters and buttons under each episode](/img/screenshots/inbox.webp)
+
 ## What's in the inbox
 
 An episode is in your inbox when all of these are true:

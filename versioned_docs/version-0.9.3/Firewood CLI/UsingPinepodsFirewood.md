@@ -2,6 +2,8 @@
 
 Firewood has a sidebar with every page, a now-playing bar at the bottom, and the keys for the current page always on screen. **?** lists every key for the page you're on.
 
+![The Feed in Firewood, with an episode in the now-playing bar](/img/screenshots/firewood.webp)
+
 ## Getting around
 
 | Key | |

@@ -2,7 +2,7 @@
 
 When none of the [built-in themes](../tutorial-basics/Theming.md) fits, build your own under **Settings → Appearance → Custom Themes**.
 
-![PinePods ships with many built-in themes](/img/screenshots/tonsofthemes.png)
+![The built-in themes in Settings](/img/screenshots/themes.webp)
 
 1. Give it a **Theme Name**.
 2. Set the colors. Each has a color picker: Background, Secondary Background, Container Background, Button, Container Button, Button Text, Text, Secondary Text, Border, Accent, Progress Bar, Standout, Hover, Link, Thumb / Scrollbar, Unfilled, Checkbox, Bonus and Error.

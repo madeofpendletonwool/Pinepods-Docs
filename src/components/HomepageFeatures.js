@@ -74,13 +74,13 @@ const WhatIsSection = () => {
     podcasts: {
       title: 'Podcasts',
       icon: 'ph-microphone',
-      description: 'Subscribe to your favorite podcasts and discover new ones with our integrated search powered by Podcast Index and iTunes. Your library syncs across all devices instantly.',
+      description: 'Subscribe to your favorite podcasts and discover new ones with search powered by Podcast Index and iTunes. Your library is the same on all your devices.',
       features: ['Smart discovery', 'Instant sync', 'Offline support', 'Episode management']
     },
     youtube: {
       title: 'YouTube Channels',
       icon: 'ph-youtube-logo',
-      description: 'Transform YouTube channels into audio podcasts. Subscribe to channels and automatically get audio-only downloads of new videos as podcast episodes.',
+      description: 'Subscribe to YouTube channels like any other podcast. New videos show up as audio episodes beside everything else you follow.',
       features: ['Auto audio extraction', 'Channel subscriptions', 'Background downloads', 'Metadata preservation']
     },
     sync: {
@@ -92,7 +92,7 @@ const WhatIsSection = () => {
     selfhosted: {
       title: 'Self-Hosted',
       icon: 'ph-house',
-      description: 'Complete control over your data with zero dependencies on third parties. Deploy on anything from a Raspberry Pi to enterprise Kubernetes clusters.',
+      description: 'Your data stays in your own database. Start with a single container and SQLite, or run PostgreSQL or MariaDB on anything from a Raspberry Pi to a Kubernetes cluster.',
       features: ['Full ownership', 'Privacy first', 'No vendor lock-in', 'Custom RSS feeds']
     }
   };
@@ -163,13 +163,13 @@ const SyncSection = () => {
             </div>
             <div className={styles.syncFeature}>
               <i className={`ph-fill ph-link ${styles.syncIcon}`}></i>
-              <h3>The Best gpodder Support in podcasts</h3>
-              <p>Pinepods has it's own gpodder server that's a switch flip in settings to start using, it also supports external gpodder servers like opodsync or Podfetch, and it supports Nextcloud gpodder sync - your choice.</p>
+              <h3>gpodder Sync</h3>
+              <p>A built-in gpodder server for apps like AntennaPod, or sync with your own gpodder server (oPodSync, PodFetch) or Nextcloud.</p>
             </div>
             <div className={styles.syncFeature}>
               <i className={`ph-fill ph-youtube-logo ${styles.syncIcon}`}></i>
               <h3>YouTube Channels</h3>
-              <p>Subscribe to YouTube channels and get audio-only downloads as podcasts.</p>
+              <p>Follow YouTube channels next to your podcasts, with the same queue and progress.</p>
             </div>
           </div>
         </div>
@@ -193,13 +193,13 @@ const AppsSection = () => {
             <div className={styles.appCard}>
               <i className={`ph-fill ph-device-mobile ${styles.appIcon}`}></i>
               <h3>iOS App</h3>
-              <p>Native iOS application with full feature parity and offline support</p>
+              <p>Offline downloads, CarPlay and lock screen controls</p>
               <div className={styles.appStatus}>Available</div>
             </div>
             <div className={styles.appCard}>
               <i className={`ph-fill ph-android-logo ${styles.appIcon}`}></i>
               <h3>Android App</h3>
-              <p>Native Android client with background playback and notifications</p>
+              <p>Offline downloads, Android Auto and a home screen widget</p>
               <div className={styles.appStatus}>Available</div>
             </div>
             <div className={styles.appCard}>
@@ -211,13 +211,13 @@ const AppsSection = () => {
             <div className={styles.appCard}>
               <i className={`ph-fill ph-desktop ${styles.appIcon}`}></i>
               <h3>Desktop Apps</h3>
-              <p>Cross-platform desktop applications for Windows, Mac, and Linux</p>
+              <p>Windows, macOS and Linux, with offline downloads, a tray icon and a mini player</p>
               <div className={styles.appStatus}>Available</div>
             </div>
             <div className={styles.appCard}>
               <i className={`ph-fill ph-terminal ${styles.appIcon}`}></i>
-              <h3>CLI TUI Client</h3>
-              <p>pinepods-firewood: Beautiful terminal interface for power users</p>
+              <h3>Firewood</h3>
+              <p>Pinepods in your terminal, with keyboard control and cover art</p>
               <div className={styles.appStatus}>Available</div>
             </div>
           </div>
@@ -252,7 +252,7 @@ const DeploymentSection = () => {
             <div className={styles.deploymentCard}>
               <i className={`ph-fill ph-container ${styles.deploymentIcon}`}></i>
               <h3>Docker Compose</h3>
-              <p>One-command deployment with our ready-to-go Docker Compose setup</p>
+              <p>A single container with SQLite, or Compose with PostgreSQL and Valkey</p>
             </div>
             <div className={styles.deploymentCard}>
               <i className={`ph-fill ph-circles-three ${styles.deploymentIcon}`}></i>
@@ -285,49 +285,64 @@ const FeaturesGrid = () => {
         <h2 className={styles.sectionTitle}><i className="ph-fill ph-crown-simple"></i> All the Paid Features, at Zero Cost</h2>
         <div className={styles.gridContainer}>
           <div className={styles.featureCard}>
-            <i className={`ph-fill ph-broadcast ${styles.featureIcon}`}></i>
-            <h3>Custom RSS Feeds</h3>
-            <p>Expose your curated feeds for other podcast apps and feed readers to consume.</p>
+            <i className={`ph-fill ph-tray ${styles.featureIcon}`}></i>
+            <h3>Inbox & Labels</h3>
+            <p>Sort through new episodes in one place, and label the ones you want to come back to.</p>
           </div>
           <div className={styles.featureCard}>
-            <i className={`ph-fill ph-bell ${styles.featureIcon}`}></i>
-            <h3>Smart Notifications</h3>
-            <p>Episode release notifications via ntfy and gotify. Never miss your favorite shows.</p>
+            <i className={`ph-fill ph-sparkle ${styles.featureIcon}`}></i>
+            <h3>Rewind & Statistics</h3>
+            <p>Detailed listening stats, and a story of your month or year.</p>
           </div>
           <div className={styles.featureCard}>
-            <i className={`ph-fill ph-download ${styles.featureIcon}`}></i>
-            <h3>OPML Import/Export</h3>
-            <p>Easy migration from other apps with full OPML support for seamless transitions.</p>
+            <i className={`ph-fill ph-text-align-left ${styles.featureIcon}`}></i>
+            <h3>Transcripts & Chapters</h3>
+            <p>Read along, jump to any line or chapter, and search inside transcripts.</p>
           </div>
           <div className={styles.featureCard}>
-            <i className={`ph-fill ph-sliders ${styles.featureIcon}`}></i>
-            <h3>Advanced Playback</h3>
-            <p>Start/end cutoff times, speed controls, and custom playback settings per podcast.</p>
-          </div>
-          <div className={styles.featureCard}>
-            <i className={`ph-fill ph-shield-check ${styles.featureIcon}`}></i>
-            <h3>MFA & OIDC</h3>
-            <p>Enterprise security with multi-factor authentication and OpenID Connect integration.</p>
-          </div>
-          <div className={styles.featureCard}>
-            <i className={`ph-fill ph-archive ${styles.featureIcon}`}></i>
-            <h3>Archival Support</h3>
-            <p>Fantastic archival capabilities to preserve your podcast history forever.</p>
-          </div>
-          <div className={styles.featureCard}>
-            <i className={`ph-fill ph-house ${styles.featureIcon}`}></i>
-            <h3>Self-Hosted</h3>
-            <p>Complete control over your data. No third-party dependencies.</p>
-          </div>
-          <div className={styles.featureCard}>
-            <i className={`ph-fill ph-users-three ${styles.featureIcon}`}></i>
-            <h3>Multi-User</h3>
-            <p>Family-friendly with separate libraries for each user.</p>
+            <i className={`ph-fill ph-robot ${styles.featureIcon}`}></i>
+            <h3>AI, If You Want It</h3>
+            <p>Make transcripts and skip ads on your own hardware or a service you choose. Off by default.</p>
           </div>
           <div className={styles.featureCard}>
             <i className={`ph-fill ph-magnifying-glass ${styles.featureIcon}`}></i>
-            <h3>Smart Discovery</h3>
-            <p>Podcast Index & iTunes integration for finding new content.</p>
+            <h3>Discovery</h3>
+            <p>Search Podcast Index, iTunes and YouTube, browse what&rsquo;s trending, and listen without subscribing.</p>
+          </div>
+          <div className={styles.featureCard}>
+            <i className={`ph-fill ph-video-camera ${styles.featureIcon}`}></i>
+            <h3>Video Podcasts</h3>
+            <p>Watch video episodes in the same player, with the same queue and progress.</p>
+          </div>
+          <div className={styles.featureCard}>
+            <i className={`ph-fill ph-devices ${styles.featureIcon}`}></i>
+            <h3>Remote Playback</h3>
+            <p>See what&rsquo;s playing on your other devices, control it, or move it to the one you&rsquo;re on.</p>
+          </div>
+          <div className={styles.featureCard}>
+            <i className={`ph-fill ph-sliders ${styles.featureIcon}`}></i>
+            <h3>Playback Your Way</h3>
+            <p>Speed, silence trimming, and intro and outro skips, set for each podcast.</p>
+          </div>
+          <div className={styles.featureCard}>
+            <i className={`ph-fill ph-bell ${styles.featureIcon}`}></i>
+            <h3>Notifications</h3>
+            <p>Hear about new episodes through ntfy, Gotify, or any HTTP service.</p>
+          </div>
+          <div className={styles.featureCard}>
+            <i className={`ph-fill ph-archive ${styles.featureIcon}`}></i>
+            <h3>Archiving</h3>
+            <p>Automatic server downloads, local podcasts from your own files, and scheduled backups.</p>
+          </div>
+          <div className={styles.featureCard}>
+            <i className={`ph-fill ph-broadcast ${styles.featureIcon}`}></i>
+            <h3>RSS & OPML</h3>
+            <p>Bring your subscriptions from another app, and use your library as RSS feeds anywhere.</p>
+          </div>
+          <div className={styles.featureCard}>
+            <i className={`ph-fill ph-shield-check ${styles.featureIcon}`}></i>
+            <h3>Multi-User, MFA & OIDC</h3>
+            <p>A separate library for everyone in the house, with two-factor and single sign-on.</p>
           </div>
         </div>
       </div>
@@ -349,19 +364,19 @@ const ScreenshotsSection = () => {
           <div className={styles.screenshotGrid}>
             <div className={styles.screenshotCard}>
               <img
-                src="/img/screenshots/homepage.png"
+                src="/img/screenshots/homepage.webp"
                 alt="PinePods Web Interface"
                 className={styles.screenshotImage}
               />
               <div className={styles.screenshotInfo}>
                 <h3>Web Interface (WASM)</h3>
-                <p>A lightning-fast Rust WebAssembly frontend that feels native in the browser.</p>
-                <a href="https://github.com/madeofpendletonwool/PinePods/releases" className={styles.downloadLink}>Download from Releases</a>
+                <p>A lightning-fast Rust WebAssembly frontend that feels native in the browser. It comes with the server.</p>
+                <a href="https://try.pinepods.online" className={styles.downloadLink}>Try the demo</a>
               </div>
             </div>
             <div className={styles.screenshotCard}>
               <img
-                src="/img/screenshots/singlepodcastpage.png"
+                src="/img/screenshots/podcast-page.webp"
                 alt="PinePods podcast detail view"
                 className={styles.screenshotImage}
               />
@@ -372,7 +387,7 @@ const ScreenshotsSection = () => {
             </div>
             <div className={styles.screenshotCard}>
               <img
-                src="/img/screenshots/android-app.png"
+                src="/img/screenshots/mobile-home.webp"
                 alt="PinePods Android App"
                 className={styles.screenshotImage}
               />
@@ -385,24 +400,24 @@ const ScreenshotsSection = () => {
             </div>
             <div className={styles.screenshotCard}>
               <img
-                src="/img/screenshots/pp-desktop.png"
-                alt="PinePods Desktop App"
+                src="/img/screenshots/podcasts.webp"
+                alt="The podcast library, as the desktop app shows it"
                 className={styles.screenshotImage}
               />
               <div className={styles.screenshotInfo}>
                 <h3>Desktop App</h3>
-                <p>Cross-platform desktop apps for Windows, macOS, and Linux.</p>
+                <p>The same interface in its own window on Windows, macOS, and Linux, plus offline downloads and media keys.</p>
                 <a href="https://github.com/madeofpendletonwool/PinePods/releases" className={styles.downloadLink}>Download from Releases</a>
               </div>
             </div>
             <div className={styles.screenshotCard}>
               <img
-                src="/img/screenshots/cli-tui.png"
+                src="/img/screenshots/firewood.webp"
                 alt="PinePods CLI TUI - Firewood"
                 className={styles.screenshotImage}
               />
               <div className={styles.screenshotInfo}>
-                <h3>CLI TUI (Firewood)</h3>
+                <h3>Terminal (Firewood)</h3>
                 <p>A beautiful terminal interface for power users who live in the shell.</p>
                 <a href="https://github.com/madeofpendletonwool/pinepods-firewood" className={styles.downloadLink}>Download Firewood</a>
               </div>

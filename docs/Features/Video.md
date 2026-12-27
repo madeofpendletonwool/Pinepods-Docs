@@ -2,7 +2,7 @@
 
 Some podcasts publish video instead of audio. Pinepods marks an episode as video when its feed gives a `video/…` enclosure; nothing needs setting up.
 
-![PinePods video player](/img/screenshots/videoplayer.png)
+![A video episode in the full-screen player](/img/screenshots/video-player.webp)
 
 - **Web and desktop:** open the full-screen player while a video episode plays and the video shows where the cover art would be. Progress, speed and "played" work as they do for audio.
 - **iOS and Android apps:** open the player while a video episode plays and the video shows where the cover art would be. See [below](#on-your-phone).

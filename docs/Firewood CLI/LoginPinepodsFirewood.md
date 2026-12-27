@@ -4,17 +4,13 @@
 
 ## Installing
 
-:::caution
-The only published release, 0.1.0, is older than most of what these pages describe, including remote control, headless mode, cover art and the command palette. Until a newer release is out, [build from source](#building-from-source) to get them.
-:::
-
 **Install script** (Linux, macOS, and Windows through Git Bash or WSL). It downloads the latest release for your platform and installs it to `/usr/local/bin`, or `~/bin` if that isn't writable:
 
 ```bash
 curl -sSL https://raw.githubusercontent.com/madeofpendletonwool/pinepods-firewood/main/install.sh | bash
 ```
 
-**Release downloads** from [GitHub Releases](https://github.com/madeofpendletonwool/pinepods-firewood/releases/latest): `pinepods-firewood-linux-amd64.tar.gz`, `pinepods-firewood-linux-arm64.tar.gz`, `pinepods-firewood-macos-arm64.tar.gz` and a `.deb` for Debian and Ubuntu.
+**Release downloads** from [GitHub Releases](https://github.com/madeofpendletonwool/pinepods-firewood/releases/latest): `pinepods-firewood-linux-amd64.tar.gz`, `pinepods-firewood-linux-arm64.tar.gz`, `pinepods-firewood-macos-arm64.tar.gz` (Apple Silicon), `pinepods-firewood-macos-amd64.tar.gz` (Intel), `pinepods-firewood-windows-amd64.zip` and a `.deb` for Debian and Ubuntu (amd64).
 
 ### Building from source
 

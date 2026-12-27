@@ -12,6 +12,11 @@ const darkCodeTheme = themes.dracula;
 const umamiWebsiteId = process.env.UMAMI_WEBSITE_ID;
 const umamiSrc = process.env.UMAMI_SRC;
 
+// Links to /docs/plugins lead to the unreleased docs until a released version has the pages.
+const pluginDocsReleased = require("fs").existsSync(
+  `${__dirname}/versioned_docs/version-${require("./versions.json")[0]}/plugins`
+);
+
 // With JSDoc @type annotations, IDEs can provide config autocompletion
 /** @type {import('@docusaurus/types').DocusaurusConfig} */
 module.exports = {
@@ -141,6 +146,9 @@ module.exports = {
         // validated against real routes at build time.
         //
         redirects: [
+          ...(pluginDocsReleased
+            ? []
+            : [{ from: "/docs/plugins", to: "/docs/next/plugins/" }]),
           // Deleted default-tutorial pages (early template) -> docs home
           {
             from: [

@@ -134,6 +134,8 @@ function checkFields(data, id, bad) {
     bad('repository', `an official plugin lives under ${rules.OFFICIAL_REPOSITORY}`);
   }
 
+  if (/^https:\/\/github\.com\/you\//.test(data.repository)) bad('repository', "is still the template's example; use your own");
+
   if (text('license', data.license, 40) && !rules.LICENSES.includes(data.license)) {
     const close = rules.LICENSES.filter((l) => l.toLowerCase().startsWith(data.license.toLowerCase().replace(/[^a-z0-9]*(v?)(\d)/, '-$2')));
     bad(

@@ -137,7 +137,7 @@ function Install({ plugin }) {
       <li>
         <h3>Start the plugin</h3>
         <p>
-          Save this as <code>compose.yaml</code> in a new folder. Put in the address of your PinePods and the token,
+          Save this as <code>compose.yaml</code> in a new folder. Put in the token and the address at which this computer reaches your PinePods,
           then run <code>docker compose up -d</code> there.
         </p>
         <CodeBlock language="yaml" title="compose.yaml">
@@ -160,8 +160,8 @@ function Install({ plugin }) {
         <p>
           {hasSettings ? (
             <>
-              Go back to <strong>Settings → Plugins</strong>. Once the plugin has connected, its own settings are there
-              to fill in.
+              Go back to <strong>Settings → Plugins</strong>. Once the plugin has connected, choose <strong>Settings</strong>
+              next to it and fill them in.
             </>
           ) : (
             <>

@@ -35,7 +35,16 @@ You don't have to use the template. Any language works, as long as the plugin:
 
 ## 2. Publish the image
 
-Give the image the version as its tag, such as `ghcr.io/you/your-plugin:1.0.0`, and never only `latest`. On GitHub, open the package's settings afterwards and make it **public**. To check that everyone can get it, sign out and pull it:
+With the template, push a version tag, and GitHub builds the image for PCs and ARM and publishes it:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+Without it, give the image the version as its tag, such as `ghcr.io/you/your-plugin:1.0.0`, and never only `latest`.
+
+A new image on GitHub is private. Open the package from your profile, choose **Package settings → Change visibility** and make it **public**. To check that everyone can get it, sign out and pull it:
 
 ```bash
 docker logout ghcr.io

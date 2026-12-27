@@ -86,6 +86,7 @@ const BAD_FIELDS = {
   'short versions': [(d) => { d.version = '1.0'; }, /version: "1.0" must have three numbers/],
   'categories': [(d) => { d.category = 'games'; }, /category: "games" isn't one of/],
   'http links': [(d) => { d.repository = 'http://github.com/a/b'; }, /repository: must start with https/],
+  'leftovers of the template': [(d) => { d.repository = 'https://github.com/you/my-plugin'; }, /repository: is still the template's example/],
   'javascript links': [(d) => { d.links.docs = 'javascript:alert(1)'; }, /links\.docs: must start with https/],
   'links with a password': [(d) => { d.links.docs = 'https://a:b@example.com'; }, /user name or password/],
   'private addresses': [(d) => { d.links.issues = 'https://192.168.1.2/x'; }, /everyone can open/],

@@ -58,7 +58,7 @@ const SCOPES = {
   interface: {
     label: 'Show settings and actions',
     icon: 'ph-sliders-horizontal',
-    text: 'Have its settings in PinePods, and add its actions to episode and podcast menus in your apps.',
+    text: 'Have its settings in PinePods, and add its actions to episode and podcast menus in your apps. It learns which one you use them on.',
   },
 };
 

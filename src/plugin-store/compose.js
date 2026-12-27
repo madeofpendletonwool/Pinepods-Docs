@@ -26,7 +26,7 @@ function composeFile(entry, { secretFile = false } = {}) {
     `    image: ${quote(entry.image)}`,
     '    restart: unless-stopped',
     '    environment:',
-    `      PINEPODS_URL: ${quote(URL_PLACEHOLDER)}  # where you open PinePods`,
+    `      PINEPODS_URL: ${quote(URL_PLACEHOLDER)}  # not localhost`,
   ];
   if (secretFile) lines.push('      PINEPODS_TOKEN_FILE: "/run/secrets/pinepods_token"');
   else lines.push(`      PINEPODS_TOKEN: ${quote(TOKEN_PLACEHOLDER)}  # from step 2`);

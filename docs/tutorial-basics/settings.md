@@ -20,7 +20,7 @@ Every category has its own address (`/settings?page=playback`, for example), so 
 | **Notifications** | Push notifications through ntfy or Gotify. [Notifications](../tutorial-extras/SettingUpNotifications.md) |
 | **Podcasts & feeds** | **Add Custom Feed**: a podcast or YouTube channel by URL. [Adding a Feed by URL](./CustomFeeds.md) · **Add Local Podcast**: a folder of audio on the server. [Local Podcasts](../Features/LocalPodcasts.md) · **Feed problems**: podcasts that stopped updating. [Feed problems](../Features/feed-updates.md#feed-problems) · **Match Podcasts to Podcast Index**, below |
 | **Sync, import & export** | **Podcast Sync**: the PinePods gpodder server and external sync. [Podcast Sync](../tutorial-extras/gpodder-sync.md) · **Import Podcasts** and **Export/Backup Podcasts**: OPML. [OPML Import and Export](./Importing-Exporting.md) |
-| **Sharing** | **Enable/Disable RSS Feeds**: publish your library as RSS feeds. [RSS Feeds](../tutorial-extras/RSSFeeds.md) · **Shared Links**: episode links you've shared. [Shared Episode Links](../Features/SharedLinks.md) |
+| **Sharing** | **Enable/Disable RSS Feeds**: publish your library as RSS feeds. [RSS Feeds](../tutorial-extras/RSSFeeds.md) · **Shared Links**: episode and clip links you've shared. [Shared Episode Links](../Features/SharedLinks.md) |
 | **AI** | Shown to users only while an admin has AI features on and the AI container is connected. The status of each AI feature and the AI job queue. [AI Setup](../AI/Setup.md) |
 
 ### Match Podcasts to Podcast Index

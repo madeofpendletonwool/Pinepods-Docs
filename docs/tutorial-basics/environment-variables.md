@@ -1,6 +1,6 @@
 ---
 sidebar_label: Environment Variables
-keywords: [environment variables, env, docker compose, configuration, DEMO_MODE, PINEPODS_SYNC_CRON, PINEPODS_PUBLIC_URL, PINEPODS_REFRESH_MAX_INTERVAL, DB_WAIT_TIMEOUT, SEARCH_ENABLED, SPONSORBLOCK_ENABLED, SPONSORBLOCK_API_URL, PEOPLE_ENABLED, privacy]
+keywords: [environment variables, env, docker compose, configuration, DEMO_MODE, PINEPODS_SYNC_CRON, PINEPODS_PUBLIC_URL, PINEPODS_REFRESH_MAX_INTERVAL, DB_WAIT_TIMEOUT, SEARCH_ENABLED, SPONSORBLOCK_ENABLED, SPONSORBLOCK_API_URL, PEOPLE_ENABLED, CAST_DISCOVERY, privacy]
 ---
 
 # PinePods Environment Variables Guide
@@ -19,6 +19,7 @@ Below are all the environment variables supported by PinePods. These should be c
 | `PEOPLE_ENABLED` | `true` | No | Set to `false` and Pinepods never contacts [PodPeopleDB](../tutorial-extras/podpeopledb.md). Hosts and guests from the feeds still show, and people you add stay on your server |
 | `SPONSORBLOCK_ENABLED` | `true` | No | Set to `false` and Pinepods never contacts [SponsorBlock](../Features/YouTube.md#skipping-sponsors-sponsorblock), whatever users have turned on. While it's `true`, it's only contacted once a user turns SponsorBlock on |
 | `SPONSORBLOCK_API_URL` | `https://sponsor.ajay.app` | No | The SponsorBlock server to use, for example a mirror you run. The address without `/api` |
+| `CAST_DISCOVERY` | `true` | No | Set to `false` and Pinepods doesn't search the network for [speakers and TVs](../Features/RemoteDevices.md#speakers-and-tvs). You can still add them by address |
 | `HOSTNAME` | - | No | The URL where you will access the app (e.g., `https://pods.example.com`), used in RSS feed links and to [share local, private and YouTube podcasts with gpodder apps](../tutorial-extras/gpodder-sync.md#local-private-and-youtube-podcasts). Without it, links use the address each request came in on; set it behind a reverse proxy that doesn't pass `X-Forwarded-Host` |
 | `SERVER_URL` | (falls back to `HOSTNAME`) | No | Explicit public URL for building absolute RSS feed links. Checked before `HOSTNAME`; set it if your container platform overrides `HOSTNAME` (see note below) |
 | `DEFAULT_LANGUAGE` | `en` | No | Language the web app uses until a user picks their own. A language code such as `en`, `de`, `fr`, `pt-BR` or `zh-Hans` |

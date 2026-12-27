@@ -23,7 +23,7 @@ The sidebar of the web and desktop apps starts with your avatar and name (click 
 
 **Settings** ([The Settings Page](./settings.md)) and **Sign Out** sit at the bottom. The queue opens from the queue button in the top bar ([The Queue](../Features/Queue.md)).
 
-At the top of every page are the search box for finding new podcasts ([Searching](../Features/Search.md)), the favorites filter star ([Favorites](../Features/Favorites.md)), the Activity bell ([Notifications](../tutorial-extras/SettingUpNotifications.md#the-activity-panel)) and, on wide screens, the devices button ([Playing on Other Devices](../Features/RemoteDevices.md)).
+At the top of every page are the search box for finding new podcasts ([Searching](../Features/Search.md)), the favorites filter star ([Favorites](../Features/Favorites.md)), the Activity bell ([Notifications](../tutorial-extras/SettingUpNotifications.md#the-activity-panel)) and the devices button ([Playing on Other Devices](../Features/RemoteDevices.md)).
 
 The player sits at the bottom; click it, or drag it up with the mouse or a finger, for the full-screen player, and drag that down (or press **Esc**) to close it. Click the podcast name above the episode title to go to that podcast's page. Its **Queue** button opens the queue panel ([The Queue](../Features/Queue.md)), and episodes with chapters get a **Chapters** button ([Chapters](../Features/Chapters.md)) and notches on the progress bar.
 

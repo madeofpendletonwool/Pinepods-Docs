@@ -10,7 +10,7 @@ An episode is in your inbox when all of these are true:
 
 - It's from a podcast or YouTube channel you subscribe to, and that podcast's **Show in Inbox** option is on (it is by default).
 - It was released within the inbox's time window: the last 30 days unless you change it (see [Settings](#settings)).
-- You haven't played any of it, marked it played, queued it, saved it, downloaded it to the server, or removed it from the inbox.
+- You haven't played any of it, marked it played, queued it, saved it, downloaded it to the server, [hidden it](./HidingEpisodes.md#hide-an-episode), or removed it from the inbox.
 
 So doing any of those things takes an episode out of the inbox, wherever you do it: from the inbox itself, the Feed, the podcast's page, another device or a synced app. Taking an episode back out of the queue (or unsaving it) without having played it puts it back.
 
@@ -49,7 +49,7 @@ At the top of the page:
 
 ## Keeping a podcast out of the inbox
 
-Turn off **Show in Inbox** for a podcast and its episodes stop appearing in the inbox. They're still in the Feed and on the podcast's page.
+Turn off **Show in Inbox** for a podcast and its episodes stop appearing in the inbox. They're still in the Feed and on the podcast's page. To keep a podcast out of the Feed, see [Leave a podcast out of the Feed](./HidingEpisodes.md#leave-a-podcast-out-of-the-feed); the two settings are separate.
 
 - **Web:** on the podcast's page, open **Podcast settings** (the gear). See [Podcast Options](./PodcastOptions.md#podcast-options).
 - **Mobile:** in the podcast's **⋯** menu.

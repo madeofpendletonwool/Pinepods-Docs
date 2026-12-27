@@ -1,6 +1,6 @@
 # AI Transcription
 
-Pinepods can generate a **timecoded transcript** for any episode with Whisper
+Pinepods can generate a **timecoded transcript** for any episode or YouTube video with Whisper
 speech-to-text, run in the [AI container](./Setup.md) or on an external transcription
 server. This is separate from **built-in** transcripts that some podcasts publish in their
 feed — both show up in the same place.
@@ -42,6 +42,45 @@ episodes for that podcast are transcribed automatically as they arrive.
   (see [Automatic for every podcast](./Setup.md#automatic-for-every-podcast)). Then every
   podcast's option shows as on and locked.
 - It only affects **new** episodes going forward, not your back catalog.
+
+### Only episodes in your queue
+
+If you don't listen to everything a podcast publishes, set **Which episodes** (shown once
+**Auto-transcribe new episodes** is on) to **Only episodes added to the queue**. In the mobile
+app, it's the **Only queued episodes** switch in the podcast's AI settings. New episodes are
+then left alone until one of them is queued.
+
+- Every way into the queue counts: adding an episode on web or mobile, adding several at once,
+  the podcast's auto-queue, and **playing** an episode, since that puts it in the queue. An
+  episode played from a playlist, or in a podcast with auto-play-next on, may not enter the
+  queue; it isn't transcribed then.
+- Queueing back-catalog episodes works too.
+- The setting also covers **Auto-detect ads**. Ad times only fit the copy they were found on,
+  so when ads are wanted the episode is first **downloaded to your server** and transcribed
+  from that copy. With server downloads turned off, it is transcribed from the stream.
+  [Keep Latest Downloads](../Features/Downloads.md#keep-latest-downloads) doesn't count or
+  remove these downloads.
+- Each episode is processed once. Queueing it again, or another user queueing it, doesn't
+  repeat the work.
+- Episodes already in the queue when you turn this on aren't processed. Remove
+  one and add it again to have it done.
+- Adding to the queue is as fast as before. The work runs in the background, one episode at a
+  time, and shows in the
+  [Activity panel](../tutorial-extras/SettingUpNotifications.md#the-activity-panel).
+
+If two users want different things for the same podcast, an episode is processed as soon as
+either setting asks for it.
+
+### YouTube videos
+
+Videos work like episodes: **Generate with AI** on the video's page, and **Auto-transcribe new episodes** in
+the channel's settings. Pinepods uses the audio it already keeps for playing the video, and fetches it from
+YouTube when it isn't there.
+
+- The videos a channel has when you subscribe aren't transcribed automatically, only those that come out later.
+- If several people on your server follow the channel, a video is transcribed once and they all get the result.
+- Transcripts of videos aren't part of [search](../Features/Search.md#searching-inside-transcripts) or
+  [Ask your library](./AskYourLibrary.md) yet.
 
 ## Reading the transcript
 

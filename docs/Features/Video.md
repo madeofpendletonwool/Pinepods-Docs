@@ -20,4 +20,19 @@ Video episodes download like any other episode.
 
 This works with older servers too. The server keeps every download with a name ending in `.mp3`, video too; the apps handle that.
 
+## Listening without the picture
+
+On the web and desktop you can play a video episode as audio:
+
+- **For one episode:** the camera button in the full-screen player turns the picture off and on. Playback goes on from the same place.
+- **For a podcast:** turn on **Audio only for video episodes** in the podcast's [options](./PodcastOptions.md#podcast-options). It's per user, and shows up for podcasts with video episodes.
+
+How much data this saves depends on where the episode comes from:
+
+| Episode | What's sent to your browser |
+|---|---|
+| Downloaded to the server | Only the sound, usually a small part of the video's size. The server takes it out of the video with `ffmpeg` the first time, which can take a few seconds (longer when the sound isn't AAC and has to be converted), and keeps it in `downloads/.audio-only` for a week. |
+| Streamed from the podcast's host | The whole video file. A video's sound can't be downloaded on its own from there, so this only hides the picture. Pair the option with [auto-download](./AutoDownload.md) to save data. |
+| Downloaded to your computer (desktop app) | Nothing; the file is already there. |
+
 [YouTube channels](./YouTube.md) are different: Pinepods downloads their audio only, so they play as audio everywhere.

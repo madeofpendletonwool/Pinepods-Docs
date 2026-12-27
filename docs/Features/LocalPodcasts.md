@@ -37,6 +37,17 @@ Pinepods reads the folder (not its subfolders):
 - **Order:** by track number, then by file name.
 - **Cover:** the artwork you uploaded; otherwise a `cover.jpg`, `cover.jpeg`, `cover.png`, `folder.jpg`, `folder.jpeg`, `artwork.jpg` or `artwork.png` in the folder, or artwork embedded in the files.
 
+## Editing an episode's details
+
+Files often have poor tags. Open an episode in the web or desktop app and click **Edit details** to change its **Title**, **Description**, **Date** or **Artwork URL**. The description can be plain text or HTML and is shown the way a feed's show notes are.
+
+- The audio file isn't changed, only what Pinepods shows in all its apps.
+- Later checks of the folder keep your edits.
+- **Undo edits**, in the same dialog, goes back to what the file's tags say for everything you edited.
+- Your edits are yours: someone else who added the same folder has their own copy of the podcast.
+
+Only episodes of local podcasts can be edited. A feed's episodes are shared by everyone on the server who follows it. To edit the podcast itself, see [Editing a podcast's details](./PodcastOptions.md#editing-a-podcasts-details).
+
 ## Adding new files
 
 Audio files you add to the folder later become episodes:

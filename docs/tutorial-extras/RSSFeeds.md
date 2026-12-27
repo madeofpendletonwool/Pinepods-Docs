@@ -10,7 +10,7 @@ The section then lists your feed links, each with a copy button:
 
 | Group | Feeds |
 |---|---|
-| **General Feeds** | **All Subscriptions** (every episode from every podcast you subscribe to), **Saved Episodes**, **Queue**, **Downloads**, **History** |
+| **General Feeds** | **All Subscriptions** (every episode from every podcast you subscribe to, except [hidden episodes](../Features/HidingEpisodes.md#hide-an-episode) and podcasts with **Show in Feed** off), **Saved Episodes**, **Queue**, **Downloads**, **History** |
 | **Playlist Feeds** | one per [playlist](../Features/smart-playlists.md) |
 | **Collection Feeds** | one per [collection](../Features/Collections.md) |
 

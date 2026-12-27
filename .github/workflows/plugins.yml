@@ -1,0 +1,45 @@
+name: Plugins
+
+# Entries come from strangers. This runs without secrets and with read access only, so keep it on
+# pull_request: pull_request_target would run their files with the repository's own rights.
+on:
+  pull_request:
+    paths:
+      - "plugins/**"
+      - "src/plugin-store/**"
+      - "src/components/PluginStore/**"
+      - "src/pages/plugins/**"
+      - ".github/workflows/plugins.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plugins-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "20" # matches the Dockerfile
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Check the entries
+        run: npm run check-plugins
+
+      - name: Test the store's own code
+        run: npm run test-plugins
+
+      - name: Build the site
+        run: npm run build

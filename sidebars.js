@@ -64,6 +64,8 @@ module.exports = {
         'Features/YouTube',
         'Features/LocalPodcasts',
         'Features/Favorites',
+        'Features/ListeningNotes',
+        'Features/Clips',
         'Features/SharedLinks',
         'Features/Statistics',
         'Features/CustomThemes',

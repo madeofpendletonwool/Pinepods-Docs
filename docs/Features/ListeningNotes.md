@@ -8,7 +8,9 @@ Keep track of the moments worth coming back to. There are three kinds of note, a
 | **Highlight** | A stretch of an episode, from a start to an end | Optional |
 | **Note** | A whole episode or a whole podcast | Required |
 
-They work on podcast episodes and YouTube videos. Notes belong to your account, are the same on every device, and aren't shown to other users or included in shared links. Admins can read them in the database and in server backups, like everything else on the server.
+They work on podcast episodes and YouTube videos. Notes belong to your account, are the same on every device, and aren't shown to other users or included in shared links. Only a highlight you make a clip and share can be heard by others, without its text. Admins can read them in the database and in server backups, like everything else on the server.
+
+To share a moment with somebody, make a highlight a [clip](./Clips.md).
 
 These are separate from an episode's published show notes, and from [Collections](./Collections.md), which group whole episodes.
 
@@ -63,11 +65,11 @@ A highlight can be saved as an MP3: the download button beside it on the web, **
 
 - A highlight can be up to **10 minutes** long.
 - The server uses its own [download](./Downloads.md) of the episode when there is one, from you or another user. Otherwise it fetches the whole episode from the podcast's host first, which can take a while. YouTube videos need a server download.
-- The clip is made when you ask for it and isn't kept on the server. Two are made at a time; others wait briefly, then get a message to try again.
+- The audio is made when you ask for it and isn't kept on the server, except for [clips](./Clips.md). Two are made at a time; others wait briefly, then get a message to try again.
 - Behind your own reverse proxy, allow at least 5 minutes for a response (`proxy_read_timeout 300s;` in nginx), or fetching a long episode can be cut off.
 
 :::note Ads can shift the audio
-Many podcasts insert ads when an episode is fetched, and each fetch can get different ones. When the server has no download, the audio it fetches may not line up with what you heard, and the clip can start early or late by the length of the ads. The same applies to a server download made at another time than the copy you listened to. For exact clips, download the episode to the server first and play that copy.
+Many podcasts insert ads when an episode is fetched, and each fetch can get different ones. When the server has no download, the audio it fetches may not line up with what you heard, and the highlight can start early or late by the length of the ads. The same applies to a server download made at another time than the copy you listened to. For exact times, download the episode to the server first and play that copy.
 :::
 
 ## API

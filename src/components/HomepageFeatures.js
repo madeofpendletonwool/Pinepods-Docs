@@ -416,11 +416,12 @@ const ScreenshotsSection = () => {
 
 const PluginsSection = () => {
   const animRef = useScrollAnimation();
-  const { needs } = usePluginData('plugin-store');
+  const { needs, released } = usePluginData('plugin-store');
 
   return (
     <section className={styles.pluginsSection} ref={animRef}>
       <div className="container">
+        {!released && <p className={styles.pluginsSoon}>Coming soon</p>}
         <h2 className={styles.sectionTitle}><i className="ph-fill ph-plugs-connected"></i> Add What You're Missing</h2>
         <p className={styles.sectionSubtitle}>
           Plugins are small programs that run next to PinePods: a speaker to play on, or a place to send

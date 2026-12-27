@@ -5,6 +5,7 @@ import Link from '@docusaurus/Link';
 import { useHistory, useLocation } from '@docusaurus/router';
 import { usePluginData } from '@docusaurus/useGlobalData';
 import { CATEGORIES } from '../../plugin-store/rules';
+import ComingSoon from './ComingSoon';
 import { Badge, Icon } from './shared';
 import styles from './styles.module.css';
 
@@ -113,7 +114,7 @@ function BuildCard() {
 }
 
 export default function StorePage({ catalog }) {
-  const { docs, needs, released } = usePluginData('plugin-store');
+  const { docs } = usePluginData('plugin-store');
   const cards = useMemo(
     () => catalog.cards.map((card, i) => ({ ...card, icon: catalog.images[`icon${i}`] })),
     [catalog],
@@ -141,6 +142,7 @@ export default function StorePage({ catalog }) {
       title="Plugins"
       description="Plugins for PinePods: speakers, automations and integrations that run next to your own server and do only what you allow.">
       <main className={styles.page}>
+        <ComingSoon />
         <header className={styles.band}>
           <div className="container">
             <h1 className={styles.bandTitle}>Plugins</h1>
@@ -156,11 +158,6 @@ export default function StorePage({ catalog }) {
                 How plugins work
               </Link>
             </div>
-            {!released && (
-              <p className={styles.bandNote}>
-                <Icon name="ph-info" /> Plugins need PinePods {needs}, which isn&apos;t released yet.
-              </p>
-            )}
           </div>
         </header>
 

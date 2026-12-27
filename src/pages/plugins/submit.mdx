@@ -8,17 +8,18 @@ wrapperClassName: plugin-guide
 import React from 'react';
 import Link from '@docusaurus/Link';
 import { CATEGORIES, LICENSES, LIMITS, PLATFORMS, SCOPES } from '../../plugin-store/rules';
-import { PluginDocs, ReleaseNote } from '../../components/PluginStore/submit';
+import ComingSoon from '../../components/PluginStore/ComingSoon';
+import { PluginDocs } from '../../components/PluginStore/submit';
 
 <nav aria-label="Breadcrumb"><Link to="/plugins">← All plugins</Link></nav>
 
 # Add your plugin
 
+<ComingSoon boxed />
+
 Anyone can add a plugin to the [store](/plugins). A plugin is a container that uses the <PluginDocs>plugin API</PluginDocs>. Its code stays in your own repository; the store only holds a folder that describes it, and you add that folder with a **pull request**: a proposal to change this site, which we look at and accept.
 
 You need a [GitHub account](https://github.com/signup). You don't need to have contributed to anything before.
-
-<ReleaseNote />
 
 ## 1. Build it from the template
 

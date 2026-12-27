@@ -5,6 +5,7 @@ import Link from '@docusaurus/Link';
 import CodeBlock from '@theme/CodeBlock';
 import { usePluginData } from '@docusaurus/useGlobalData';
 import { CATEGORIES, PLATFORMS, SCOPES } from '../../plugin-store/rules';
+import ComingSoon from './ComingSoon';
 import { Badge, Icon, REPORT_URL, formatDate } from './shared';
 import Gallery from './Gallery';
 import Readme from './Readme';
@@ -176,12 +177,13 @@ function Install({ plugin }) {
 }
 
 export default function DetailPage({ plugin }) {
-  const { docs } = usePluginData('plugin-store');
+  const { docs, released } = usePluginData('plugin-store');
   const shots = plugin.screenshots.map((shot, i) => ({ ...shot, src: plugin.images[`shot${i}`] }));
 
   return (
     <Layout title={`${plugin.name} plugin`} description={plugin.tagline}>
       <main className={clsx('plugin-page', styles.page)}>
+        <ComingSoon />
         <div className={clsx('container', styles.detail)}>
           <nav aria-label="Breadcrumb" className={styles.back}>
             <Link to="/plugins">
@@ -205,7 +207,7 @@ export default function DetailPage({ plugin }) {
             </div>
           </header>
 
-          {!plugin.released && (
+          {released && !plugin.released && (
             <p className={styles.notice}>
               <Icon name="ph-info" />
               <span>

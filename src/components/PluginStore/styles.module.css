@@ -67,19 +67,6 @@ html[data-theme='dark'] .page {
   color: rgba(255, 255, 255, 0.86);
 }
 
-.bandNote {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 1.5rem 0 0;
-  font-size: 0.95rem;
-  color: var(--pp-salmon);
-}
-
-.bandNote i {
-  font-size: 1.2rem;
-}
-
 /* ---------- Buttons ---------- */
 .buttons {
   display: flex;
@@ -511,6 +498,29 @@ html[data-theme='dark'] .badgeCommunity {
 
 .headButtons {
   flex-wrap: nowrap;
+}
+
+.soon {
+  padding: 0.8rem 0;
+  background: var(--pp-salmon);
+  color: #3a2922;
+}
+
+.soon p {
+  margin-top: 0;
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+.soon strong {
+  margin-right: 0.5rem;
+  white-space: nowrap;
+}
+
+.soonBoxed {
+  margin-bottom: 1.5rem;
+  padding: 0.8rem 1.25rem;
+  border-radius: 12px;
 }
 
 .notice {

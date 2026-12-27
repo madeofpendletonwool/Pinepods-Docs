@@ -179,7 +179,8 @@ switch. It's on by default.
   [Using an external transcription server](./Transcription.md#using-an-external-transcription-server).
 - **Transcription model** — with the AI container, pick the Whisper model. `base` is a good
   default; larger models are more accurate but slower and use more memory.
-- **Language model** — finds ads, and answers [questions and writes summaries](./AskYourLibrary.md).
+- **Language model** — finds ads, and answers [questions and writes summaries and recaps](./AskYourLibrary.md),
+  and makes [chapters](../Features/Chapters.md#make-chapters-with-ai).
   Choose the backend:
   - **Local (bundled)** — run a small quantized model *inside* the container. Select a model
     you've pulled (see next section).
@@ -199,13 +200,16 @@ shown back.
 
 ### Automatic for every podcast
 
-Two switches turn on automatic AI work for every podcast on the server, so users don't
+Three switches turn on automatic AI work for every podcast on the server, so users don't
 have to opt in podcast by podcast:
 
 - **Auto-transcribe every podcast** — new episodes of every subscribed podcast are
   transcribed.
 - **Auto-detect ads on every podcast** — every new transcript is scanned for ads. Ads are
   only found once there's a transcript, so this usually goes with the switch above.
+- **Make chapters automatically** — episodes without chapters get
+  [some](../Features/Chapters.md#make-chapters-with-ai) once they're transcribed. This covers
+  episodes transcribed in the last two days, so turning it on doesn't start on your whole library.
 
 **Which episodes**, shown with **Auto-transcribe every podcast**, picks between **Every new
 episode** and **Only episodes added to the queue**: an episode is then processed once any user
@@ -213,7 +217,7 @@ queues or plays it. This saves a lot of work on a server with many podcasts. Use
 turn on auto-transcribe for a podcast to have every new episode of it done. See
 [Only episodes in your queue](./Transcription.md#only-episodes-in-your-queue).
 
-With **Every new episode**, while a switch is on, the matching options in each podcast's
+With **Every new episode**, while one of the first two is on, the matching options in each podcast's
 settings show as on and can't be turned off there. Each run sends audio or transcript text to the backend you chose, so
 with a paid external service these can add up on a big library.
 

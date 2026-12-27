@@ -19,3 +19,9 @@ A link works for 60 days. Under **Settings → Sharing → Shared Links** you se
 
 - **Extend** adds the number of days you enter to the link's expiry.
 - **Delete** turns the link off straight away.
+
+The links of your [clips](./Clips.md) are listed below them, under **Clips**:
+
+- **Copy link** copies the address.
+- **Change expiry** sets how long the link works from today, or **No end date**. It isn't there for podcasts you've unsubscribed from.
+- **Delete** turns the link off straight away. The clip stays.

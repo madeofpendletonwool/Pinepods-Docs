@@ -22,6 +22,13 @@ The best matching moments show up under **Matches so far** while the answer is s
 
 Tap a time in the answer, or under **Where it was said**, to play the episode from there. A transcript without times still shows the words, but can't be played from.
 
+Tap the episode or the podcast to open its page. Next to each quote you can also keep it:
+
+- **Make clip** (scissors) saves that part of the episode as a [clip](../Features/Clips.md) and opens it, so you can adjust its ends, name it or share it.
+- **Add note** opens a [highlight](../Features/ListeningNotes.md) with the times filled in. Add your own words or save it as it is. A quote without times becomes a note on the whole episode, with the words in it.
+
+A button is coloured when that part already has a clip or note, and opens it. Everything you keep is also on the **Notes & clips** page.
+
 Leaving the page doesn't stop the question. The answer will be under **Earlier questions**.
 
 ### What gets searched

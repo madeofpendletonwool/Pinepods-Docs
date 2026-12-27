@@ -221,6 +221,11 @@ With **Every new episode**, while one of the first two is on, the matching optio
 settings show as on and can't be turned off there. Each run sends audio or transcript text to the backend you chose, so
 with a paid external service these can add up on a big library.
 
+### Search transcripts by meaning
+
+Off by default. Lets questions find what was said in other words. The page shows how far the index is.
+See [Search by Meaning](./SearchByMeaning.md).
+
 ### Pull a model
 
 This part only shows with the AI container connected. To run ad detection **locally**, you

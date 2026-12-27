@@ -35,7 +35,7 @@ Leaving the page doesn't stop the question. The answer will be under **Earlier q
 
 Only episodes of podcasts you follow that have a transcript: the podcast's own, an AI one, or [your upload](../Features/Transcript.md#upload-your-own). See [Searching inside transcripts](../Features/Search.md#searching-inside-transcripts) for how transcripts get there. YouTube videos aren't included.
 
-Pinepods lets the model suggest search words that fit your question, looks for those and your own words in the transcripts, and gives the model the best passages. This works by words, not meaning: if it finds nothing, ask again with words that were likely said. The answer may use nothing else. If the passages don't answer the question, it says that nothing was found, and doesn't guess.
+Pinepods lets the model suggest search words that fit your question, looks for those and your own words in the transcripts, and gives the model the best passages. Unless an admin turned on [search by meaning](./SearchByMeaning.md), this works by words: if it finds nothing, ask again with words that were likely said. The answer may use nothing else but those passages. If the passages don't answer the question, it says that nothing was found, and doesn't guess.
 
 :::warning It can be wrong
 Transcripts have mistakes and models misread them. Pinepods makes sure that every source was really given to the model, leaves out any sentence without one, and has the model compare each sentence with its source once more. That catches a lot, not everything. Small local models get things wrong more often than large ones, for example who said something. Tap the time and listen.
@@ -56,6 +56,7 @@ A summary is written once and kept. If it came from the podcast's own transcript
 - **Your questions are yours.** Other users can't see them, and Pinepods doesn't show them to admins. They're kept in your server's database, so whoever runs the server could still read them there. Questions and passages aren't written to the log.
 - **Deleting:** delete one conversation or **Delete all** on the Ask page. Answers are deleted with their questions. They're also removed with your account.
 - **Where the text goes:** with a **local** model, nothing leaves your server. With a **remote** one, your question, the last few questions and answers of the conversation, and the matching transcript passages are sent to that service. For a summary or chapters that is most of the transcript. The page says so before you ask.
+- [Search by meaning](./SearchByMeaning.md) runs in your own AI container. Your question and the transcripts don't leave the server for it.
 - A transcript you uploaded is only used for your own questions and summaries. With a remote model, its passages are sent to that service too.
 - If you unsubscribe from a podcast, older answers no longer show its episodes or quotes. The sentences of the answer itself stay until you delete the conversation.
 

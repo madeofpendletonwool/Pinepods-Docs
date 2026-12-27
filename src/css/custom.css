@@ -108,3 +108,39 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
     padding-right: 0.35rem;
   }
 }
+@media (min-width: 997px) and (max-width: 1080px) {
+  .navbar__items--right .navbar__link svg {
+    display: none;
+  }
+}
+
+/* The plugin store: readable code and links on light pages. */
+html[data-theme='light']:is(.plugin-guide, :has(.plugin-page)) {
+  --ifm-link-color: #357352;
+}
+html[data-theme='light']:is(.plugin-guide, :has(.plugin-page)) .token.comment {
+  color: #5f6470 !important;
+}
+html[data-theme='light']:is(.plugin-guide, :has(.plugin-page)) .token.atrule {
+  color: #00658a !important;
+}
+html[data-theme='light']:is(.plugin-guide, :has(.plugin-page)) .token.string {
+  color: #b8135a !important;
+}
+html[data-theme='light']:is(.plugin-guide, :has(.plugin-page)) .token:is(.boolean, .number) {
+  color: #1d706e !important;
+}
+
+/* /plugins/submit */
+.plugin-guide article nav {
+  margin-bottom: 1rem;
+}
+.plugin-guide article h2 {
+  margin-top: 2.75rem;
+}
+.plugin-guide article h3 {
+  margin-top: 2rem;
+}
+.plugin-guide article td:first-child {
+  white-space: nowrap;
+}

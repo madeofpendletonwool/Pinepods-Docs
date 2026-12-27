@@ -119,6 +119,8 @@ module.exports = {
   //   /llms-full.txt   — all docs concatenated into one Markdown file
   //   per-page .md     — clean Markdown for each doc page (generateMarkdownFiles)
   plugins: [
+    // The plugin store: /plugins and a page for each folder in plugins/.
+    require.resolve("./src/plugin-store"),
     [
       "docusaurus-plugin-llms",
       {
@@ -244,6 +246,7 @@ module.exports = {
             position: "left",
             label: "API",
           },
+          { to: "/plugins", label: "Plugins", position: "left" },
           { to: "/contact", label: "Contact", position: "left" },
           { to: "/internal-testing", label: "Beta Testing", position: "left" },
           { to: "/feedback", label: "Feedback", position: "left" },
@@ -266,6 +269,7 @@ module.exports = {
             title: "Docs",
             items: [
               { label: "Docs", to: "/docs/intro" },
+              { label: "Plugins", to: "/plugins" },
               { label: "Beta Testing", to: "/internal-testing" },
               { label: "Feedback", to: "/feedback" },
             ],
@@ -273,6 +277,7 @@ module.exports = {
           {
             title: "Community",
             items: [
+              { label: "Add a plugin", to: "/plugins/submit" },
               {
                 label: "Discord",
                 href: "https://discord.com/invite/bKzHRa4GNc",

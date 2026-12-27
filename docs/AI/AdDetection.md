@@ -75,7 +75,7 @@ the server.
 
 ## Choosing the model
 
-Set this in **Settings → AI → Ad-detection model**:
+Set this in **Settings → AI → Language model**:
 
 - **Local (bundled)** — runs entirely on your server, inside the AI container. Fully private,
   but **slow on CPU** and needs a 2–4 GB model file and matching RAM. Good default choice for

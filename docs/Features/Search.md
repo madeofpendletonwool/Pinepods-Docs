@@ -55,6 +55,8 @@ When an episode has more than one, the AI transcript is searched first, because 
 
 The mobile apps have the same switch (**Transcripts**) on their search page.
 
+If your server has a language model set up, you can also [ask a question](../AI/AskYourLibrary.md) about what was said.
+
 :::note SQLite
 On PostgreSQL and MariaDB/MySQL, transcript search uses the database's full-text index. MariaDB/MySQL skip words shorter than three letters and very common words such as "the". On SQLite it reads the transcripts directly: it's slower on big libraries, matches parts of words, and ignores case for English letters only.
 :::

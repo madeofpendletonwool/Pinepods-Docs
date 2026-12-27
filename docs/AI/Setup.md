@@ -12,7 +12,7 @@ Transcription and ad detection can both run on services you already have, with n
 
 1. Set **Transcription backend** to **OpenAI-compatible server** and fill in its **Server URL**
    and **Model** (see [Using an external transcription server](./Transcription.md#using-an-external-transcription-server)).
-2. Set **Ad-detection model** to **Remote (OpenAI-compatible)** or
+2. Set **Language model** to **Remote (OpenAI-compatible)** or
    **Remote (Anthropic-compatible)** with its URL and model (see
    [Choosing the model](./AdDetection.md#choosing-the-model)).
 3. Click **Save**.
@@ -151,7 +151,8 @@ the **AI features** switch and the parts below it:
 with the container still running. While it's off:
 
 - Users don't see AI controls: no transcribe or ad-detection buttons on episodes, no AI
-  options in podcast settings, and no **AI** category in their settings.
+  options in podcast settings, no [Ask your library](./AskYourLibrary.md), and no **AI** category in
+  their settings.
 - Nothing AI runs, including podcasts that opted into automatic transcription or ad
   detection. Their opt-in is kept and takes effect again when AI is turned back on.
 - Transcripts and ad times made earlier are kept and still used: a finished transcript can
@@ -178,7 +179,8 @@ switch. It's on by default.
   [Using an external transcription server](./Transcription.md#using-an-external-transcription-server).
 - **Transcription model** — with the AI container, pick the Whisper model. `base` is a good
   default; larger models are more accurate but slower and use more memory.
-- **Ad-detection model** — choose the backend:
+- **Language model** — finds ads, and answers [questions and writes summaries](./AskYourLibrary.md).
+  Choose the backend:
   - **Local (bundled)** — run a small quantized model *inside* the container. Select a model
     you've pulled (see next section).
   - **Remote (OpenAI-compatible)** — an [Ollama](https://ollama.com/) server or any
@@ -227,7 +229,7 @@ first pull a model file:
    - **Whisper** — pull a specific Whisper size ahead of time.
    - **Ollama** — trigger an `ollama pull` on a remote Ollama server.
 2. Click **Pull**. Progress shows in the **AI job queue** on the same page.
-3. When it finishes, select the model under **Ad-detection model → Local** and **Save**.
+3. When it finishes, select the model under **Language model → Local** and **Save**.
 
 :::note Local models are large
 A useful ad-detection model is a **2–4 GB** download and needs a similar amount of RAM to

@@ -7,17 +7,17 @@ You hold one WebSocket open and register as many devices as you like on it. You 
 ## Connecting
 
 ```
-GET /ws/api/plugin/devices
+GET /ws/api/plugin/connect
 Authorization: Bearer ppl_...
 Upgrade: websocket
 ```
 
-The token needs the `devices` scope. It only works in the `Authorization` header: a token in the address, in an `Api-Key` header or anywhere else is refused, and so are normal API keys. The devices belong to the user who made the token; there's no way to name another one.
+The token needs the `devices` scope. The same connection carries [settings and actions](./interface.md#the-socket) for plugins with the `interface` scope, and opens with either. The token only works in the `Authorization` header: a token in the address, in an `Api-Key` header or anywhere else is refused, and so are normal API keys. The devices belong to the user who made the token; there's no way to name another one.
 
 | Refused with | Because |
 |---|---|
 | `401` | The token is missing, wrong or revoked. |
-| `403` | The token doesn't have the `devices` scope, plugins are turned off, or this is a demo server. |
+| `403` | The token has neither the `devices` nor the `interface` scope, plugins are turned off, or this is a demo server. |
 
 Use `wss://` whenever the server isn't on the same machine or a network you trust: the token is sent in the clear otherwise.
 
@@ -69,6 +69,7 @@ Adds a device, or changes one you already registered. Changing it keeps what it'
 | `name` | Required. What the user sees, up to 100 characters. |
 | `device_type` | `"speaker"` (the default) or `"tv"`. |
 | `capabilities` | The [actions](#actions) this device can do. Others are dropped. The apps hide controls for what's missing, and the server refuses commands for it. |
+| `controls` | [Controls of its own](#controls), at most 12. |
 
 The answer is `registered`, with the capabilities that were kept. `relay_id` is the device's ID in the apps and in `GET /api/data/now_playing_devices`.
 
@@ -91,6 +92,7 @@ What a device is doing. Send one whenever something changes, and every 5 seconds
 | `volume_level` | 0 to 100. Without it the apps show no volume. |
 | `volume_muted` | `true` or `false`. |
 | `sleep_timer` | `{"mode":"minutes","ends_at":1766850000}` (Unix time, at most a day ahead), `{"mode":"end_of_episode"}` or `{"mode":"episodes","left":3}`. Leave it out when none is set. |
+| `controls` | The values of its [controls](#controls), by ID. |
 
 The title and artwork come from the server, so there's nowhere to send them. The episode has to be one of the user's; if it isn't, you get an `unknown_episode` error and the device is shown as idle.
 
@@ -143,6 +145,8 @@ Something was wrong with a message you sent. The connection stays open.
 |---|---|
 | `invalid_message` | Not JSON, an unknown `type`, a missing or wrong field, or a binary frame. |
 | `invalid_device` | The `device_id` or `name` of a `register` isn't allowed. |
+| `invalid_controls` | One of the `controls` of a `register` isn't allowed. `detail` says which and why. The device isn't added or changed. |
+| `missing_scope` | A message about devices without the `devices` scope. |
 | `unknown_device` | This connection hasn't registered that device. |
 | `unknown_episode` | The user has no such episode. |
 | `server_error` | The server couldn't look up the episode. Report it again. |
@@ -166,6 +170,51 @@ Something was wrong with a message you sent. The connection stays open.
 The args come from the user's app as they are. Check them before you use them.
 
 If you can't set a sleep timer or skip to the next episode, leave `sleep_timer` and `next` out of the capabilities.
+
+## Controls
+
+A device can have controls the apps don't know by themselves, such as its source, bass or night mode. Send them with `register`:
+
+```json
+{
+  "type": "register", "device_id": "kitchen", "name": "Kitchen", "capabilities": ["play", "pause"],
+  "controls": [
+    { "id": "source", "type": "select", "label": "Source", "icon": "tv", "options": [{ "value": "net", "label": "Network" }, { "value": "line", "label": "Line in" }] },
+    { "id": "night", "type": "toggle", "label": "Night mode" },
+    { "id": "bass", "type": "slider", "label": "Bass", "min": -10, "max": 10, "step": 1 },
+    { "id": "group", "type": "multi_select", "label": "Play together with", "options": [{ "value": "den", "label": "Den" }] },
+    { "id": "chime", "type": "button", "label": "Find speaker" }
+  ]
+}
+```
+
+| `type` | Needs | Value |
+|---|---|---|
+| `toggle` | | `true` or `false` |
+| `slider` | `min` and `max`; `step` is 1 if left out | A number in that range |
+| `select` | `options` | The `value` of one option |
+| `multi_select` | `options`, which may be empty | A list of the `value`s of its options |
+| `button` | | None |
+
+`icon` is optional. The [icons, and the limits](./interface.md#limits) for IDs, labels and options, are the ones for settings and actions.
+
+Every `register` replaces the controls. To add an option, register the device again; it goes on playing.
+
+Report the current values with everything else:
+
+```json
+{"type":"report","device_id":"kitchen","episode_id":0,"controls":{"source":"net","night":true,"bass":3,"group":["den"]}}
+```
+
+A value that's missing or that the control can't have is shown as unknown.
+
+When the user changes one, you get a normal `command` with the action `control`:
+
+```json
+{"type":"command","cmd_id":"5f0c...","device_id":"kitchen","action":"control","args":{"id":"bass","value":4}}
+```
+
+A button has no `value`. The server has already checked these args against the control, unlike those of other actions. Answer with a `result`, then `report` the new value: the apps show what you report. There's no need to put `control` in the capabilities.
 
 ## Staying connected
 

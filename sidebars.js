@@ -129,6 +129,7 @@ module.exports = {
         'plugins/devices',
         'plugins/playback',
         'plugins/next',
+        'plugins/interface',
       ],
     },
     {

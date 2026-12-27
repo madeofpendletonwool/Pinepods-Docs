@@ -130,6 +130,9 @@ html[data-theme='light']:is(.plugin-guide, :has(.plugin-page)) .token.string {
 html[data-theme='light']:is(.plugin-guide, :has(.plugin-page)) .token:is(.boolean, .number) {
   color: #1d706e !important;
 }
+html[data-theme='dark']:is(.plugin-guide, :has(.plugin-page)) .token.comment {
+  color: #a3adcb !important;
+}
 
 /* /plugins/submit */
 .plugin-guide article nav {

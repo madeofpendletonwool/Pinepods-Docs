@@ -75,6 +75,20 @@ auto-skip-vs-confirm setting — is **per user**. Your decisions never affect an
 the server.
 :::
 
+## YouTube videos
+
+Ad detection also works on YouTube videos, by hand or automatically through the channel's settings. You can use
+it together with [SponsorBlock](../Features/YouTube.md#skipping-sponsors-sponsorblock), which relies on people
+marking videos instead of AI:
+
+- The player skips what either of them found. When both know the same ad, it's one jump.
+- The **Detected ads** list shows both. SponsorBlock's entries are labelled **SponsorBlock** and have no
+  Confirm/Deny buttons: they follow the categories you picked in your SponsorBlock settings.
+- If you **Deny** an ad that AI found, SponsorBlock doesn't skip that part either.
+- Neither needs the other. With SponsorBlock off you still get the ads AI found, and the other way round.
+
+SponsorBlock is quick and exact for popular channels. AI fills in for videos nobody has marked.
+
 ## Choosing the model
 
 Set this in **Settings → AI → Language model**:

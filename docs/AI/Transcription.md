@@ -1,6 +1,6 @@
 # AI Transcription
 
-Pinepods can generate a **timecoded transcript** for any episode with Whisper
+Pinepods can generate a **timecoded transcript** for any episode or YouTube video with Whisper
 speech-to-text, run in the [AI container](./Setup.md) or on an external transcription
 server. This is separate from **built-in** transcripts that some podcasts publish in their
 feed — both show up in the same place.
@@ -70,6 +70,17 @@ then left alone until one of them is queued.
 
 If two users want different things for the same podcast, an episode is processed as soon as
 either setting asks for it.
+
+### YouTube videos
+
+Videos work like episodes: **Generate with AI** on the video's page, and **Auto-transcribe new episodes** in
+the channel's settings. Pinepods uses the audio it already keeps for playing the video, and fetches it from
+YouTube when it isn't there.
+
+- The videos a channel has when you subscribe aren't transcribed automatically, only those that come out later.
+- If several people on your server follow the channel, a video is transcribed once and they all get the result.
+- Transcripts of videos aren't part of [search](../Features/Search.md#searching-inside-transcripts) or
+  [Ask your library](./AskYourLibrary.md) yet.
 
 ## Reading the transcript
 

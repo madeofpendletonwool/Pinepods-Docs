@@ -2,7 +2,7 @@
 
 Pinepods shows who's on a podcast and on each episode, and lets you follow a person across every show they appear on.
 
-![People Podcast;](/img/people.png)
+![A podcast's page with its hosts and guests](/img/screenshots/podcast-page.webp)
 
 ## Where the names come from
 
@@ -12,7 +12,7 @@ Pinepods shows who's on a podcast and on each episode, and lets you follow a per
 
 A podcast's page shows its hosts ("Hosted by"); an episode's page shows the people on that episode, including **Guests**.
 
-![Guest Podcast;](/img/peopleepisode.png)
+![The In This Episode tab on an episode page](/img/screenshots/episode-people.webp)
 
 ## Adding people
 

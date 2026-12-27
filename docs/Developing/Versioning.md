@@ -32,13 +32,13 @@ of the docs.
 
 ## Cutting a new version at release time
 
-When PinePods ships a new release (e.g. `0.9.1`):
+When PinePods ships a new release (e.g. `0.9.4`):
 
 1. Make sure `docs/` reflects the docs for that release.
 2. Cut the version:
 
    ```bash
-   npm run docusaurus docs:version 0.9.1
+   npm run docusaurus docs:version 0.9.4
    ```
 
 3. Update the current-version label in `docusaurus.config.js` to the next
@@ -47,15 +47,15 @@ When PinePods ships a new release (e.g. `0.9.1`):
    ```js
    versions: {
      current: {
-       label: "0.9.2 (Next 🚧)",
+       label: "0.9.5 (Next 🚧)",
        path: "next",
        banner: "unreleased",
      },
    },
    ```
 
-4. Commit the generated files — `versioned_docs/version-0.9.1/`,
-   `versioned_sidebars/version-0.9.1-sidebars.json`, and the updated
+4. Commit the generated files — `versioned_docs/version-0.9.4/`,
+   `versioned_sidebars/version-0.9.4-sidebars.json`, and the updated
    `versions.json` — along with the config change.
 5. Check the redirects in `docusaurus.config.js`. Pages renamed or merged while a
    version was "Next" only have redirects under `/docs/next/…`, because the old
@@ -63,8 +63,8 @@ When PinePods ships a new release (e.g. `0.9.1`):
    add the same redirects without `/next` so old `/docs/…` links keep working.
 6. Rebuild and deploy the Docker image as usual.
 
-After this, `versions.json` becomes `["0.9.1", "0.9.0"]`: `0.9.1` automatically
-becomes the default, `0.9.0` drops down the dropdown with an "old version" banner,
+After this, `versions.json` starts with `"0.9.4", "0.9.3"`: `0.9.4` automatically
+becomes the default, `0.9.3` drops down the dropdown with an "old version" banner,
 and `docs/` continues as the next unreleased set.
 
 :::tip

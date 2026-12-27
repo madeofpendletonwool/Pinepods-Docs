@@ -52,7 +52,7 @@ RUSTFLAGS="--cfg=web_sys_unstable_apis --cfg getrandom_backend=\"wasm_js\"" trun
 
 It's served at [localhost:8080](http://localhost:8080/) and rebuilds when you save a file. Click **Connect to Different Server** on the sign-in page and enter your server's address (`http://localhost:8040`):
 
-![Connect Different Server Button](/img/diff-serv.png)
+![The Connect to Different Server button](/img/screenshots/different-server.webp)
 
 The browser and the desktop app run the same build. Desktop-only features check `crate::desktop::is_desktop()` at runtime, so `cargo check --target wasm32-unknown-unknown` covers them. The `server_build` feature no longer changes anything and is kept so existing build commands keep working.
 

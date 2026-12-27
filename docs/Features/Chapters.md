@@ -1,12 +1,12 @@
 # Chapters
 
-Pinepods supports Chapters as defined by the PodcastIndex Namespace. You won't need to do anything special to take advantage of this really helpful feature. Any podcast episode that you play through podcast will automatically pick up the chapters in the player as seen below:
+When an episode has chapters, Pinepods shows them by itself; there's nothing to turn on. An episode's page has a **Chapters** tab. Click a chapter to play from there.
 
-![Chapters Button](/img/chapters.png)
+![The Chapters tab on an episode page](/img/screenshots/episode-chapters.webp)
 
-Clicking the button will show you all the episode chapters. You can click them to skip ahead to a chapter in the episode from there
+While the episode plays, the progress bar has a notch for each chapter, and the **Chapters** button in the full-screen player lists them.
 
-![Chapters Display](/img/chapter-show.png)
+![Chapters in the full-screen player](/img/screenshots/player-chapters.webp)
 
 ## On the episode page
 

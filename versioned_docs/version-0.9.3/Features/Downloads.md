@@ -5,7 +5,7 @@ Pinepods has two kinds of downloads:
 - **Server downloads** are saved on your Pinepods server. Every app plays them from there, and they keep working if the podcast later removes the episode.
 - **Device downloads** are saved on your phone (mobile apps) or computer (desktop app) for listening offline.
 
-![The PinePods downloads page](/img/screenshots/downloadspage.png)
+![The Downloads page](/img/screenshots/downloads.webp)
 
 ## Server downloads
 

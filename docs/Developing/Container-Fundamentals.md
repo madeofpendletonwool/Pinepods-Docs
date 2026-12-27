@@ -168,7 +168,7 @@ The image is built in several stages and assembled into a small Alpine final ima
      trunk build --features server_build --release
    ```
    Output (`/app/dist`) is copied to `/var/www/html`.
-2. **db-setup (python:3.14-alpine)** — PyInstaller compiles `setup_database_new.py`
+2. **python-builder (alpine, with Python from uv)** — PyInstaller compiles `setup_database_new.py`
    (plus `database_functions/`) into the standalone `pinepods-db-setup` binary.
 3. **rust-api (rust:alpine)** — `cargo build --release` produces the statically linked
    `pinepods-api` binary.

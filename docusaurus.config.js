@@ -164,6 +164,8 @@ module.exports = {
             ],
             to: "/docs/intro",
           },
+          // The beta program ended; the apps are in the stores.
+          { from: "/internal-testing", to: "/docs/tutorial-basics/clients" },
           // Pages renamed or merged in 0.9.1: the default /docs/ paths (0.9.0
           // URLs) and the /docs/next/ paths that existed before the rename.
           {
@@ -256,7 +258,6 @@ module.exports = {
           },
           { to: "/plugins", label: "Plugins", position: "left" },
           { to: "/contact", label: "Contact", position: "left" },
-          { to: "/internal-testing", label: "Beta Testing", position: "left" },
           { to: "/feedback", label: "Feedback", position: "left" },
           {
             href: "https://discord.com/invite/bKzHRa4GNc",
@@ -278,7 +279,6 @@ module.exports = {
             items: [
               { label: "Docs", to: "/docs/intro" },
               { label: "Plugins", to: "/plugins" },
-              { label: "Beta Testing", to: "/internal-testing" },
               { label: "Feedback", to: "/feedback" },
             ],
           },

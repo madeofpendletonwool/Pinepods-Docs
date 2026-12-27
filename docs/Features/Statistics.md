@@ -2,7 +2,7 @@
 
 Each user has a statistics page. To open it, click your avatar at the top of the sidebar on the web, or tap your avatar in the mobile app. It only shows your own listening.
 
-![The PinePods user statistics dashboard](/img/screenshots/userstats.png)
+![The statistics page](/img/screenshots/statistics.webp)
 
 The top of the page shows your name, when you started (your account's creation date), your **Listening Style** and your total **Time Listened**.
 
@@ -13,6 +13,8 @@ Below that, pick **All time**, a year, or a month of that year. Only years and m
 Periods come from the [listening record](ListeningProgress.md#listening-time), which starts when your server is updated to a version that keeps it. A period from before then shows only what was recorded, with a note saying when the record starts; **All time** also counts the per-episode history from before then.
 
 ## Rewind
+
+![Your top podcasts in a yearly Rewind](/img/screenshots/rewind.webp)
 
 **Rewind** plays back a month or a year of your listening as a story, one full-screen slide after another. You can play one whenever you like, as often as you like; nothing is held back until the period ends. The **Rewind** banner near the top of the page offers the latest year and the last two months you listened in. When you pick a year or a month below it, **Play Rewind** sits beside the period's name.
 

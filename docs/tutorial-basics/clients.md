@@ -5,13 +5,13 @@
 [![Docker Container Build](https://github.com/madeofpendletonwool/PinePods/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/madeofpendletonwool/PinePods/actions)
 [![GitHub Release](https://img.shields.io/github/v/release/madeofpendletonwool/pinepods)](https://github.com/madeofpendletonwool/PinePods/releases)
 
-*Client* in Pinepods refers to an external app that connects to your Pinepods server. The server being hosted via Docker and the client installed generally as an app on your device locally. In fact when you setup Pinepods via docker it technically comes pre-setup with a client. Which is the web version. This page is details on installing clients besides the web version should you choose to. (The mobile apps are HIGHLY recommended if you listen to podcasts on the go)
+A *client* is an app that connects to your Pinepods server. The server comes with one built in, the web app, so you only need this page if you want an app on your computer or phone too. The mobile apps are highly recommended if you listen on the go.
 
 There are Pinepods apps for Linux (deb, rpm, AppImage, Flatpak, AUR), Windows, macOS, Android and iOS, plus Firewood for the terminal. Mobile setup is covered in [Setting Up the Mobile App](../Mobile/SettingUpMobileApp.md).
 
 ### Desktop apps :computer:
 
-The desktop apps for Linux, Windows and macOS are on the [releases page](https://github.com/madeofpendletonwool/PinePods/releases/latest). For 0.9.0 these are:
+The desktop apps for Linux, Windows and macOS are on the [releases page](https://github.com/madeofpendletonwool/PinePods/releases/latest). Each release has:
 
 | Platform | Files |
 |---|---|
@@ -74,7 +74,7 @@ When reporting a problem with the desktop app, attach its log, `Pinepods.log`:
 
 ### Android Install :iphone:
 
-The native Android app is available now, with Android Auto support!
+The Android app supports Android Auto and has a home screen widget.
 
 - ▶️ [Google Play Store](https://play.google.com/store/apps/details?id=com.gooseberrydevelopment.pinepods) — the easiest way to install and stay updated
 - 📱 [IzzyOnDroid](https://apt.izzysoft.de/fdroid/index/apk/com.gooseberrydevelopment.pinepods) — install and update through the IzzyOnDroid F-Droid repo
@@ -83,9 +83,7 @@ The native Android app is available now, with Android Auto support!
 
 ### iOS Install :iphone:
 
-The native iOS app is on the [App Store](https://apps.apple.com/us/app/pinepods/id6751441116), with CarPlay support!
-
-Search for "Pinepods" in the App Store or use the link above to install.
+The native iOS app is on the [App Store](https://apps.apple.com/us/app/pinepods/id6751441116), with CarPlay support. Search for "Pinepods" there or use the link.
 
 ### Firewood (terminal) :computer:
 

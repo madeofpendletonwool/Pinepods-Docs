@@ -1,22 +1,33 @@
 
 # Getting Started
 
-PinePods is a Rust based podcast management system that manages podcasts with multi-user support and relies on a central database with clients to connect to it. It's browser based and your podcasts and settings follow you from device to device due to everything being stored on the server. You can subscribe to podcasts and even hosts for podcasts with the help of the PodPeopleDB. It works on mobile devices and can also sync with a Nextcloud server or gpodder compatible sync server so you can use external apps like Antennapod as well!
+Pinepods is a self-hosted podcast server, written in Rust. You run one server, everyone in your household gets an account on it, and subscriptions, progress, queue, downloads and settings follow each person between the web, desktop, phone, car and terminal. Everything is kept in your own database.
 
-![The PinePods home dashboard](/img/screenshots/homepage.png)
+![The Pinepods home page: continue listening, this week's listening and recent episodes](/img/screenshots/homepage.webp)
 
 ## Features
 
-Pinepods is a complete podcast management system and allows you to play, download, and keep track of podcasts you (or any of your users) enjoy. It allows for searching and subscribing to hosts and podcasts using The Podcast Index or Itunes and provides a modern looking UI to browse through shows and episodes. In addition, Pinepods provides simple user management and can be used by multiple users at once using a browser or app version. Everything is saved into a database (SQLite, PostgreSQL or MySQL/MariaDB) including user settings, podcasts and episodes. It's fully self-hosted, open-sourced, and I provide an option to use a hosted search API or you can also get one from the Podcast Index and use your own. There's even many different themes to choose from! Everything is fully dockerized and I provide a simple guide found below explaining how to install and run Pinepods on your own system.
+- **Play anywhere:** apps for the [web, Linux, Windows, macOS, Android and iOS](./tutorial-basics/clients.md), with [CarPlay](./Mobile/CarPlay.md) and [Android Auto](./Mobile/AndroidAuto.md), and [Firewood](./Firewood%20CLI/UsingPinepodsFirewood.md) for the terminal. You can send playback from one [device](./Features/RemoteDevices.md) to another, including speakers and TVs.
+- **Audio, [video](./Features/Video.md) and [YouTube channels](./Features/YouTube.md)**, with [chapters](./Features/Chapters.md), [transcripts](./Features/Transcript.md), silence trimming and per-podcast speed and skips.
+- **Keep on top of new episodes:** a [feed](./tutorial-basics/browsing-podcasts.md) of everything, an [Inbox with labels](./Features/Inbox.md), a [queue](./Features/Queue.md) shared by all your devices, [smart playlists](./Features/smart-playlists.md) and [collections](./Features/Collections.md).
+- **Find things:** search the Podcast Index, iTunes and YouTube, browse **Discover**, search [your own library and inside transcripts](./Features/Search.md), and follow [hosts and guests](./Features/Person.md) across shows. You can also [listen without subscribing](./Features/ListenWithoutSubscribing.md).
+- **Notes and clips:** mark moments, highlight the transcript, and share an audio or video [clip](./Features/Clips.md) of the best part. See [Listening Notes](./Features/ListeningNotes.md).
+- **See your listening:** detailed [statistics](./Features/Statistics.md) and **Rewind**, a story of your month or year.
+- **Keep your files:** [server downloads](./Features/Downloads.md), [auto-download](./Features/AutoDownload.md) and [local podcasts](./Features/LocalPodcasts.md) from a folder of audio.
+- **Work with other apps:** a built-in [gpodder sync server](./tutorial-extras/gpodder-sync.md) for AntennaPod and others, sync with Nextcloud or another gpodder server, [OPML](./tutorial-basics/Importing-Exporting.md), [RSS feeds](./tutorial-extras/RSSFeeds.md) of your library and an [API](./API/api_intro.md).
+- **Optional [AI](./AI/Overview.md)**, run on your own hardware or a service you choose: transcripts, ad skipping, chapters, summaries and questions about what was said. It's off until you set it up.
+- **Run it your way:** one container with SQLite, or PostgreSQL / MySQL / MariaDB with Valkey. [Several users](./tutorial-basics/user-management.md), [OIDC/SSO](./tutorial-extras/OIDC-setup.md), [MFA](./tutorial-basics/SettingUpMFA.md), scheduled [backups](./tutorial-basics/Backup-Restore.md), 25 [themes](./tutorial-basics/Theming.md) plus your own, and 39 languages.
+
+Podcast search uses a hosted search service by default. You can [run your own](./API/search_api.md) or turn it off.
 
 ## Try it out! :zap:
 
-I maintain an instance of Pinepods that's publicly accessible for testing over at [try.pinepods.online](https://try.pinepods.online). Feel free to make an account there and try it out before making your own server instance. This is not intended as a permanant method of using Pinepods and it's expected you run your own server so accounts will often be deleted from there.
+There's a public demo at [try.pinepods.online](https://try.pinepods.online). Press **Try the demo** to get your own temporary account, already subscribed to a few podcasts. It's deleted after two hours, and downloads, admin settings and some other features are turned off.
 
 
-## Installing :runner:
+## Installing 🏃
 
-There's potentially a few steps to getting Pinepods fully installed. After you get your server up and running fully you can also install the client editions of your choice. The server install of Pinepods runs a server and a browser client over a port of your choice in order to be accessible on the web. With the client installs you simply give the client your server url to connect to the database and then sign in.
+Install the server first. It includes the web app, so you can start listening in a browser right away. Then add the desktop and mobile apps you want and sign in to them with your server's address.
 
 ### Server Installation :floppy_disk:
 
@@ -256,8 +267,6 @@ For the production compose files, change at least these to your own values.
       DB_NAME: pinepods_database
 ```
 
-Most of those are pretty obvious, but let's break a couple of them down.
-
 Every variable Pinepods reads, including optional ones such as `PINEPODS_SYNC_CRON`, `PINEPODS_PUBLIC_URL` and `DB_WAIT_TIMEOUT`, is listed with its default on the [Environment Variables](./tutorial-basics/environment-variables.md) page.
 
 #### Admin User Info
@@ -279,7 +288,7 @@ Above is an api that I maintain. I do not guarantee 100% uptime on this api thou
 
 #### Timezone Configuration
 
-PinePods supports displaying timestamps in your local timezone instead of UTC. This helps improve readability and prevents confusion when viewing timestamps such as "last sync" times in the gpodder API. Note that this configuration is specifically for logs. Each user sets their own timezone settings on first login. That is seperate from this server timezone config.
+PinePods supports displaying timestamps in your local timezone instead of UTC. This helps improve readability and prevents confusion when viewing timestamps such as "last sync" times in the gpodder API. Note that this configuration is specifically for logs. Each user sets their own timezone settings on first login. That is separate from this server timezone config.
 
 ##### Setting the Timezone
 
@@ -344,13 +353,13 @@ macOS uses a different timezone file format than Linux. You must use the TZ envi
 
 #### Start it up!
 
-Either way, once you have everything all setup and your compose file created go ahead and run
+Once your compose file is ready, start everything:
 
-```
-sudo docker-compose up
+```bash
+sudo docker compose up -d
 ```
 
-To pull the container images and get started. Once fully started up you'll be able to access pinepods at the port you configured and you'll be able to start connecting clients as well.
+Docker pulls the images and starts them in the background. Then open Pinepods at the port you configured (`http://localhost:8040` above), create the admin account if you didn't set one, and [connect your apps](./tutorial-basics/clients.md). `sudo docker compose logs -f pinepods` shows the log if something doesn't come up.
 
 
 ### Helm Deployment
@@ -508,49 +517,20 @@ helm install pinepods pinepods/pinepods -f my-values.yaml --namespace pinepods-n
 ```
 This deploys Pinepods on your Kubernetes cluster with a bundled PostgreSQL database. To use MariaDB or MySQL instead, run it yourself and point `externalDatabase` at it with `type: mariadb` (or `mysql`). Pinepods is reached through the ingress you configured; the service itself is `ClusterIP` by default.
 
-Check out the Tutorials on the documentation site for more information on how to do basic things.
-
-[Tutorial: Signing in & the home screen](/docs/tutorial-basics/sign-in-homescreen)
+Next: [Signing In and the Home Page](./tutorial-basics/sign-in-homescreen.md).
 
 ## Client Installs
 
 Besides the web app your server serves, there are apps for Linux, Windows, macOS, Android and iOS, and Firewood for the terminal. See [Using Clients in Pinepods](./tutorial-basics/clients.md) for downloads and install steps. In every app you sign in with your server's address (the URL you open Pinepods at in a browser), your username and your password.
 
-## PodPeople DB
+## PodPeopleDB
 
-Podpeople DB is a project that I maintain and also develop. Podpeople DB is a way to suppliment Person tags for podcasts that don't support them by default. This allows the community to maintain hosts and follow them to all podcasts! I maintain an instance of Podpeople DB at podpeopledb.com. Otherwise, it's an open source project and you can maintain and instance of your own if you prefer. For information on that go [here](https://podpeopledb.com/docs/self-host). You can download the database yourself and maintain your own instance. If you do decide to go this route please still add any hosts for your favorite podcasts at the instance hosted at podpeopledb.com. The community will thank you!
+[PodPeopleDB](https://podpeopledb.com) is a community database of podcast hosts and guests, for the many podcasts whose feeds don't list them. Pinepods uses it so you can follow a person to every show they appear on. It's open source ([repository](https://github.com/madeofpendletonwool/podpeople-db)) and you can [host it yourself](https://podpeopledb.com/docs/self-host); if you do, please still add your favorite hosts at podpeopledb.com so everyone benefits.
 
-For additional info on Podpeople DB check out [the docs](https://podpeopledb.com/docs/what-is-this-for).
+See [PodPeopleDB](./tutorial-extras/podpeopledb.md) for how it fits in, [its own docs](https://podpeopledb.com/docs/what-is-this-for), and the [blog post](https://www.pinepods.online/blog) on why it exists.
 
-Additionally, I've written [a blog](https://www.pinepods.online/blog) post discussing the rational around it's creation.
+## Supported Hardware
 
-Finally, you can check out the Repo for it [here!](https://github.com/madeofpendletonwool/podpeople-db)
+The server image is built for 64-bit x86 and 64-bit ARM, and Docker picks the right one by itself. It runs well on a Raspberry Pi, which needs a 64-bit OS.
 
-## Pinepods Firewood
-
-A CLI-only client that lets you enjoy your podcasts from the comfort of the terminal
-has had its first release! Check out [Pinepods Firewood!](https://github.com/madeofpendletonwool/pinepods-firewood)
-
-## Platform Availability
-
-PinePods is available on **Windows, Linux, macOS, web, Android, and iOS** — all shipped
-and working today. The desktop clients are built with Tauri, while the mobile apps
-(Android and iOS) are native Flutter apps with native audio layers, CarPlay, and
-Android Auto support.
-
-PinePods also runs a **built-in gpodder-compatible sync server**, so you can keep using
-external apps like AntennaPod and have them stay in sync with PinePods automatically —
-no separate sync server required. If you'd prefer an external sync server, OpodSync and
-the Nextcloud gpodder sync app both work great too.
-
-[OpodSync](https://github.com/kd2org/opodsync)
-
-[Nextcloud Podcast Sync App](https://apps.nextcloud.com/apps/gpoddersync)
-
-ARM devices are also supported including raspberry pis. The app is shockingly performant on a raspberry pi as well. The only limitation is that a 64bit OS is required on an arm device. Setup is exactly the same, just use the latest tag and docker will auto pull the arm version.
-
-
-#### Runners
-
-Arm Images made possible by Runs-On:
-https://runs-on.com
+ARM images are made possible by [Runs-On](https://runs-on.com).

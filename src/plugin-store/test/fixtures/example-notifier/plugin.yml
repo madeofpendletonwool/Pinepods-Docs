@@ -1,0 +1,18 @@
+id: example-notifier
+name: Example Notifier
+tagline: A made-up plugin that would tell you about new episodes somewhere else.
+category: notifications
+author: {name: Another Author, github: another-author}
+repository: https://codeberg.org/another-author/example-notifier
+license: AGPL-3.0-or-later
+version: 0.3.1
+min_pinepods: 0.9.4
+image: codeberg.org/another-author/example-notifier:v0.3.1-alpine
+platforms: [linux/amd64]
+scopes: [interface]
+scope_reasons: {interface: "Adds an action to episodes, and its settings"}
+network: "Sends the title and address of an episode to the service you choose."
+compose_extra: {ports: ["8099:8080"]}
+screenshots: [{file: message.webp, alt: "A message about an episode"}]
+added: 2026-12-01
+updated: 2026-12-01

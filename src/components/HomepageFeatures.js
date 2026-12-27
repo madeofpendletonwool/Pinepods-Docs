@@ -1,5 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import clsx from 'clsx';
+import Link from '@docusaurus/Link';
+import { usePluginData } from '@docusaurus/useGlobalData';
 import styles from './HomepageFeatures.module.css';
 
 // Hook for scroll-triggered animations
@@ -412,6 +414,33 @@ const ScreenshotsSection = () => {
   );
 };
 
+const PluginsSection = () => {
+  const animRef = useScrollAnimation();
+  const { needs, released } = usePluginData('plugin-store');
+
+  return (
+    <section className={styles.pluginsSection} ref={animRef}>
+      <div className="container">
+        {!released && <p className={styles.pluginsSoon}>Coming soon</p>}
+        <h2 className={styles.sectionTitle}><i className="ph-fill ph-plugs-connected"></i> Add What You're Missing</h2>
+        <p className={styles.sectionSubtitle}>
+          Plugins are small programs that run next to PinePods: a speaker to play on, or a place to send
+          an episode. Each one can do only what you allow.
+        </p>
+        <div className={styles.ctaButtons}>
+          <Link to="/plugins" className={styles.pluginsButton}>
+            Browse plugins
+          </Link>
+          <Link to="/plugins/submit" className={styles.pluginsButtonSecondary}>
+            Build your own
+          </Link>
+        </div>
+        <p className={styles.pluginsNote}>Needs PinePods {needs} or newer.</p>
+      </div>
+    </section>
+  );
+};
+
 const CTASection = () => {
   const animRef = useScrollAnimation();
   
@@ -445,6 +474,7 @@ export default function HomepageFeatures() {
       <AppsSection />
       <FeaturesGrid />
       <ScreenshotsSection />
+      <PluginsSection />
       <CTASection />
     </>
   );

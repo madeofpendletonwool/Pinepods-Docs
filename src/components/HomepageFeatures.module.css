@@ -18,6 +18,7 @@
 .appsSection,
 .featuresGrid,
 .screenshotsSection,
+.pluginsSection,
 .ctaSection {
   padding: 5.5rem 0;
   position: relative;
@@ -34,6 +35,7 @@
 .appsSection.animate,
 .featuresGrid.animate,
 .screenshotsSection.animate,
+.pluginsSection.animate,
 .ctaSection.animate {
   opacity: 1;
   transform: translateY(0);
@@ -54,7 +56,8 @@
 
 .whatIsSection,
 .deploymentSection,
-.featuresGrid {
+.featuresGrid,
+.pluginsSection {
   background: #f7f6f2;
   color: #2b2f3a;
 }
@@ -71,6 +74,7 @@
 .appsSection::before,
 .featuresGrid::before,
 .screenshotsSection::before,
+.pluginsSection::before,
 .ctaSection::before {
   content: '';
   position: absolute;
@@ -101,7 +105,8 @@
 
 .featuresGrid .sectionTitle i,
 .whatIsSection .sectionTitle i,
-.deploymentSection .sectionTitle i {
+.deploymentSection .sectionTitle i,
+.pluginsSection .sectionTitle i {
   color: var(--pp-pine-500);
 }
 
@@ -469,6 +474,59 @@
   line-height: 1.55;
 }
 
+/* ---------- Plugins ---------- */
+.pluginsButton,
+.pluginsButtonSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 2rem;
+  border: 1px solid var(--pp-pine-700);
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: background 0.25s var(--pp-ease-out);
+}
+
+.pluginsButton,
+.pluginsButton:hover {
+  background: var(--pp-pine-700);
+  color: #fff;
+  text-decoration: none;
+}
+
+.pluginsButton:hover {
+  background: #1f4732;
+}
+
+.pluginsButtonSecondary,
+.pluginsButtonSecondary:hover {
+  background: #fff;
+  color: var(--pp-pine-700);
+  text-decoration: none;
+}
+
+.pluginsButtonSecondary:hover {
+  background: var(--pp-pine-50);
+}
+
+.pluginsSoon {
+  width: fit-content;
+  margin: 0 auto 1.25rem;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background: var(--pp-salmon);
+  color: #3a2922;
+  font-weight: 600;
+}
+
+.pluginsNote {
+  margin: 1.5rem 0 0;
+  font-size: 0.95rem;
+  color: #5a606e;
+}
+
 /* ---------- CTA ---------- */
 .ctaContent h2 {
   font-family: var(--pp-font-display);
@@ -550,6 +608,7 @@
   .appsSection,
   .featuresGrid,
   .screenshotsSection,
+  .pluginsSection,
   .ctaSection {
     padding: 4rem 0;
   }

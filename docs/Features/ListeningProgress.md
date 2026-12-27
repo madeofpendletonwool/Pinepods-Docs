@@ -22,6 +22,8 @@ While an episode plays, its position is saved every 30 seconds. It is also saved
 
 Nothing is sent while playback is paused.
 
+In the mobile apps this works the same with the screen off: after a pause the app keeps the phone awake for up to 20 seconds so the position reaches the server.
+
 If the connection to the episode drops in the web or desktop app, the player tries to continue from the same place, a few times over about half a minute. If it can't, playback pauses; press play to try again.
 
 If the server can't be reached, progress is kept on the device and sent when it can be. Listening done offline hours ago doesn't overwrite something you have done on another device since: it is recorded as of the time you listened. On mobile you can see what is waiting in the [action queue](../Mobile/OfflineQueue.md).

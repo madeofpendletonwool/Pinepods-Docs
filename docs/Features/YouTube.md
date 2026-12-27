@@ -55,6 +55,8 @@ The setting applies to all your channels. Changed categories count from the next
 
 **What is sent.** Only your server talks to SponsorBlock, and only about videos from channels of users who turned this on. It sends the first 4 characters of a hash of the video's ID, which many videos share, and picks out the right video from the answer itself. It never sends the video's ID, anything about you, or which categories you picked, and lookups run on a schedule, not when you press play.
 
+**With AI ad detection.** Pinepods can also [find ads in videos with AI](../AI/AdDetection.md#youtube-videos), for example in ones nobody has marked yet. Both can be on at once.
+
 **For admins.** Set `SPONSORBLOCK_ENABLED=false` to turn it off for everyone, or `SPONSORBLOCK_API_URL` to use a SponsorBlock mirror. See [Environment variables](../tutorial-basics/environment-variables.md#core-application-settings).
 
 ## Downloading videos

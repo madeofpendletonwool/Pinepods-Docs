@@ -34,7 +34,7 @@ Files can be up to 5 MB, in UTF-8, UTF-16 (with a byte order mark) or Western Eu
 - Unsubscribing from the podcast deletes your uploads for it.
 - [Ad detection](../AI/AdDetection.md) doesn't use uploads. It needs the times of the AI transcript, which match your server's audio.
 
-YouTube videos can't have uploaded transcripts. The mobile app only shows the upload button when the server is new enough.
+YouTube videos can't have uploaded transcripts, but they can have [AI ones](../AI/Transcription.md#youtube-videos). The mobile app only shows the upload button when the server is new enough.
 
 ## AI-generated transcripts
 

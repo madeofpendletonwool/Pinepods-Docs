@@ -4,7 +4,7 @@ tagline: Send episodes and podcasts to your own ntfy, Discord or webhook.
 category: notifications
 author: {name: PinePods, github: madeofpendletonwool}
 repository: https://github.com/madeofpendletonwool/pinepods-plugins
-license: MIT
+license: GPL-3.0-only
 version: 1.0.0
 min_pinepods: 0.9.4
 image: ghcr.io/madeofpendletonwool/pinepods-send-to:1.0.0

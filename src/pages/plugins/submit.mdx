@@ -25,7 +25,7 @@ You need a [GitHub account](https://github.com/signup). You don't need to have c
 
 1. Open the [plugin template](https://github.com/madeofpendletonwool/pinepods-plugin-template) and choose **Use this template → Create a new repository**. Make the repository public.
 2. Change the example into what you want your plugin to do. The <PluginDocs>plugin docs</PluginDocs> describe everything a plugin can ask of PinePods.
-3. Add an open source license.
+3. Add an open source license. The template is GPLv3, so a plugin made from it is too.
 
 You don't have to use the template. Any language works, as long as the plugin:
 
@@ -81,7 +81,7 @@ tagline: One sentence that says what it does.
 category: notifications
 author: {name: Your Name, github: your-user-name}
 repository: https://github.com/your-user-name/your-plugin
-license: MIT
+license: GPL-3.0-only
 version: 1.0.0
 min_pinepods: 0.9.4
 image: ghcr.io/your-user-name/your-plugin:1.0.0
@@ -152,7 +152,7 @@ Fields marked * are needed. Anything else in the file is refused, so a typing mi
 | `category` * | One of {Object.keys(CATEGORIES).map((c, i) => <React.Fragment key={c}>{i > 0 && ', '}<code>{c}</code></React.Fragment>)}. |
 | `author` * | `name`, and `github`: your user name there, without @. |
 | `repository` * | Where the source code is, for everyone to read. |
-| `license` * | An open source license by its [SPDX id](https://spdx.org/licenses/), such as `MIT`. [All of them](#licenses) |
+| `license` * | An open source license by its [SPDX id](https://spdx.org/licenses/), such as `GPL-3.0-only`. [All of them](#licenses) |
 | `version` * | Three numbers, such as `1.0.0`. |
 | `min_pinepods` * | The oldest PinePods it works with, `0.9.4` or newer. |
 | `image` * | The full name of the image, with the version as its tag. |

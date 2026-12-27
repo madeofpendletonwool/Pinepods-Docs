@@ -140,7 +140,7 @@ function checkFields(data, id, bad) {
     const close = rules.LICENSES.filter((l) => l.toLowerCase().startsWith(data.license.toLowerCase().replace(/[^a-z0-9]*(v?)(\d)/, '-$2')));
     bad(
       'license',
-      `${show(data.license)} isn't an open source license we know by its SPDX id, such as MIT, Apache-2.0 or GPL-3.0-only.${
+      `${show(data.license)} isn't an open source license we know by its SPDX id, such as GPL-3.0-only or Apache-2.0.${
         close.length ? ` Did you mean ${close.join(' or ')}?` : ' If yours is approved by opensource.org, say so in the pull request'
       }`,
     );

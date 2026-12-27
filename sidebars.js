@@ -122,6 +122,17 @@ module.exports = {
     },
     {
       type: 'category',
+      label: 'Plugins',
+      items: [
+        'plugins/index',
+        'plugins/tokens',
+        'plugins/devices',
+        'plugins/playback',
+        'plugins/next',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Troubleshooting',
       items: [
         'Troubleshooting/CollationVersionMismatchFix',

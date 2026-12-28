@@ -52,7 +52,7 @@ The bell in the web app's top bar opens the Activity panel. The number on the be
 
 It lists:
 
-- **Tasks:** downloads, YouTube downloads, OPML imports, adding a podcast, backups and restores, sync runs and feed refreshes, with their progress. Related tasks, such as the episodes of a bulk download, are grouped.
+- **Tasks:** downloads, YouTube downloads, AI transcriptions and ad detection, OPML imports, adding a podcast, backups and restores, sync runs and feed refreshes, with their progress. Related tasks, such as the episodes of a bulk download, are grouped. Click a finished episode download, transcription or ad detection to open the episode; the AI ones open it on its **Transcript** tab.
 - **Messages** from the server, for example a podcast that has [stopped updating](../Features/feed-updates.md#feed-problems) and when it works again, or a podcast from a sync app that couldn't be added. Click a message to go to the related page.
 
 The **All**, **Active** and **Done** tabs filter the list. Finished tasks move to **Done** and stay until you clear them with **Clear completed** or their **×**. Clearing removes them on the server, so they stay gone after a reload and on your other devices. A queued AI transcription that hasn't started yet has an **×** too, which cancels it. If the server restarts while a task is queued or running, that task shows as failed ("Interrupted when the server restarted") instead of staying in the list. Dismiss a message with its **×**. Messages also expire on their own: information after a day, warnings and errors after 30 days.

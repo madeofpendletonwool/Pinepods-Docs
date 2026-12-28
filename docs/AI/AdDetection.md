@@ -35,7 +35,10 @@ model, and why you can review and correct results (below).
 ### Manually, per episode
 
 On an episode's **Transcript** tab, click **Detect ads with AI** above the transcript. The job
-runs (transcribing first if needed), and the tab shows its progress. You can leave the page. When it's
+runs (transcribing first if needed), and the tab shows its progress. You can leave the page and follow it in the
+[Activity panel](../tutorial-extras/SettingUpNotifications.md#the-activity-panel): an episode without a
+transcript shows **Step 1 of 2: Transcribing…**, then **Step 2 of 2: Detecting ads…**, and a job that has to wait
+for the model shows **Waiting for another AI job…**. When it's
 done, the detected ads appear there for review, or a message says that none were found. If it fails, the
 reason is shown with a **Try again** button.
 

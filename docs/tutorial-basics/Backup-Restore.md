@@ -2,7 +2,7 @@
 
 A backup is a full SQL dump of the Pinepods database: users, subscriptions, episodes, listening history, settings and API keys. Restoring one replaces everything on the server with what the backup contains.
 
-Both live on the **Admin** tab of **Settings**, under **Backup Server** and **Restore Server**. Only admins see them.
+Both are under **Settings → Backup & restore**. Only admins see them.
 
 Backups made on the server are written to `/opt/pinepods/backups` inside the container. Mount it so they survive the container:
 
@@ -13,7 +13,7 @@ Backups made on the server are written to `/opt/pinepods/backups` inside the con
 
 ## Scheduled backups
 
-Under **Scheduled Backups**, pick a **Schedule Time**, turn **Status** on, and set **Keep last N backups**.
+Turn on **Scheduled Backups**, then pick a **Schedule Time** and set **Keep last N backups**.
 
 | Schedule Time | Runs |
 |---|---|
@@ -29,8 +29,8 @@ Times are UTC. Each run writes `scheduled_backup_<date>_<time>.sql` to the backu
 
 ## Manual backups
 
-- **Download Backup File:** enter the database password and click **Authenticate**. The browser downloads `server_backup.sql`. A wrong password shows an "Incorrect database password" error and nothing is downloaded. On SQLite there is no database password: the button is just **Download**.
-- **Save to Backup Directory:** **Create Backup** writes `manual_backup_<date>_<time>.sql` to the backup directory, using the database credentials the container already has.
+- **Download**, beside **Existing Backups**: enter the database password and click **Download Backup File**. The browser downloads `server_backup.sql`. A wrong password shows an "Incorrect database password" error and nothing is downloaded. On SQLite there is no database password, so the download starts at once.
+- **Create Backup** writes `manual_backup_<date>_<time>.sql` to the backup directory, using the database credentials the container already has.
 
 Large databases take a few minutes. Keep the page open until it finishes.
 
@@ -42,10 +42,10 @@ Large databases take a few minutes. Keep the page open until it finishes.
 A restore deletes everything on the server and replaces it with the backup's contents.
 :::
 
-Under **Restore Server**, choose a **Restore Method**:
+Under **Restore Server**, pick where the backup is:
 
-- **Upload Backup File:** choose a `.sql` file, enter the **Database Password** (not asked on SQLite), and click **Restore Server**.
-- **Select From Server Backups:** pick a file from the backup directory and click **Restore From Selected**.
+- **Upload a file:** choose a `.sql` file, enter the **Database Password** (not asked on SQLite), and click **Restore Server**.
+- **Backup on the server:** pick a file from the backup directory and click **Restore Server**.
 
 Restoring clears all sign-in sessions, so everyone is signed out. The page shows "Server restore in progress" and reloads when it's done. Sign back in with an account from the backup.
 
@@ -70,7 +70,7 @@ A PostgreSQL or MariaDB server can move to SQLite. The old server's database is 
    docker exec pinepods pinepods-db-setup --export-sqlite /opt/pinepods/backups/sqlite_export.sql
    ```
 
-3. Start the new SQLite server (see [Getting Started](../intro.md)), create a temporary admin account, and restore `sqlite_export.sql` under **Restore Server**. Mount the same backup directory to pick it from **Select From Server Backups**, or upload it.
+3. Start the new SQLite server (see [Getting Started](../intro.md)), create a temporary admin account, and restore `sqlite_export.sql` under **Restore Server**. Mount the same backup directory to pick it from **Backup on the server**, or upload it.
 4. Sign back in with your old account. Users, subscriptions, episodes, history, playlists, settings and API keys all come across; everyone has to sign in again.
 
 Downloaded episode files aren't in the database: mount the old downloads directory on the new server too.

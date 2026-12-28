@@ -20,12 +20,12 @@ Every category has its own address (`/settings?page=playback`, for example), so 
 | **Notifications** | Push notifications through ntfy or Gotify. [Notifications](../tutorial-extras/SettingUpNotifications.md) |
 | **Podcasts & feeds** | **Add Custom Feed**: a podcast or YouTube channel by URL. [Adding a Feed by URL](./CustomFeeds.md) · **Add Local Podcast**: a folder of audio on the server. [Local Podcasts](../Features/LocalPodcasts.md) · **Feed problems**: podcasts that stopped updating. [Feed problems](../Features/feed-updates.md#feed-problems) · **Match Podcasts to Podcast Index**, below |
 | **Sync, import & export** | **Podcast Sync**: the PinePods gpodder server and external sync. [Podcast Sync](../tutorial-extras/gpodder-sync.md) · **Import Podcasts** and **Export/Backup Podcasts**: OPML. [OPML Import and Export](./Importing-Exporting.md) |
-| **Sharing** | **Enable/Disable RSS Feeds**: publish your library as RSS feeds. [RSS Feeds](../tutorial-extras/RSSFeeds.md) · **Shared Links**: episode and clip links you've shared. [Shared Episode Links](../Features/SharedLinks.md) |
+| **Sharing** | **RSS Feeds**: publish your library as RSS feeds. [RSS Feeds](../tutorial-extras/RSSFeeds.md) · **Shared Links**: episode and clip links you've shared. [Shared Episode Links](../Features/SharedLinks.md) |
 | **AI** | Shown to users only while an admin has AI features on and the AI container is connected. The status of each AI feature and the AI job queue. [AI Setup](../AI/Setup.md) |
 
 ### Match Podcasts to Podcast Index
 
-Podcasts you added by feed URL or OPML may not be linked to their [Podcast Index](https://podcastindex.org) entry. This section lists them. **Click To Search Podcast Index for Matches** looks for candidates; pick the right one and click **Match**. If nothing turns up, use **Manual Search**: **Search by Name**, or **Search By Podcast Index ID**. **Ignore** hides a podcast you don't want to match; **Restore** brings it back from **Ignored Podcasts**.
+Podcasts you added by feed URL or OPML may not be linked to their [Podcast Index](https://podcastindex.org) entry. This section lists them. Click **Match** beside one to look it up by its name and pick the right result. If nothing turns up, change the name, or enter its ID under **Search By Podcast Index ID**. **Ignore** (the crossed-out eye) hides a podcast you don't want to match; **Restore** brings it back from **Ignored Podcasts**.
 
 While any podcasts are unlinked, the web app leaves a notice in the Activity center (the bell) that opens Settings. Dismiss it and it stays hidden until the number of unlinked podcasts changes.
 

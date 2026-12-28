@@ -11,7 +11,7 @@ Push notifications are set up per user and turned on per podcast.
 
 ### 1. Set up a platform
 
-Under **Settings → Notifications**, pick a **Notification Platform** and switch on **Enable Notifications**.
+Under **Settings → Notifications**, pick **ntfy**, **Gotify** or **HTTP** and switch on **Enable Notifications**. You can use more than one; the page shows which are sending.
 
 **ntfy**
 
@@ -19,7 +19,7 @@ Under **Settings → Notifications**, pick a **Notification Platform** and switc
 |---|---|
 | **ntfy Topic** | The topic to publish to. Anyone who knows a topic on a public server can read it, so pick something hard to guess. Subscribe to the same topic in the ntfy app. |
 | **ntfy Server URL** | `https://ntfy.sh` by default, or your own ntfy server. |
-| **Authentication (Optional)** | For a protected topic: either **Username** and **Password**, or an **Access Token**. Not both. |
+| **Sign in with a username and password, or an access token** | For a protected topic: either **Username** and **Password**, or an **Access Token**. Not both. |
 
 **Gotify**
 
@@ -38,7 +38,7 @@ Under **Settings → Notifications**, pick a **Notification Platform** and switc
 
 For a Telegram bot, use `https://api.telegram.org/bot<bot token>/sendMessage` as the URL, **POST**, and `<bot token>:<chat id>` as the token; Pinepods then sends Telegram's `chat_id` and `text` instead.
 
-Click **Save Settings**, then **Send Test Notification** to check it arrives.
+Click **Save Changes**, then **Send Test Notification** to check it arrives.
 
 ### 2. Choose the podcasts
 

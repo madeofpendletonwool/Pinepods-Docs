@@ -1,6 +1,6 @@
 # Playback Settings
 
-Each user sets their playback defaults under **Settings → Playback → Playback Settings**. Each number has its own **Save** button; **Add to queue position**, **Queue new episodes of new subscriptions** and the SponsorBlock and recap settings save as soon as you change them.
+Each user sets their playback defaults under **Settings → Playback → Playback Settings**. Everything saves as soon as you change it; a number saves when you press Enter or leave its box.
 
 | Setting | Range | Default | What it does |
 |---|---|---|---|

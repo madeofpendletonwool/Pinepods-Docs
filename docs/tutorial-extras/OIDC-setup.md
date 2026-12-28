@@ -34,19 +34,19 @@ Seriously, since you're already self-hosting Pinepods you might as well self-hos
 
 6. At this point you should be left with the Name field, the scopes, button text, text color, button color, and svg options. Put in your provider for the name. If you use PocketID then enter PocketID
 
-7. For the scopes, it'll be somewhat dependant on the provider. Some providers allow you to choose scopes. Pinepods by default will have openid, email, and profile enabled by default. If you use PocketID or a similar self-hosted provider this default will probably work. If you do need to change the scopes, select the dropdown and click the ones you need.
+7. For the scopes, it'll be somewhat dependant on the provider. Some providers allow you to choose scopes. Pinepods by default will have openid, email, and profile enabled by default. If you use PocketID or a similar self-hosted provider this default will probably work. If you do need to change the scopes, click the ones you need.
 
 8. For the button options that's all up to you. The button text field is what the button will say to login. So maybe something like - 'Login with PocketID'
 
 9. For the colors just choose options that are likely to look good together. You might consider using colors that match the colors of your OIDC provider. Just don't choose black text with black button or you won't be able to read it.
 
-10. For the SVG, it's entirely optional and you can click Submit at this point, but if you can either find an SVG for your given provider or use one of the many online converters to convert the favicon of your provider into an svg you can enter it below. This may take some trial and error to get it to show up right. Additionally, you must provide the full svg wrapped in proper svg tag. For example
+10. For the SVG, it's entirely optional and you can click **Add** at this point, but if you can either find an SVG for your given provider or use one of the many online converters to convert the favicon of your provider into an svg you can enter it below. This may take some trial and error to get it to show up right. Additionally, you must provide the full svg wrapped in proper svg tag. For example
 
 ```
 <svg>mysvgcontent</svg>
 ```
 
-11. Hit submit! Now go ahead and log out. From here you might need to refresh but you should now see the OIDC login button appear on the page for you. Go ahead and click it. It will route you outside Pinepods and then back in once you've authenticated where you'll setup your account.
+11. Click **Add**! Now go ahead and log out. From here you might need to refresh but you should now see the OIDC login button appear on the page for you. Go ahead and click it. It will route you outside Pinepods and then back in once you've authenticated where you'll setup your account.
 
 ![The sign-in page with the new button](/img/screenshots/sign-in.webp)
 
@@ -56,7 +56,7 @@ Seriously, since you're already self-hosting Pinepods you might as well self-hos
 These apply to every provider.
 
 - **Discovery URL (optional):** paste the provider's issuer URL or its `.well-known/openid-configuration` address and click **Discover**. Pinepods fills in the **Authorization URL**, **Token URL** and **User Info URL** for you.
-- **Name Claim**, **Email Claim**, **Username Claim:** which fields of the provider's user info to use. Leave them empty for the usual defaults.
+- **Name Claim**, **Email Claim**, **Username Claim:** which fields of the provider's user info to use, under **Claims and roles**. Leave them empty for the usual defaults.
 - **Roles Claim**, **User Role**, **Admin Role:** set these to control access from your provider's groups or roles.
   - With a **Roles Claim** and **User Role** set, only users who have the user role or the admin role can sign in.
   - With an **Admin Role** set, users with that role are made admins, and users without it lose admin rights, every time they sign in.
@@ -106,13 +106,13 @@ This option is great is you already have a Nextcloud Server spun up.
 
 9. For the colors just choose options that are likely to look good together. Blue makes sense for Nextcloud. You might consider using colors that match the colors of your OIDC provider. Just don't choose black text with black button or you won't be able to read it.
 
-10. For the SVG, it's entirely optional and you can click Submit at this point. An svg for nextcloud is pretty easy to find. You must provide the full svg wrapped in proper svg tag. For example
+10. For the SVG, it's entirely optional and you can click **Add** at this point. An svg for nextcloud is pretty easy to find. You must provide the full svg wrapped in proper svg tag. For example
 
 ```
 <svg>mysvgcontent</svg>
 ```
 
-11. Hit submit! Now go ahead and log out. From here you might need to refresh but you should now see the OIDC login button appear on the page for you. Go ahead and click it. It will route you outside Pinepods and then back in once you've authenticated where you'll setup your account.
+11. Click **Add**! Now go ahead and log out. From here you might need to refresh but you should now see the OIDC login button appear on the page for you. Go ahead and click it. It will route you outside Pinepods and then back in once you've authenticated where you'll setup your account.
 
 ![The sign-in page with the new button](/img/screenshots/sign-in.webp)
 

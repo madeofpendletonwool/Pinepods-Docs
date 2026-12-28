@@ -4,7 +4,7 @@ Pinepods can publish your library as podcast RSS feeds, so you can listen in any
 
 ## Turning them on
 
-Under **Settings → Sharing → Enable/Disable RSS Feeds**, switch on **Enable RSS Feeds**. While it's off, every feed link returns an error.
+Under **Settings → Sharing → RSS Feeds**, switch on **Enable RSS Feeds**. While it's off, every feed link returns an error.
 
 The section then lists your feed links, each with a copy button:
 
@@ -33,5 +33,5 @@ On a podcast's page, the RSS button shows a feed for just that podcast. It's tit
 The [PinePods gpodder server](./gpodder-sync.md#local-private-and-youtube-podcasts) uses these feeds to share local, private and YouTube podcasts with your other apps.
 
 :::caution
-The links under **Settings → Sharing → Enable/Disable RSS Feeds** all share one RSS key, so anyone with one of them can read all your feeds by changing the address. Share those only with people you'd show your whole library to; to share a single podcast, use the RSS button on its page.
+The links under **Settings → Sharing → RSS Feeds** all share one RSS key, so anyone with one of them can read all your feeds by changing the address. Share those only with people you'd show your whole library to; to share a single podcast, use the RSS button on its page.
 :::

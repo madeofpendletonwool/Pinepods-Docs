@@ -4,7 +4,7 @@ MFA adds a one-time code from an authenticator app to your sign-in. Any app that
 
 ## Turning it on
 
-1. Go to **Settings → Account & security → MFA Settings** and switch on **Enable MFA**.
+1. Go to **Settings → Account & security → MFA Settings** and click **Set up**.
 2. **Setup MFA** shows a QR code. Scan it with your authenticator app. If you can't scan it, click **Can't scan it? Enter this key instead** and type or copy the key into the app.
 3. Type the 6-digit code the app now shows into the boxes. Pinepods checks it as soon as the sixth digit is in; you can also paste the code or click **Verify**.
 
@@ -18,4 +18,4 @@ After your username and password, Pinepods asks for the current code from your a
 
 ## Turning it off
 
-Switch **Enable MFA** off under **Settings → Account & security → MFA Settings**.
+Click **Turn off** under **Settings → Account & security → MFA Settings**, and confirm.

@@ -6,17 +6,17 @@ Email is configured in the app, not with environment variables. The `SMTP_*` and
 
 ## Setting up email (admins)
 
-Go to **Settings → Email Settings**. **Current Settings** shows what's saved now. Fill in:
+Go to **Settings → Email Settings**. **Gmail**, **Outlook** and **Yahoo** fill in the server, port and encryption for you. Fill in the rest:
 
 | Field | |
 |---|---|
 | **SMTP Server** | Your provider's SMTP host. |
 | **Port** | Usually `587` for StartTLS or `465` for SSL/TLS. |
-| **From Email Address** | The address reset emails come from. |
-| **Encryption Method** | **None**, **SSL/TLS** or **StartTLS**. |
-| **Authentication Required** | Turn on if the server needs a login, then fill in **Username** and **Password**. |
+| **From Email** | The address reset emails come from. |
+| **Encryption** | **None**, **SSL/TLS** or **StartTLS**. |
+| **Sign in to the mail server** | On for most servers. Fill in **Username** and **Password**. Once saved, the password isn't shown again; leave it blank to keep it. |
 
-Click **Send Test Email**. It's sent to your own account's email address, so make sure that's set under [Account Settings](../tutorial-basics/account-settings.md). When it arrives, click **Save Settings**.
+Under **Send Test Email**, check the address and click **Send Test**. It uses what's entered above, saved or not. When it arrives, click **Save Changes**.
 
 Common providers:
 

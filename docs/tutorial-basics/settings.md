@@ -34,7 +34,7 @@ While any podcasts are unlinked, the web app leaves a notice in the Activity cen
 | Category | Sections |
 |---|---|
 | **Users & sign-in** | **User Management**: create, edit and delete users. [User Management](./user-management.md) · **User Self Service Settings**: let people create their own accounts. [User Self Service](./UserSelfService.md) · **OIDC/SSO Settings**: single sign-on providers. [OIDC Setup](../tutorial-extras/OIDC-setup.md) |
-| **Downloads** | **Download Settings**: turn server downloads on or off, cover and metadata sidecar files. [Downloads](../Features/Downloads.md#server-download-settings-admins) · **YouTube (yt-dlp)**: yt-dlp version and updates. [YouTube Channels](../Features/YouTube.md#keeping-yt-dlp-working-admins) |
+| **Downloads** | **Download Settings**: turn server downloads on or off, cover and metadata sidecar files. [Downloads](../Features/Downloads.md#server-download-settings-admins) · **Names of server downloads**: folders and file names. [Naming Downloads](../Features/DownloadNaming.md) · **YouTube (yt-dlp)**: yt-dlp version and updates. [YouTube Channels](../Features/YouTube.md#keeping-yt-dlp-working-admins) |
 | **Podcast update services** | Podping and the search service status. [Podping](../Features/feed-updates.md#podping) |
 | **Trusted networks** | Private networks and host names Pinepods may fetch feeds, episodes and artwork from, and a checker for any feed URL. [Trusted Networks](../tutorial-extras/TrustedNetworks.md) |
 | **Speakers & TVs** | Playing on Chromecast and UPnP/DLNA devices: which ones, and who may use them. [Speakers and TVs](../Features/RemoteDevices.md#speakers-and-tvs) |

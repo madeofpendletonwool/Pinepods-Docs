@@ -30,6 +30,8 @@ Files are written to `/opt/pinepods/downloads` inside the container. Mount it to
       - /home/user/pinepods/downloads:/opt/pinepods/downloads
 ```
 
+Each podcast has its own folder there. An admin can change the folders and file names, see [Naming Downloads](./DownloadNaming.md).
+
 ### Cleaning up server downloads
 
 | Setting | Where | What it does |
@@ -58,7 +60,7 @@ A podcast that also has **Auto-add new episodes to queue** on therefore keeps ev
 
 ### Several users, one copy
 
-When someone downloads an episode another user already has on the server, the server reuses that audio instead of fetching it again. Each user still has their own file name in the podcast's folder, but they are hard links to the same data, so it takes up space once. Deleting a download, by hand or through the settings above, only removes that user's file name. The space is freed when the last user's is gone.
+When someone downloads an episode another user already has on the server, the server reuses that audio instead of fetching it again. Each user still has their own file name in the podcast's folder, but they are hard links to the same data, so it takes up space once. If your [naming](./DownloadNaming.md) gives them the same name, they share one file. Deleting a download, by hand or through the settings above, only removes that user's file name. The space is freed when the last user's is gone.
 
 - Audio is only shared between users whose subscriptions have the same feed URL and the same username and password. Private feeds with different logins are always downloaded separately.
 - File systems without hard links (some network shares, FAT and exFAT) get a copy instead, which still avoids downloading again.
@@ -72,11 +74,12 @@ When someone downloads an episode another user already has on the server, the se
 | Setting | What it does |
 |---|---|
 | **Enable Server Downloads** | Turns server downloads on or off for everyone, including auto-downloads. |
+| **Number episodes in their tags** | Writes each episode's place in its podcast as the track number of new MP3 downloads. See [Track numbers](./DownloadNaming.md#track-numbers). |
 | **Save podcast cover as folder.jpg** | Writes the cover into each podcast's download folder, for players such as Emby, Jellyfin and AudioBookShelf. |
 | **Save episode cover art sidecar** | Saves each episode's artwork as an image file next to the audio. |
 | **Save episode metadata sidecar** | Saves episode details next to the audio, in the **Metadata sidecar format** you pick: **JSON**, **XML (RSS item)**, **FFMETADATA (ffmpeg)** or **Both JSON + XML**. **Write sidecars into a metadata/ subfolder** puts them in a subfolder instead. |
 
-MP3 downloads always get ID3 tags: the episode title, the podcast as album and its author as artist, release date, description, feed URL and cover art, with the genre set to Podcast. Other formats, such as M4A, Ogg, FLAC and WebM, are saved exactly as the podcast publishes them, since an ID3 tag in front of them stops some players from opening the file.
+MP3 downloads always get ID3 tags: the episode title, the podcast as album and its author as artist, release date, description, feed URL, track number and cover art, with the genre set to Podcast. Other formats, such as M4A, Ogg, FLAC and WebM, are saved exactly as the podcast publishes them, since an ID3 tag in front of them stops some players from opening the file.
 
 ## Device downloads (mobile)
 

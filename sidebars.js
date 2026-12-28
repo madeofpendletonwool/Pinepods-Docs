@@ -58,6 +58,7 @@ module.exports = {
         'Features/RemoteDevices',
         'Features/Collections',
         'Features/Downloads',
+        'Features/DownloadNaming',
         'Features/AutoDownload',
         'Features/NewPodcastDefaults',
         'Features/Video',

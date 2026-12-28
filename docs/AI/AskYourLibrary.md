@@ -88,7 +88,7 @@ A recap is only for you. It isn't stored in the database: the server remembers i
 - **Your questions are yours.** Other users can't see them, and Pinepods doesn't show them to admins. They're kept in your server's database, so whoever runs the server could still read them there. Questions and passages aren't written to the log.
 - **Deleting:** delete one conversation or **Delete all** on the Ask page. Answers are deleted with their questions. They're also removed with your account.
 - **Where the text goes:** with a **local** model, nothing leaves your server. With a **remote** one, your question, the last few questions and answers of the conversation, and the matching transcript passages are sent to that service. For a summary or chapters that is most of the transcript, for a [recap](#where-was-i) only what comes before the place you stopped. The page says so before you ask.
-- [Search by meaning](./SearchByMeaning.md) runs in your own AI container. Your question and the transcripts don't leave the server for it.
+- [Search by meaning](./SearchByMeaning.md) runs in your own AI container, so nothing leaves the server for it, unless an admin set up [another embedding model](./SearchByMeaning.md#another-embedding-model). That server gets every question and all indexed transcripts.
 - A transcript you uploaded is only used for your own questions and summaries. With a remote model, its passages are sent to that service too.
 - If you unsubscribe from a podcast, older answers no longer show its episodes or quotes. The sentences of the answer itself stay until you delete the conversation.
 

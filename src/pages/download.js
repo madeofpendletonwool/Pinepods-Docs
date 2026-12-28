@@ -25,7 +25,7 @@ import styles from './download.module.css';
  *    size      - Human-readable size, e.g. "42 MB" (optional, display only)
  *    date      - Release date, e.g. "2025-09-19" (optional, display only)
  *    href      - OPTIONAL. Use instead of `file` to point at an external link
- *                (e.g. Play Store / TestFlight) rather than a hosted file.
+ *                (e.g. Google Play) rather than a hosted file.
  *
  * ============================================================================
  */
@@ -159,15 +159,6 @@ export default function DownloadCenter() {
               </p>
             </div>
           )}
-
-          <div className={styles.footerNote}>
-            <h2>Looking for the mobile beta?</h2>
-            <p>
-              Want managed updates through the Play Store or TestFlight instead
-              of sideloading? Join the{' '}
-              <a href="/internal-testing">internal testing program</a>.
-            </p>
-          </div>
         </div>
       </main>
     </Layout>

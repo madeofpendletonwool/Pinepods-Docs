@@ -12,6 +12,11 @@ const darkCodeTheme = themes.dracula;
 const umamiWebsiteId = process.env.UMAMI_WEBSITE_ID;
 const umamiSrc = process.env.UMAMI_SRC;
 
+// Links to /docs/plugins lead to the unreleased docs until a released version has the pages.
+const pluginDocsReleased = require("fs").existsSync(
+  `${__dirname}/versioned_docs/version-${require("./versions.json")[0]}/plugins`
+);
+
 // With JSDoc @type annotations, IDEs can provide config autocompletion
 /** @type {import('@docusaurus/types').DocusaurusConfig} */
 module.exports = {
@@ -119,6 +124,8 @@ module.exports = {
   //   /llms-full.txt   — all docs concatenated into one Markdown file
   //   per-page .md     — clean Markdown for each doc page (generateMarkdownFiles)
   plugins: [
+    // The plugin store: /plugins and a page for each folder in plugins/.
+    require.resolve("./src/plugin-store"),
     [
       "docusaurus-plugin-llms",
       {
@@ -139,6 +146,9 @@ module.exports = {
         // validated against real routes at build time.
         //
         redirects: [
+          ...(pluginDocsReleased
+            ? []
+            : [{ from: "/docs/plugins", to: "/docs/next/plugins/" }]),
           // Deleted default-tutorial pages (early template) -> docs home
           {
             from: [
@@ -154,6 +164,8 @@ module.exports = {
             ],
             to: "/docs/intro",
           },
+          // The beta program ended; the apps are in the stores.
+          { from: "/internal-testing", to: "/docs/tutorial-basics/clients" },
           // Pages renamed or merged in 0.9.1: the default /docs/ paths (0.9.0
           // URLs) and the /docs/next/ paths that existed before the rename.
           {
@@ -244,8 +256,8 @@ module.exports = {
             position: "left",
             label: "API",
           },
+          { to: "/plugins", label: "Plugins", position: "left" },
           { to: "/contact", label: "Contact", position: "left" },
-          { to: "/internal-testing", label: "Beta Testing", position: "left" },
           { to: "/feedback", label: "Feedback", position: "left" },
           {
             href: "https://discord.com/invite/bKzHRa4GNc",
@@ -266,13 +278,14 @@ module.exports = {
             title: "Docs",
             items: [
               { label: "Docs", to: "/docs/intro" },
-              { label: "Beta Testing", to: "/internal-testing" },
+              { label: "Plugins", to: "/plugins" },
               { label: "Feedback", to: "/feedback" },
             ],
           },
           {
             title: "Community",
             items: [
+              { label: "Add a plugin", to: "/plugins/submit" },
               {
                 label: "Discord",
                 href: "https://discord.com/invite/bKzHRa4GNc",

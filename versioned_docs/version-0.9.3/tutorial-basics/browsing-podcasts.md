@@ -38,11 +38,15 @@ With the progress bar focused, the arrow keys move 5 seconds, **Page Up** / **Pa
 
 ## Podcasts
 
+![The Podcasts page as a grid, with sorting and category filters](/img/screenshots/podcasts.webp)
+
 The **Podcasts** page lists your subscriptions as a grid or a list (toggle at the top). Sort by name (**A to Z**, **Z to A**), **Most Episodes** or **Least Episodes**, **Newest First** or **Oldest First**, **Most Played** or **Least Played**, and filter by category. The star on a cover marks it as a [favorite](../Features/Favorites.md). **Custom Feed** adds a podcast by its feed URL.
 
 Click a podcast to open its page. See [Podcast Page and Podcast Options](../Features/PodcastOptions.md).
 
 ## Discover
+
+![Discover, filtered to one category](/img/screenshots/discover.webp)
 
 Discover shows what's popular on the Podcast Index and what's new on it. From top to bottom:
 

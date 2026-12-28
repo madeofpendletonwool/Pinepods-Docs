@@ -176,30 +176,6 @@
   margin: 0;
 }
 
-.footerNote {
-  text-align: center;
-  padding: 3rem 0 1rem;
-  border-top: 1px solid var(--ifm-color-emphasis-200);
-}
-
-.footerNote h2 {
-  color: var(--ifm-color-primary);
-  margin-bottom: 1rem;
-}
-
-.footerNote p {
-  font-size: 1.05rem;
-  color: var(--ifm-color-emphasis-700);
-  max-width: 640px;
-  margin: 0 auto;
-  line-height: 1.6;
-}
-
-.footerNote a {
-  color: var(--ifm-color-primary);
-  font-weight: 600;
-}
-
 @media (max-width: 480px) {
   .card {
     flex-direction: column;

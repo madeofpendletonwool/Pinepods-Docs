@@ -179,7 +179,7 @@ switch. It's on by default.
   [Using an external transcription server](./Transcription.md#using-an-external-transcription-server).
 - **Transcription model** — with the AI container, pick the Whisper model. `base` is a good
   default; larger models are more accurate but slower and use more memory.
-- **Language model** — finds ads, and answers [questions and writes summaries](./AskYourLibrary.md),
+- **Language model** — finds ads, and answers [questions and writes summaries and recaps](./AskYourLibrary.md),
   and makes [chapters](../Features/Chapters.md#make-chapters-with-ai).
   Choose the backend:
   - **Local (bundled)** — run a small quantized model *inside* the container. Select a model

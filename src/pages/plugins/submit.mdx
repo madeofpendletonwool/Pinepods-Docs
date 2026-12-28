@@ -1,0 +1,261 @@
+---
+title: Add your plugin
+description: How to build a PinePods plugin and add it to the store with a pull request, step by step.
+toc_max_heading_level: 3
+wrapperClassName: plugin-guide
+---
+
+import React from 'react';
+import Link from '@docusaurus/Link';
+import { CATEGORIES, LICENSES, LIMITS, PLATFORMS, SCOPES } from '../../plugin-store/rules';
+import ComingSoon from '../../components/PluginStore/ComingSoon';
+import { PluginDocs } from '../../components/PluginStore/submit';
+
+<nav aria-label="Breadcrumb"><Link to="/plugins">← All plugins</Link></nav>
+
+# Add your plugin
+
+<ComingSoon boxed />
+
+Anyone can add a plugin to the [store](/plugins). A plugin is a container that uses the <PluginDocs>plugin API</PluginDocs>. Its code stays in your own repository; the store only holds a folder that describes it, and you add that folder with a **pull request**: a proposal to change this site, which we look at and accept.
+
+You need a [GitHub account](https://github.com/signup). You don't need to have contributed to anything before.
+
+## 1. Build it from the template
+
+1. Open the [plugin template](https://github.com/madeofpendletonwool/pinepods-plugin-template) and choose **Use this template → Create a new repository**. Make the repository public.
+2. Change the example into what you want your plugin to do. The <PluginDocs>plugin docs</PluginDocs> describe everything a plugin can ask of PinePods.
+3. Add an open source license. The template is GPLv3, so a plugin made from it is too.
+
+You don't have to use the template. Any language works, as long as the plugin:
+
+- runs as a container
+- reads the address of PinePods from `PINEPODS_URL`
+- reads its token from `PINEPODS_TOKEN`, or from the file named in `PINEPODS_TOKEN_FILE`
+- never writes the token to its logs
+
+Make it work with as few rights as possible: as an ordinary user, with a read-only file system and without any capabilities. [Add that to your entry](#compose_extra), and everyone who installs it gets it. The template is already set up this way.
+
+## 2. Publish the image
+
+With the template, push a version tag, and GitHub builds the image for PCs and ARM and publishes it:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+Without it, give the image the version as its tag, such as `ghcr.io/you/your-plugin:1.0.0`, and never only `latest`.
+
+A new image on GitHub is private. Open the package from your profile, choose **Package settings → Change visibility** and make it **public**. To check that everyone can get it, sign out and pull it:
+
+```bash
+docker logout ghcr.io
+docker pull ghcr.io/you/your-plugin:1.0.0
+```
+
+## 3. Make the folder
+
+The folder's name is your plugin's id: 3 to 40 small letters, digits and hyphens.
+If you used the template, copy its `store` folder, give it that name and change everything in it.
+
+```text
+your-plugin/
+├── plugin.yml
+├── icon.png
+├── README.md
+└── screenshots/        (optional)
+    └── settings.png
+```
+
+- **`icon.png`**: square, {LIMITS.iconMin} to {LIMITS.iconMax} pixels on each side, at most {LIMITS.iconBytes / 1024} KB.
+- **`README.md`**: the long description. Say what the plugin does, what someone needs to use it, and how it looks when it works. Plain Markdown: no HTML and no pictures. The install steps are written for you from `plugin.yml`.
+- **`screenshots/`**: up to {LIMITS.screenshots} PNG or WebP pictures, at most 1 MB each.
+
+A complete `plugin.yml`:
+
+```yaml title="plugin.yml"
+id: your-plugin
+name: Your Plugin
+tagline: One sentence that says what it does.
+category: notifications
+author: {name: Your Name, github: your-user-name}
+repository: https://github.com/your-user-name/your-plugin
+license: GPL-3.0-only
+version: 1.0.0
+min_pinepods: 0.9.4
+image: ghcr.io/your-user-name/your-plugin:1.0.0
+platforms: [linux/amd64, linux/arm64]
+scopes: [interface]
+scope_reasons:
+  interface: Adds "Send to my phone" to episodes, and the plugin's settings.
+network: Sends the episode's title and address to the message service you choose.
+environment:
+  - {name: LOG_LEVEL, default: "info", description: "How much it writes to the logs", required: false}
+compose_extra:
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+links: {issues: "https://github.com/your-user-name/your-plugin/issues"}
+keywords: [messages, phone]
+added: 2026-12-27
+updated: 2026-12-27
+```
+
+## 4. Open the pull request
+
+You can do all of this on github.com, without installing anything:
+
+1. Open the [site's repository](https://github.com/madeofpendletonwool/Pinepods-Docs) and choose **Fork**. That makes your own copy of it.
+2. In your copy, open the `plugins` folder and choose **Add file → Upload files**. Drag your whole folder onto the page.
+3. Under **Commit changes**, choose to **create a new branch**, then **Propose changes**.
+4. Choose **Create pull request**. To get a short checklist to fill in, add `&template=plugin.md` to the end of the page's address and open it before you write anything.
+
+<details>
+<summary>The same with git on your computer</summary>
+
+```bash
+# After choosing Fork on GitHub
+git clone https://github.com/your-user-name/Pinepods-Docs.git
+cd Pinepods-Docs
+git checkout -b add-your-plugin
+
+# Copy your folder to plugins/your-plugin, then check it
+npm ci
+npm run check-plugins
+
+git add plugins/your-plugin
+git commit -m "Add Your Plugin"
+git push -u origin add-your-plugin
+```
+
+`git push` prints an address that opens the pull request.
+
+</details>
+
+### Check it first
+
+`npm run check-plugins` finds the same problems as the check on your pull request, and says what to change. It needs [Node.js](https://nodejs.org) 20 or newer. To see your page as it will look, run `npm start` and open the address it prints, followed by `/plugins`.
+
+If you don't have Node.js, open the pull request anyway: the check runs there too. If it fails, choose **Details** next to it to read what to fix, and upload the corrected files to the same branch. The pull request updates by itself.
+
+## Every field
+
+Fields marked * are needed. Anything else in the file is refused, so a typing mistake doesn't go unnoticed.
+
+| Field | What goes in it |
+|---|---|
+| `id` * | The folder's name. It can't change later. |
+| `name` * | At most {LIMITS.name} characters. |
+| `tagline` * | One sentence for the card, at most {LIMITS.tagline} characters. |
+| `category` * | One of {Object.keys(CATEGORIES).map((c, i) => <React.Fragment key={c}>{i > 0 && ', '}<code>{c}</code></React.Fragment>)}. |
+| `author` * | `name`, and `github`: your user name there, without @. |
+| `repository` * | Where the source code is, for everyone to read. |
+| `license` * | An open source license by its [SPDX id](https://spdx.org/licenses/), such as `GPL-3.0-only`. [All of them](#licenses) |
+| `version` * | Three numbers, such as `1.0.0`. |
+| `min_pinepods` * | The oldest PinePods it works with, `0.9.4` or newer. |
+| `image` * | The full name of the image, with the version as its tag. |
+| `platforms` * | What the image is built for: {Object.keys(PLATFORMS).map((p, i) => <React.Fragment key={p}>{i > 0 && ', '}<code>{p}</code></React.Fragment>)}. |
+| `scopes` * | [What it may do](#scopes) in PinePods. Ask only for what it uses. |
+| `scope_reasons` * | For each scope, why the plugin needs it, at most {LIMITS.reason} characters. |
+| `network` * | What it connects to besides PinePods, in plain words, at most {LIMITS.network} characters. If nothing, say so. |
+| `added`, `updated` * | Dates such as `2026-12-27`. |
+| `environment` | [Settings](#environment) it reads from its environment. |
+| `compose_extra` | [Fewer rights](#compose_extra) for the container, and what it needs from the computer. |
+| `links` | `docs` and `issues`, both https. |
+| `keywords` | Up to {LIMITS.keywords} more words that people may search for. |
+| `screenshots` | A list of `{file: settings.png, alt: "What the picture shows"}`, in the order they appear. |
+
+Links start with `https://`. Text that contains `: ` or `#`, or starts with a special character, needs "quotes".
+
+### scopes
+
+<table>
+<thead><tr><th>Scope</th><th>In PinePods</th><th>What it allows</th></tr></thead>
+<tbody>
+{Object.entries(SCOPES).map(([key, scope]) => <tr key={key}><td><code>{key}</code></td><td>{scope.label}</td><td>{scope.text}</td></tr>)}
+</tbody>
+</table>
+
+### environment
+
+Leave out `PINEPODS_URL`, `PINEPODS_TOKEN` and `PINEPODS_TOKEN_FILE`; the install steps already have them. Each setting has:
+
+| Field | What goes in it |
+|---|---|
+| `name` * | Capital letters, digits and `_`. |
+| `description` * | What it's for, at most {LIMITS.envDescription} characters. |
+| `default` | The value it has when nobody sets it, in quotes. |
+| `required` | `true` if the plugin can't start without it. |
+| `secret` | `true` for a password or key. A secret can't have a default. |
+
+If your plugin has the `interface` scope, prefer settings that people fill in inside PinePods. Then they don't have to edit a file.
+
+### compose_extra
+
+Two kinds of things go here. All of them end up in the install steps, so people see them.
+
+**Fewer rights.** We recommend all four. They limit what someone can do who finds a hole in your plugin. Try it with them first: if it writes files somewhere else than `/tmp`, add that folder to `tmpfs`, or keep it in a volume.
+
+| Field | What's allowed |
+|---|---|
+| `read_only` | `true`: the plugin can't change its own files. |
+| `tmpfs` | Folders in the container that it can write to anyway, kept in memory, such as `[/tmp]`. |
+| `cap_drop` | `[ALL]`: it gets none of the special rights of the system. |
+| `security_opt` | `["no-new-privileges:true"]`: it can't get more rights later. |
+
+**Access to the computer it runs on.** Only if it needs it.
+
+| Field | What's allowed |
+|---|---|
+| `devices` | Sound, graphics, video, serial, CEC and GPIO devices, such as `["/dev/snd:/dev/snd"]`. |
+| `volumes` | A named volume (`data:/data`), a folder next to the compose file (`./data:/data`), or one under `/srv`, `/mnt`, `/media` or `/data`. |
+| `ports` | Such as `["8080:8080"]`. |
+| `network_mode` | `host`, for plugins that look for devices on the network. |
+| `group_add` | Such as `[audio]`. |
+
+The Docker socket, `privileged`, added capabilities and system folders are refused.
+
+### licenses
+
+<p>{LICENSES.join(', ')}</p>
+
+If yours is missing and [approved by the Open Source Initiative](https://opensource.org/licenses), say so in the pull request.
+
+## What we look at
+
+A check first makes sure that the entry is complete and safe to show. Then a person looks at these:
+
+- It does what it says, and the image starts.
+- The scopes are the ones it needs, and the reasons are honest.
+- `network` names everything it connects to.
+- The source code is public, and the image is built from it.
+
+We don't audit the code, and the page tells people that. Your plugin gets the **Community** badge. **Official** is only for plugins that the PinePods project makes.
+
+We refuse plugins that:
+
+- have no public source code, or hide what they do
+- ask for a user's PinePods password or API key instead of using a token
+- collect data about people without saying so and asking first
+- download programs and run them after they start
+- help to get around paid subscriptions, or to share episodes that aren't free to share
+- pass themselves off as PinePods or as someone else's product
+- need more access to the computer than they have a use for
+
+## Updating or removing an entry
+
+**For a new version**, publish the image first. Then change `version`, `image` and `updated` in your `plugin.yml` with another pull request. If the plugin needs a new scope, say why: people have to create it again in PinePods to allow it.
+
+**To remove a plugin**, open a pull request that deletes its folder, or [open an issue](https://github.com/madeofpendletonwool/Pinepods-Docs/issues) and we'll do it. Plugins that people already run keep working, so tell them in your own repository.
+
+Only the author can change or remove an entry. We take one down ourselves if it's harmful, if it stopped working and nobody answers, or if its source is gone.
+
+## Reporting a bad plugin
+
+If a plugin does something harmful, such as sending data somewhere it doesn't mention, [report it privately to PinePods](https://github.com/madeofpendletonwool/PinePods/security/advisories/new). Name the plugin and say what you saw. Please don't open a public issue for it.
+
+If you run that plugin, revoke it first: open **Settings → Plugins**, choose **Revoke** next to it, and stop its container.
+
+For ordinary bugs, use the author's own issue tracker, linked from the plugin's page.

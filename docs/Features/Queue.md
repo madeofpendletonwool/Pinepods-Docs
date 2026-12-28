@@ -40,6 +40,8 @@ Priorities can also order a [smart playlist](./smart-playlists.md#podcasts).
 
 The **Queue** button in the player opens the queue panel next to whatever page you're on. It shows **Now Playing** and the episodes after it. Drag episodes to reorder them.
 
+The queue also has a page of its own, with the full episode cards. To keep it in reach, turn on **Queue** in the sidebar ([Navigation](../tutorial-basics/display-settings.md#navigation)), or make it one of the tabs in the mobile apps ([Choose your tabs](../Mobile/SettingUpMobileApp.md#choose-your-tabs)). **Clear queue** takes everything out.
+
 **Manage queue**, in the panel and on the **Queue** page, opens a larger view:
 
 - Pick an order under **Sort** (see [Shuffle and sort](#shuffle-and-sort)), check the **Preview of new order**, and click **Apply new order**. This rewrites the queue order and can't be undone.

@@ -43,13 +43,22 @@ The app's own **Settings** hold choices that apply to this device:
 | Group | Settings |
 |---|---|
 | **Personalisation** | **Language**, **Match system** and the theme (shared with your account, see [Themes](../tutorial-basics/Theming.md)), **Show my Gravatar**, **Artwork colours** and the card style. |
-| **Navigation** | **Reorganize Bottom Bar** to choose and order the bottom navigation items. |
+| **Navigation** | **Customize navigation**: the tabs in the bottom bar and the top bar button. See [Choose your tabs](#choose-your-tabs). |
 | **Playback** | **Full screen player mode on episode start**, **Fast-forward interval** (10–60 s) and **Rewind interval** (5–45 s), **Play the queue automatically** (saved to your account, see [What plays next](../Features/Queue.md#what-plays-next)), **Pause for interruptions** (Android, see [Interruptions](#interruptions-android)), where **Add to queue** puts episodes, **Search provider**. |
 | **Download Management** | WiFi-only, server-copy downloads, queue auto-download, mirroring and cleanup. See [Downloads](../Features/Downloads.md#device-downloads-mobile). |
 | **Server Downloads** | Your defaults for cleaning up server downloads. |
 | **Debug** | **App Logs** with debug logs and device information, useful for bug reports. |
 | **Certificates** | Server CA and client certificate, as above. |
 | **Custom Headers**, **Server Addresses** | See [Connecting to Your Server](./ServerConnection.md). |
+
+### Choose your tabs
+
+**Settings → Customize navigation** (also at the bottom of the **More** sheet) sets what's in reach on this device:
+
+- **Top bar button:** the page the button at the top of the app opens. It's the queue unless you choose another page: any of the tabs, or **Notes**, **Stats**, **Settings** or, if your server has it, **Ask your library**. The button's icon changes with the page.
+- **Bottom bar:** drag pages into the order you like and turn off the ones you don't use. **Queue** is off until you turn it on. The first four are in the bar and the rest are under **More**, or all of them are in the bar if the screen is wide enough. At least one page has to stay on.
+
+Tap **Save** when you're done. **Reset to Default** brings back the original tabs and button. The web app has [its own setting](../tutorial-basics/display-settings.md#navigation).
 
 ### Interruptions (Android)
 

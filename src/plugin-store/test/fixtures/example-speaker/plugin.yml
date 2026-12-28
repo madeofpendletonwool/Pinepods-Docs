@@ -1,0 +1,35 @@
+id: example-speaker
+name: Example Speaker
+tagline: A made-up speaker, used to test every part of a plugin's page.
+category: speakers
+author: {name: Test Author, github: test-author}
+repository: https://github.com/test-author/example-speaker
+license: GPL-3.0-only
+version: 1.2.0
+min_pinepods: 0.9.4
+image: ghcr.io/test-author/example-speaker:1.2.0
+platforms: [linux/amd64, linux/arm64]
+scopes: [devices, playback, progress, queue, interface]
+scope_reasons:
+  devices: Shows the speaker in your device list, so you can pick it.
+  playback: Fetches the episode it should play.
+  progress: Remembers where you stopped, so another device can continue.
+  queue: Starts the next episode by itself.
+  interface: Lets you choose the sound output in PinePods.
+network: Only talks to your PinePods server and to the speakers in your home.
+environment:
+  - {name: SPEAKER_NAME, default: "Living room", description: "What the speaker is called in PinePods", required: false}
+  - {name: SPEAKER_KEY, description: "The key printed on the speaker", required: true, secret: true}
+  - {name: LOG_LEVEL, description: "Set to debug to see more in the logs"}
+compose_extra:
+  devices: ["/dev/snd:/dev/snd"]
+  volumes: ["speaker-data:/data", "./config:/config:ro"]
+  network_mode: host
+  group_add: [audio]
+links: {docs: "https://github.com/test-author/example-speaker#readme", issues: "https://github.com/test-author/example-speaker/issues"}
+keywords: [raspberry pi, audio]
+screenshots:
+  - {file: devices.png, alt: "The speaker in the list of devices"}
+  - {file: phone.webp, alt: "The speaker chosen in the app on a phone"}
+added: 2026-11-02
+updated: 2026-12-20

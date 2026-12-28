@@ -2,6 +2,11 @@
 
 The Pinepods apps for Android and iOS connect to your own Pinepods server. Your podcasts, progress, queue and settings live on the server, so they're the same as in the web app.
 
+<p>
+  <img src="/img/screenshots/mobile-home.webp" alt="The home page in the mobile app" width="280" />{' '}
+  <img src="/img/screenshots/mobile-episode.webp" alt="An episode page in the mobile app" width="280" />
+</p>
+
 ## Installing
 
 - **iOS:** [App Store](https://apps.apple.com/us/app/pinepods/id6751441116).

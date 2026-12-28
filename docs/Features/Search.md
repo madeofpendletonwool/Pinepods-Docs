@@ -6,6 +6,8 @@ Pinepods has two searches.
 
 The search box at the top of every page looks for podcasts to subscribe to. Pick where to search first:
 
+![The source menu beside the search box](/img/screenshots/search-source.webp)
+
 | Source | |
 |---|---|
 | **Podcast Index** (default) | The open podcast directory. Recommended: its listings carry the Podcasting 2.0 details Pinepods uses, such as chapters, people, funding and transcripts. |
@@ -20,11 +22,11 @@ The mobile apps search the same way. Their default directory is set in the app u
 
 If a podcast isn't in any directory, add it by its feed URL: see [Adding a Feed by URL](../tutorial-basics/CustomFeeds.md). For a single episode, see [Adding one episode from a link](./ListenWithoutSubscribing.md#adding-one-episode-from-a-link).
 
-![Seach Button](/img/search.png)
-
 If the admin has turned the search service off (`SEARCH_ENABLED=false`), the search box isn't shown. Add podcasts by their feed URL with **Custom Feed** on the Podcasts page.
 
 ## Searching your library
+
+![Library search results with status filters](/img/screenshots/library-search.webp)
 
 **Search** in the sidebar searches what you already have: episode titles, show notes and descriptions across everything you subscribe to, plus episodes of other podcasts you've played, saved, queued or downloaded. Links and web addresses in show notes aren't searched. To search one podcast's episodes, use the search box on its page (see [The episode list](./PodcastOptions.md#the-episode-list)).
 

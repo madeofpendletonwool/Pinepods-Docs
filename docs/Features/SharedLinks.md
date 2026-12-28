@@ -2,7 +2,7 @@
 
 A shared link lets someone listen to one episode from your server without an account. To share only the best part, make a [clip](./Clips.md).
 
-![Managing shared episode links in PinePods](/img/screenshots/sharedlinks.png)
+![Shared Links in Settings](/img/screenshots/shared-links.webp)
 
 ## Creating a link
 

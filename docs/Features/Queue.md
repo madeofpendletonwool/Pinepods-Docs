@@ -2,7 +2,7 @@
 
 The queue is your up-next list. It's saved on the server, so the web app, the desktop app and the mobile apps share one queue.
 
-![The PinePods queue side panel](/img/screenshots/queuepage.png)
+![The queue panel](/img/screenshots/queue.webp)
 
 ## Adding episodes
 

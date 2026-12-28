@@ -2,7 +2,7 @@
 
 A local podcast is a folder of audio files on your server (an audiobook, an archive of an old show, your own recordings) turned into a podcast you can play, queue and track like any other.
 
-![Adding a local podcast in PinePods](/img/screenshots/localpodcast.png)
+![The Add Local Podcast form](/img/screenshots/local-podcast.webp)
 
 ## Mounting your media
 

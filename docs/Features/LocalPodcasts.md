@@ -23,9 +23,9 @@ Keep each podcast in its own folder.
 
 Under **Settings → Podcasts & feeds → Add Local Podcast**:
 
-1. Enter a **Podcast Name**.
-2. Enter the folder as a path inside the local-media mount, for example `audiobooks/my-series`, or click **Browse** to pick it.
-3. Optionally add an **Author**, a **Description**, **Artwork**, and tick **Explicit**.
+1. Enter the **Folder** as a path inside the local-media mount, for example `audiobooks/my-series`, or click **Browse** to pick it.
+2. Enter a **Podcast Name**.
+3. Optionally add an **Author**, a **Description**, **Artwork**, and turn on **Explicit**.
 4. Leave **Check the folder for new files automatically** on to have new files picked up by themselves (see below).
 5. Click **Add Local Podcast**.
 

@@ -91,7 +91,7 @@ Some podcasts can't be fetched by other apps from their own address: [local podc
 
 This needs two things, and happens automatically once both are in place:
 
-1. **RSS feeds on**, under **Settings → Sharing → Enable/Disable RSS Feeds**.
+1. **RSS feeds on**, under **Settings → Sharing → RSS Feeds**.
 2. **The server's public address** in `HOSTNAME` or `SERVER_URL` (see [environment variables](../tutorial-basics/environment-variables.md)), starting with `http://` or `https://`. It's the address your apps fetch the feeds from.
 
 ### Sharing every podcast through Pinepods feeds

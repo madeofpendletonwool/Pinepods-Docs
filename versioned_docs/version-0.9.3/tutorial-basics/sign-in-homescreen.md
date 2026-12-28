@@ -10,6 +10,8 @@ If the sign-in card shows **Can't reach the server API**, the page loaded but th
 
 ## Signing in
 
+![The sign-in page, with a button for a single sign-on provider](/img/screenshots/sign-in.webp)
+
 Enter your username and password and press **Login**. The eye button in the password field shows what you typed. Depending on how the server is set up, the sign-in card can also show:
 
 - a button for each [OIDC/SSO provider](../tutorial-extras/OIDC-setup.md), in the colours and icon the admin set for it;
@@ -30,7 +32,7 @@ In the desktop and mobile apps, you also enter your server's address: the same U
 
 ## The Home page
 
-![The PinePods home dashboard](/img/screenshots/homepage.png)
+![The Pinepods home page: continue listening, this week and recent episodes](/img/screenshots/homepage.webp)
 
 - **Continue Listening:** the episode you were last in the middle of, as a large card tinted with its artwork colour ([Artwork colours](./Theming.md)). **Resume** picks up where you left off; click the title for the episode page or the podcast name for the podcast. Up to two more started episodes are listed under it.
 - **This Week:** one line with how much you've listened and how many episodes you finished this week (click it for your [statistics](../Features/Statistics.md)), next to shortcuts to Feed, Downloads and History.

@@ -6,7 +6,7 @@ Smart playlists fill themselves from rules you set. Open them from **Playlists**
 
 A smart playlist is worked out from its rules each time you open it, so it always reflects what you've listened to and what's new. Playing from a playlist plays its episodes in order (see [What plays next](./Queue.md#what-plays-next)), and each playlist can also be published as an [RSS feed](../tutorial-extras/RSSFeeds.md).
 
-![Creating a smart playlist in PinePods](/img/screenshots/playlistcreator.png)
+![The Create New Playlist window](/img/screenshots/playlist-create.webp)
 
 ## The playlists page
 
@@ -214,4 +214,4 @@ Every user starts with these built-in playlists. They're marked **(System)** and
 
 Accounts that already existed when playlists were added to Pinepods also have **Almost Done**: episodes you've listened to at least 75% of.
 
-![The Commuter Mix smart playlist populated with episodes](/img/screenshots/playlistpage.png)
+![The Commuter Mix smart playlist populated with episodes](/img/screenshots/playlist.webp)

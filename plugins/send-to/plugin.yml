@@ -1,0 +1,30 @@
+id: send-to
+name: Send To
+tagline: Send episodes and podcasts to your own ntfy, Discord or webhook.
+category: notifications
+author: {name: PinePods, github: madeofpendletonwool}
+repository: https://github.com/madeofpendletonwool/pinepods-plugins
+license: GPL-3.0-only
+version: 1.0.0
+min_pinepods: 0.9.4
+image: ghcr.io/madeofpendletonwool/pinepods-send-to:1.0.0
+platforms: [linux/amd64, linux/arm64]
+scopes: [interface]
+scope_reasons:
+  interface: Adds "Send to my service" to the menus, and a page for its settings
+network: Talks to your PinePods server, and to the ntfy, Discord or webhook address you enter.
+compose_extra:
+  read_only: true
+  tmpfs: ["/tmp"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+links:
+  docs: https://github.com/madeofpendletonwool/pinepods-plugins/tree/main/send-to#readme
+  issues: https://github.com/madeofpendletonwool/pinepods-plugins/issues
+keywords: [ntfy, discord, webhook, share, home assistant]
+screenshots:
+  - {file: menu.png, alt: "Send to my service in the menu of an episode"}
+  - {file: settings.png, alt: "The plugin's settings: where to send to and the message"}
+  - {file: sent.png, alt: "PinePods says the episode was sent to ntfy"}
+added: 2026-12-27
+updated: 2026-12-27

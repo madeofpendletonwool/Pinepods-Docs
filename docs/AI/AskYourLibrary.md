@@ -1,6 +1,6 @@
 # Ask Your Library
 
-Ask a question about what was said in your podcasts, like "Who talked about sourdough starters?", and get a short answer. Every part of it links to the episode and the moment it comes from, so you can listen for yourself. The same model writes episode summaries and catches you up on a podcast.
+Ask a question about what was said in your podcasts, like "Who talked about sourdough starters?", and get a short answer. Every part of it links to the episode and the moment it comes from, so you can listen for yourself. The same model writes episode summaries, catches you up on a podcast, and reminds you where you were in an episode.
 
 :::note When it's there
 This needs AI switched on and a language model that answers. Transcription alone isn't enough. An admin sets one up under **Settings → AI → Language model**: the same model as for [ad detection](./AdDetection.md#choosing-the-model), local or remote.
@@ -43,9 +43,41 @@ Transcripts have mistakes and models misread them. Pinepods makes sure that ever
 
 ## Episode summaries
 
-An episode with a transcript has a **Summary** part on its page. **Summarise** writes a few sentences and up to eight key points, each with its time.
+An episode with a transcript has a **Summary** part on its page (a tab in a phone's browser). **Summarise** writes a few sentences and up to eight key points, each with its time.
 
 A summary is written once and kept. If it came from the podcast's own transcript or an AI one, other followers of the podcast see it too. One made from a transcript **you uploaded** is only for you, and is deleted when you replace or remove the upload, or unsubscribe.
+
+## Where was I?
+
+When you go on with an episode you haven't played for a few days, Pinepods can remind you what you'd already heard. Playing starts as usual, and a card by the player asks whether you want a recap. Tap **Recap** to get:
+
+- a sentence or two on what the episode was about, and what was being talked about just before you stopped
+- a few moments to go back to, each with its time, and a way back to where you were
+
+**It never gives away what's next.** Only the part of the transcript before the place you stopped is read, the last five minutes of it in full. If the copy on your server differs from the one that was transcribed, for example because of other ads, it stops two minutes earlier to be safe.
+
+Close the card and it stays away until you start the episode again. **Don't offer recaps** on the card turns them off everywhere.
+
+### Choosing when
+
+Each user decides under **Settings → Playback**, and the choice applies on the web and in the mobile apps. It's only there while there's a language model.
+
+| Setting | Choices | Default |
+|---|---|---|
+| **Where was I?** | **Off**, **Ask me**, or **Show automatically**, which starts writing the recap as soon as you go on with the episode | Ask me |
+| **Offer a recap after** | 1 day, 3 days, 1 week or 2 weeks without playing the episode | 3 days |
+
+With **Ask me**, nothing is sent to a model until you tap **Recap**.
+
+### When there's no offer
+
+- the episode has no transcript with times, or one that comes in a single piece
+- you heard less than five minutes, have less than two minutes left, or finished it
+- you started it from a chosen moment, such as a search result
+- you listened offline on this device and the server doesn't know yet
+- YouTube videos, CarPlay and Android Auto
+
+A recap is only for you. It isn't stored in the database: the server remembers it for up to a day, or until it restarts.
 
 ## Catch me up
 
@@ -55,7 +87,7 @@ A summary is written once and kept. If it came from the podcast's own transcript
 
 - **Your questions are yours.** Other users can't see them, and Pinepods doesn't show them to admins. They're kept in your server's database, so whoever runs the server could still read them there. Questions and passages aren't written to the log.
 - **Deleting:** delete one conversation or **Delete all** on the Ask page. Answers are deleted with their questions. They're also removed with your account.
-- **Where the text goes:** with a **local** model, nothing leaves your server. With a **remote** one, your question, the last few questions and answers of the conversation, and the matching transcript passages are sent to that service. For a summary or chapters that is most of the transcript. The page says so before you ask.
+- **Where the text goes:** with a **local** model, nothing leaves your server. With a **remote** one, your question, the last few questions and answers of the conversation, and the matching transcript passages are sent to that service. For a summary or chapters that is most of the transcript, for a [recap](#where-was-i) only what comes before the place you stopped. The page says so before you ask.
 - [Search by meaning](./SearchByMeaning.md) runs in your own AI container. Your question and the transcripts don't leave the server for it.
 - A transcript you uploaded is only used for your own questions and summaries. With a remote model, its passages are sent to that service too.
 - If you unsubscribe from a podcast, older answers no longer show its episodes or quotes. The sentences of the answer itself stay until you delete the conversation.
@@ -66,7 +98,7 @@ Searching takes about a second, even with thousands of transcripts; the rest is 
 
 - Each user can have one question running at a time.
 - A single step may take 20 minutes with the local model and 5 with a remote one. Waiting for others doesn't count.
-- Each user can ask **40** questions, summaries and sets of chapters an hour. Change it with `ASK_LIMIT_PER_HOUR` on the Pinepods server; `0` removes the limit.
+- Each user can ask **40** questions, summaries, recaps and sets of chapters an hour. Change it with `ASK_LIMIT_PER_HOUR` on the Pinepods server; `0` removes the limit.
 - With many people waiting, the server asks you to try again later.
 
 :::tip Remote Ollama models

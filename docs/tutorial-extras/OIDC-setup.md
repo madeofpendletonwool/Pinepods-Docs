@@ -1,6 +1,6 @@
 # OIDC Setup
 
-You can now setup OIDC logins in Pinepods to use either your own self-hosted OIDC provider or one of the other large cloud hosted providers such as Github, Google, or Azure. Anything that follows the OIDC standard (and also Github even though they don't follow the standard) will work just fine. Below is instructions for setting up different types of providers
+You can set up OIDC logins in Pinepods to use either your own self-hosted OIDC provider or one of the other large cloud hosted providers such as Github, Google, or Azure. Anything that follows the OIDC standard (and also Github even though they don't follow the standard) will work just fine. Below are instructions for setting up different types of providers.
 
 Providers are managed by admins under **Settings → Users & sign-in → OIDC/SSO Settings**. The callback to give your provider is shown there as **OIDC Redirect URL**.
 
@@ -8,23 +8,23 @@ The mobile and desktop apps sign in through the same callback, so there's nothin
 
 ### Resources
 
-Before we get started your OIDC provider may provider the option to upload an image of Pinepods to use as the App Image. You should be able to use the one below:
+Before we get started your OIDC provider may give you the option to upload an image of Pinepods to use as the App Image. You should be able to use the one below:
 
 ![Pinepods App Image](/img/favicon.png)
 
 ### Using a self-hosted provider (Highly Recommended)
 
-Seriously, since you're already self-hosted Pinepods you might as well self-host an OIDC provider. I recommend [PocketID](https://github.com/pocket-id/pocket-id)
+Seriously, since you're already self-hosting Pinepods you might as well self-host an OIDC provider. I recommend [PocketID](https://github.com/pocket-id/pocket-id)
 
 1. First head over to the settings page of Pinepods and open up the OIDC settings area
 
-![OIDC Settings](/img/oidcsettings.png)
+![OIDC/SSO Settings with one provider added](/img/screenshots/oidc-settings.webp)
 
 2. Now click Add Provider - On this page you'll need to fill out the options according to your provider.
 
 3. Create a new OIDC client in your provider. Enter the callback URL that you can copy from Pinepods into the OIDC provider where it's required. Should be something like this. Do not check public client or PKCE.
 
-![OIDC callback](/img/oidccallback.png)
+![The Add OIDC Provider window, with the redirect URL at the top](/img/screenshots/oidc-provider.webp)
 
 4. Now your provider should give you all the options that Pinepods needs to be setup
 
@@ -48,7 +48,7 @@ Seriously, since you're already self-hosted Pinepods you might as well self-host
 
 11. Hit submit! Now go ahead and log out. From here you might need to refresh but you should now see the OIDC login button appear on the page for you. Go ahead and click it. It will route you outside Pinepods and then back in once you've authenticated where you'll setup your account.
 
-![OIDC Button](/img/myoidcbutton.png)
+![The sign-in page with the new button](/img/screenshots/sign-in.webp)
 
 
 ### Discovery, claims and roles
@@ -76,7 +76,7 @@ This option is great is you already have a Nextcloud Server spun up.
 
 1. First head over to the settings page of Pinepods and open up the OIDC settings area
 
-![OIDC Settings](/img/oidcsettings.png)
+![OIDC/SSO Settings with one provider added](/img/screenshots/oidc-settings.webp)
 
 2. Now click Add Provider - On this page you'll need to fill out the options according to your provider.
 
@@ -98,13 +98,13 @@ This option is great is you already have a Nextcloud Server spun up.
   - Token URL: https://YOUR-NEXTCLOUD-SERVER-URL/index.php/apps/oidc/token
   - User Info URL: https://YOUR-NEXTCLOUD-SERVER-URL/index.php/apps/oidc/userinfo
 
-6. At this point you should be left with the Name field, the scopes, button text, text color, button color, and svg options. Put Something like Nextloud into the Provider name box.
+6. At this point you should be left with the Name field, the scopes, button text, text color, button color, and svg options. Put something like Nextcloud into the Provider name box.
 
 7. For the scopes, leave the default in Pinepods. Just don't change anything.
 
 8. For the button options that's all up to you. The button text field is what the button will say to login. So maybe something like - 'Login with Nextcloud'
 
-9. For the colors just choose options that are likely to look good together. Blue makes sense for Nextloud. You might consider using colors that match the colors of your OIDC provider. Just don't choose black text with black button or you won't be able to read it.
+9. For the colors just choose options that are likely to look good together. Blue makes sense for Nextcloud. You might consider using colors that match the colors of your OIDC provider. Just don't choose black text with black button or you won't be able to read it.
 
 10. For the SVG, it's entirely optional and you can click Submit at this point. An svg for nextcloud is pretty easy to find. You must provide the full svg wrapped in proper svg tag. For example
 
@@ -114,7 +114,7 @@ This option is great is you already have a Nextcloud Server spun up.
 
 11. Hit submit! Now go ahead and log out. From here you might need to refresh but you should now see the OIDC login button appear on the page for you. Go ahead and click it. It will route you outside Pinepods and then back in once you've authenticated where you'll setup your account.
 
-![OIDC Button](/img/myoidcbutton.png)
+![The sign-in page with the new button](/img/screenshots/sign-in.webp)
 
 
 ### Using Github As your OIDC Provider

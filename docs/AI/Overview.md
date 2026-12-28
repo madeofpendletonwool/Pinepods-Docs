@@ -9,8 +9,9 @@ both. Today they cover:
 - **Ad detection ("ad removal")** — use a language model to find host-read ads and
   sponsor segments in an episode's transcript, then let the player automatically skip
   past them.
-- **[Ask your library](./AskYourLibrary.md)**: ask questions about what was said in your podcasts, and get
-  episode summaries, with links to the moments they come from.
+- **[Ask your library](./AskYourLibrary.md)**: ask questions about what was said in your podcasts, get
+  episode summaries, and a recap when you go back to an episode after a break, with links to the moments
+  they come from.
 - **[Search by meaning](./SearchByMeaning.md)**: let those questions also find what was said in other words, or in
   another language.
 - **[Chapters](../Features/Chapters.md#make-chapters-with-ai)**: divide an episode into chapters when the podcast
@@ -23,7 +24,7 @@ over HTTP. You don't need it if you use external services for both:
 | Feature | With the `pinepods-ai` container | Without it |
 | --- | --- | --- |
 | Transcription | Whisper inside the container | An OpenAI-compatible transcription server: [Speaches](https://speaches.ai/), faster-whisper-server, whisper.cpp's server, OpenAI, Groq… |
-| Ad detection, questions, summaries and chapters | A local model inside the container, or a remote LLM | A remote LLM: OpenAI-compatible (Ollama, OpenAI…) or Anthropic-compatible |
+| Ad detection, questions, summaries, recaps and chapters | A local model inside the container, or a remote LLM | A remote LLM: OpenAI-compatible (Ollama, OpenAI…) or Anthropic-compatible |
 | Search by meaning | A small model inside the container | Not available |
 
 :::note Everything here is optional and off by default
@@ -86,5 +87,5 @@ things dramatically faster — see [Setup](./Setup.md).
   Settings page.
 - **[Transcription](./Transcription.md)** — generate and read transcripts.
 - **[Ad Detection](./AdDetection.md)** — detect and skip ads.
-- **[Ask Your Library](./AskYourLibrary.md)** — questions, summaries and catching up.
+- **[Ask Your Library](./AskYourLibrary.md)** — questions, summaries, recaps and catching up.
 - **[Search by Meaning](./SearchByMeaning.md)** — find what was said in other words.

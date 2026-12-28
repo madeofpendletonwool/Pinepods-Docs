@@ -6,7 +6,7 @@ The queue is your up-next list. It's saved on the server, so the web app, the de
 
 ## Adding episodes
 
-- **Queue Episode** in an episode's menu adds it to the end of the queue by default. To put it at the other end for one episode, hover **Queue Episode** (or tap the arrow beside it) and pick **Add to top of queue** or **Add to bottom of queue**. In the mobile apps, tap the arrow beside **Add to Queue**.
+- **Queue Episode** in an episode's menu adds it to the end of the queue by default. To put it at the other end for one episode, hover **Queue Episode** (or tap the arrow beside it) and pick **Add to top of queue** or **Add to bottom of queue**. In the mobile apps, tap the arrow beside **Add to Queue**. With a server older than 0.9.3 the app moves the episode to the bottom itself.
 - **Top** means right after the episode that's playing, so it plays next. With nothing playing, it goes first.
 - To change what **Queue Episode** does, set **Add to queue position** under **Settings → Playback → Playback Settings** (web) or **Settings → Playback** (mobile). The setting is saved on the server, so it applies to every app you use.
 - **Playing an episode** moves it to the top of the queue (adding it if it wasn't there), so whatever is playing is always first.

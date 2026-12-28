@@ -30,6 +30,12 @@ Files are written to `/opt/pinepods/downloads` inside the container. Mount it to
       - /home/user/pinepods/downloads:/opt/pinepods/downloads
 ```
 
+### If a downloaded file is missing
+
+If an episode is listed as downloaded but its file is gone, Pinepods plays the episode from the podcast's host instead. This usually means the downloads folder isn't mounted, so its files were lost when the container was recreated. The server log then says `Downloaded file ... is missing. Is the downloads folder mounted?`.
+
+The episode stays listed as downloaded, because the files come back if you mount the right folder again. If they're really gone, delete the download and download the episode again. YouTube videos and [local podcasts](./LocalPodcasts.md) have no other source, so those need their file.
+
 ### Cleaning up server downloads
 
 | Setting | Where | What it does |

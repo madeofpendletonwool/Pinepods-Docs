@@ -25,6 +25,8 @@ Turn on **Scheduled Backups**, then pick a **Schedule Time** and set **Keep last
 
 Times are UTC. Each run writes `scheduled_backup_<date>_<time>.sql` to the backup directory. The first run is the next scheduled time after you turn the schedule on; missed runs aren't made up.
 
+Only one scheduled backup runs at a time, however long it takes. While it's being written the file is called `scheduled_backup.part`; it gets its final name when it's complete. If a backup fails, or the server restarts during one, the reason is in the server log and the next one runs at the next scheduled time.
+
 **Keep last N backups** deletes the oldest scheduled backups beyond that number. `0` keeps all of them. Manual backups are never deleted automatically.
 
 ## Manual backups

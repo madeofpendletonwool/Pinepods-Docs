@@ -26,7 +26,7 @@ All of these are per user: changing them doesn't affect anyone else who subscrib
 
 | Option | What it does |
 |---|---|
-| **Download Future Episodes Automatically** | Downloads each new episode to the server. See [Auto-Download](./AutoDownload.md). |
+| **Download new episodes to the server** | Downloads each new episode to the server. See [Auto-Download](./AutoDownload.md). |
 | **Auto-play next episode** | When an episode ends, plays the next newer episode of this podcast you haven't finished. See [What plays next](./Queue.md#what-plays-next). |
 | **Auto-add new episodes to queue** | Adds each new episode to your queue: at the end, or higher up by its priority. Off unless you turn it on, or have **Queue new episodes of new subscriptions** on in [Playback Settings](../tutorial-basics/PlaybackSettings.md) when you subscribe. In the mobile app it's in the podcast's **⋯** menu. It doesn't apply to YouTube channels. |
 | **Only auto-add episodes that match** | Leaves new episodes out of the automatic queueing by words in the title or by length. Shown when **Auto-add new episodes to queue** is on. See [Filtering what's added automatically](./Queue.md#filtering-whats-added-automatically). |

@@ -45,7 +45,7 @@ The app's own **Settings** hold choices that apply to this device:
 | **Personalisation** | **Language**, **Match system** and the theme (shared with your account, see [Themes](../tutorial-basics/Theming.md)), **Show my Gravatar**, **Artwork colours** and the card style. |
 | **Navigation** | **Reorganize Bottom Bar** to choose and order the bottom navigation items. |
 | **Playback** | **Full screen player mode on episode start**, **Fast-forward interval** (10–60 s) and **Rewind interval** (5–45 s), **Play the queue automatically** (saved to your account, see [What plays next](../Features/Queue.md#what-plays-next)), **Pause for interruptions** (Android, see [Interruptions](#interruptions-android)), where **Add to queue** puts episodes, **Search provider**. |
-| **Download Management** | WiFi-only, server-copy downloads, queue auto-download, mirroring and cleanup. See [Downloads](../Features/Downloads.md#device-downloads-mobile). |
+| **Download Management** | Wi-Fi only, server-copy downloads, queue auto-download, mirroring and cleanup. See [Downloads](../Features/Downloads.md#phone-downloads). |
 | **Server Downloads** | Your defaults for cleaning up server downloads. |
 | **Debug** | **App Logs** with debug logs and device information, useful for bug reports. |
 | **Certificates** | Server CA and client certificate, as above. |

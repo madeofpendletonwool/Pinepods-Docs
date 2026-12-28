@@ -8,6 +8,7 @@ The sidebar of the web and desktop apps starts with your avatar and name (click 
 | **Home** | Continue listening, your week, recent episodes, top podcasts, collections and playlists. [Home](./sign-in-homescreen.md#the-home-page) |
 | **Feed** | Episodes from all your podcasts and YouTube channels published in the last 30 days, newest first. You can [leave a podcast out of it](../Features/HidingEpisodes.md#leave-a-podcast-out-of-the-feed) or [hide single episodes](../Features/HidingEpisodes.md#hide-an-episode). |
 | **Inbox** | New episodes you haven't played, queued, saved or dismissed yet, with one-click triage and labels. [Inbox and Labels](../Features/Inbox.md) |
+| **Queue** | What plays next. Off until you turn it on in the [Navigation settings](./display-settings.md#navigation). [The Queue](../Features/Queue.md) |
 | **Collections** | Saved episodes and your own collections. [Collections](../Features/Collections.md) |
 | **Playlists** | Smart playlists. [Smart Playlists](../Features/smart-playlists.md) |
 | **Notes** | Moments you've marked, highlights, notes and [clips](../Features/Clips.md). [Listening Notes](../Features/ListeningNotes.md) |
@@ -22,6 +23,8 @@ The sidebar of the web and desktop apps starts with your avatar and name (click 
 | **Discover** | Trending shows, fresh episodes you can play without subscribing, **For You** picks, the charts, categories and hosts. |
 
 **Settings** ([The Settings Page](./settings.md)) and **Sign Out** sit at the bottom. The queue opens from the queue button in the top bar ([The Queue](../Features/Queue.md)).
+
+To reorder or hide pages, or to have the top bar button open another page, go to **Settings → Appearance → Navigation** ([Navigation](./display-settings.md#navigation)).
 
 At the top of every page are the search box for finding new podcasts ([Searching](../Features/Search.md)), the favorites filter star ([Favorites](../Features/Favorites.md)), the Activity bell ([Notifications](../tutorial-extras/SettingUpNotifications.md#the-activity-panel)) and the devices button ([Playing on Other Devices](../Features/RemoteDevices.md)).
 

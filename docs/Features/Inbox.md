@@ -2,7 +2,7 @@
 
 The **Inbox** holds the new episodes you haven't dealt with yet. Go through it, decide what to do with each episode, and it empties as you go. The [Feed](../tutorial-basics/browsing-podcasts.md) doesn't change: it still shows everything from the last 30 days, whether you've acted on it or not.
 
-Open it from **Inbox** in the sidebar on the web (the number beside it is how many episodes are waiting), or the **Inbox** tab in the mobile apps. If you've reordered the mobile tab bar before, the Inbox tab is added at the end; move it with **Settings → Reorganize Bottom Bar**.
+Open it from **Inbox** in the sidebar on the web (the number beside it is how many episodes are waiting), or the **Inbox** tab in the mobile apps. If you've reordered the mobile tab bar before, the Inbox tab is added at the end; move it, or turn it off, with **Settings → Customize navigation**. On the web, do that under **Settings → Appearance → Navigation**.
 
 ![The Inbox, with label filters and buttons under each episode](/img/screenshots/inbox.webp)
 

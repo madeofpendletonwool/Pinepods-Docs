@@ -8,7 +8,7 @@ Open it from **Inbox** in the sidebar on the web (the number beside it is how ma
 
 ## What's in the inbox
 
-An episode is in your inbox when all of these are true:
+New episodes arrive by themselves, and you can [add any other episode](#adding-an-episode-yourself). An episode arrives by itself when all of these are true:
 
 - It's from a podcast or YouTube channel you subscribe to, and that podcast's **Show in Inbox** option is on (it is by default).
 - It was released within the inbox's time window: the last 30 days unless you change it (see [Settings](#settings)).
@@ -17,6 +17,22 @@ An episode is in your inbox when all of these are true:
 So doing any of those things takes an episode out of the inbox, wherever you do it: from the inbox itself, the Feed, the podcast's page, another device or a synced app. Taking an episode back out of the queue (or unsaving it) without having played it puts it back.
 
 Labels don't take an episode out of the inbox. They're for sorting it (see [Labels](#labels)).
+
+## Adding an episode yourself
+
+Any episode can go in the inbox: an old one, one from a podcast whose **Show in Inbox** is off, or one from a podcast you don't follow. YouTube videos work the same way.
+
+- **Web:** **Add to Inbox** in an episode's **⋯** menu, on the episode's page, and in the bar that appears when you select several episodes on a podcast's page.
+- **Mobile:** **Add to inbox** in an episode's long-press menu, in the **⋯** menu on the episode's page, and in the bar that appears when you select several episodes.
+- **From a link:** **Inbox**, next to **Save** and **Queue**, when you [add an episode from a link](./ListenWithoutSubscribing.md#adding-one-episode-from-a-link).
+
+For a podcast you don't follow, find it in search, open it and use an episode's menu. You don't get subscribed to it. If you later subscribe, the episode stays in the inbox; if you unsubscribe from a podcast, the episodes you added from it leave.
+
+An episode you added sorts by when you added it, so it goes to the top. It stays however old it gets, until you deal with it like any other: play it, mark it played, queue it, save it, download it to the server, hide it or remove it. Only what you do after adding it counts, so an episode that was already saved, queued, downloaded or partly played can go in and stays.
+
+Adding an episode you had removed from the inbox, hidden or marked played brings it back, and it's no longer hidden or played. Adding one that's already there because it's new moves it to the top and keeps it past the time window. Where an episode is in the inbox, the same menu has **Remove from Inbox** instead.
+
+If you don't see the option in the mobile app, your server needs an update.
 
 ## Working through it
 
@@ -73,7 +89,15 @@ Label names are unique per user, ignoring case, and up to 64 characters.
 
 ## Settings
 
-**How far back the inbox goes** (default 30 days, up to 365): episodes released earlier than this don't show in the inbox. Set it longer to work through a backlog, for example 90 days if you're three months behind. Find it under **Settings → Inbox & labels** on the web and in the mobile apps.
+**How far back the inbox goes** (default 30 days, up to 365): episodes released earlier than this don't show in the inbox, unless you add them yourself. Set it longer to work through a backlog, for example 90 days if you're three months behind. Find it under **Settings → Inbox & labels** on the web and in the mobile apps.
+
+### The count on the app icon
+
+Off by default. Turn it on with **Count on the app icon** in the same settings.
+
+- **iPhone and iPad:** you're asked to allow badges for PinePods when you turn it on. The number is updated when you open the app, when you leave it, and shortly after something changes in the inbox while you use it. The app doesn't check in the background, so new episodes that arrive while it's closed count from the next time you open it. Turning it off or logging out clears it.
+- **Web:** the setting is only there when you've installed PinePods as an app from your browser, and the browser can show a number on its icon. It's kept per browser and updated while the app is open.
+- **Android:** not available. Android only shows a dot or number for an app that has a notification waiting.
 
 ## API
 

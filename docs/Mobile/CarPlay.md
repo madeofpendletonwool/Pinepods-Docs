@@ -15,4 +15,4 @@ The queue in CarPlay is the same queue you see in the app and on the web.
 
 The car's controls, the steering-wheel buttons and the lock screen all control the same playback. Skipping forward and back uses the **Fast-forward interval** and **Rewind interval** from the app's **Settings**.
 
-Download episodes before a drive (see [Downloads](../Features/Downloads.md#device-downloads-mobile)) so playback doesn't depend on mobile signal.
+Download episodes before a drive (see [Downloads](../Features/Downloads.md#phone-downloads)) so playback doesn't depend on mobile signal.

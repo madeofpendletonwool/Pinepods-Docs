@@ -8,4 +8,4 @@ Listening progress is kept as one entry per episode, with the time you listened.
 
 On the **Downloads** screen, the action queue button shows how many actions are waiting (**Action queue (N pending)**). Tap it to open **Action Queue** and see each one. When everything has gone through it says **Everything is synced**.
 
-To listen offline, download episodes first. See [Downloads](../Features/Downloads.md#device-downloads-mobile).
+To listen offline, download episodes first. See [Downloads](../Features/Downloads.md#phone-downloads).

@@ -2,8 +2,8 @@
 
 With auto-download on for a podcast, each new episode is downloaded to the server as soon as a refresh finds it. It's set per podcast.
 
-- **Web:** open the podcast, open its settings (**Podcast Options**), and turn on **Download Future Episodes Automatically**.
-- **Mobile:** on the podcast's page, turn on **Auto-download to server**.
+- **Web:** open the podcast, open its settings (**Podcast Options**), and turn on **Download new episodes to the server**.
+- **Mobile:** open the podcast's options, then **Server download settings**, and turn on **Auto-download to server**.
 
 To have podcasts start with it on when you subscribe, turn on **Auto-download new episodes** under [Defaults for New Podcasts](./NewPodcastDefaults.md).
 
@@ -15,4 +15,4 @@ Auto-downloading also matters for [AI ad detection](../AI/AdDetection.md): ads a
 
 ## On your phone
 
-The mobile apps can also download new episodes to the phone itself: **Auto-download to device** on the podcast's page. See [Downloads](./Downloads.md#device-downloads-mobile) for that, for keeping your queue downloaded, and for WiFi-only downloading.
+The mobile apps can also download new episodes to the phone itself: **Auto-download to phone** under **Phone download settings** in the podcast's options. See [Downloads](./Downloads.md#phone-downloads) for that, for keeping your queue downloaded, and for WiFi-only downloading.

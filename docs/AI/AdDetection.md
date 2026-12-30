@@ -58,6 +58,18 @@ An admin can also turn on **Auto-detect ads on every podcast** in **Settings →
 [Automatic for every podcast](./Setup.md#automatic-for-every-podcast)). Every new transcript is
 then scanned, and the option shows as on and locked in each podcast's settings.
 
+## Seeing what was found
+
+Once detection has run, the episode's page and the podcast's episode list show the result, on the
+web and in the mobile app:
+
+- **4 ads · 15:47**: how many ads are set to be skipped, and how long they are together. If your copy
+  of the episode has different ads, the player [doesn't skip them](#troubleshooting).
+- **4 ads to review**: ads waiting for you to confirm or deny them.
+- **No ads found**: only on the episode's page.
+
+Nothing is shown when detection hasn't run, or when you denied every ad it found.
+
 ## Reviewing detected ads
 
 Open the episode's **Transcript** tab. Detected ad ranges are **highlighted** in the

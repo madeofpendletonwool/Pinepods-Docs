@@ -12,7 +12,7 @@ Favoriting doesn't change your subscription or anything else about the podcast.
 ## Showing only favorites
 
 - **Web:** the star button in the top bar switches a favorites-only filter on and off. While it's on (the star turns yellow), **Feed**, **History**, **Queue**, **Collections** and **Podcasts** only show your favorite podcasts and their episodes. It only filters when you have at least one favorite.
-- **Mobile:** **Feed**, **Collections** and **History** each have a favorites-only filter.
+- **Mobile:** **Feed**, **Collections** and **History** each have a favorites-only filter. On **Podcasts**, the star next to the layout button shows only your favorites, and stays on until you tap it again.
 
 ## Favorite categories
 

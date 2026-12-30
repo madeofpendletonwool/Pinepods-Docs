@@ -54,6 +54,13 @@ The category you pick is part of the page's address, so you can bookmark or shar
 
 Click a podcast to open its page. See [Podcast Page and Podcast Options](../Features/PodcastOptions.md).
 
+In the mobile app:
+
+- A **number on a podcast** counts the unfinished episodes that came out after the one you last listened to. Podcasts you haven't listened to have no number. Hidden episodes aren't counted.
+- Sort by **Latest episode** to put the podcasts with the newest episodes first.
+- The **star** shows only your [favorites](../Features/Favorites.md).
+- The **layout button** switches between a list and a small, medium or large grid. On a phone they fit five, four or three covers to a row.
+
 ## Discover
 
 ![Discover, filtered to one category](/img/screenshots/discover.webp)
